@@ -1,0 +1,1016 @@
+{
+  "input_filename": "libq_periapt_continuity_identity_candidate.rlib",
+  "input_sha256": "90ae30d156a7987f444632930601f07bf960f5a963e758091593f9a5dd481cbf",
+  "method": "compiler .eh_frame CFA offsets, RSP based after stack probes, excluding return address",
+  "target": "x86_64-unknown-linux-gnu",
+  "functions": [
+    {
+      "symbol": "_RNvMs0_NtNtNtCsij7jdMxXMCp_39q_periapt_continuity_identity_candidate10enrollment12managed_root10transitionNtB7_6Owners17transition_owners",
+      "frame_bytes": 24680,
+      "object": "q_periapt_continuity_identity_candidate.4010n0fvvwxayfd7ek0ho9buw.0smksgc.rcgu.o",
+      "object_sha256": "0cfb809bdac667f74040983dc13a76953b488395fc3f7cea24b9d75e406774ed",
+      "cfa_rows": [
+        {
+          "pc": 0,
+          "register": 7,
+          "offset": 8
+        },
+        {
+          "pc": 7,
+          "register": 7,
+          "offset": 4104
+        },
+        {
+          "pc": 22,
+          "register": 7,
+          "offset": 8200
+        },
+        {
+          "pc": 37,
+          "register": 7,
+          "offset": 12296
+        },
+        {
+          "pc": 52,
+          "register": 7,
+          "offset": 16392
+        },
+        {
+          "pc": 67,
+          "register": 7,
+          "offset": 20488
+        },
+        {
+          "pc": 82,
+          "register": 7,
+          "offset": 24584
+        },
+        {
+          "pc": 94,
+          "register": 7,
+          "offset": 24688
+        },
+        {
+          "pc": 901,
+          "register": 7,
+          "offset": 8
+        },
+        {
+          "pc": 902,
+          "register": 7,
+          "offset": 24688
+        }
+      ],
+      "cie_record_hex": "1c00000000000000017a504c5200017810079b000000001b1b0c070890010000",
+      "fde_record_hex": "3c000000bc03000000000000bc0300000400000000470e88204f0e88404f0e88604f0e8880014f0e88a0014f0e88c0014c0ef0c0010327030e08410ef0c00100",
+      "entry_instructions": [
+        {
+          "offset": 0,
+          "bytes": "4881ec00100000",
+          "instruction": "sub rsp, 0x1000"
+        },
+        {
+          "offset": 7,
+          "bytes": "48c7042400000000",
+          "instruction": "mov qword ptr [rsp], 0"
+        },
+        {
+          "offset": 15,
+          "bytes": "4881ec00100000",
+          "instruction": "sub rsp, 0x1000"
+        },
+        {
+          "offset": 22,
+          "bytes": "48c7042400000000",
+          "instruction": "mov qword ptr [rsp], 0"
+        },
+        {
+          "offset": 30,
+          "bytes": "4881ec00100000",
+          "instruction": "sub rsp, 0x1000"
+        },
+        {
+          "offset": 37,
+          "bytes": "48c7042400000000",
+          "instruction": "mov qword ptr [rsp], 0"
+        },
+        {
+          "offset": 45,
+          "bytes": "4881ec00100000",
+          "instruction": "sub rsp, 0x1000"
+        },
+        {
+          "offset": 52,
+          "bytes": "48c7042400000000",
+          "instruction": "mov qword ptr [rsp], 0"
+        },
+        {
+          "offset": 60,
+          "bytes": "4881ec00100000",
+          "instruction": "sub rsp, 0x1000"
+        },
+        {
+          "offset": 67,
+          "bytes": "48c7042400000000",
+          "instruction": "mov qword ptr [rsp], 0"
+        },
+        {
+          "offset": 75,
+          "bytes": "4881ec00100000",
+          "instruction": "sub rsp, 0x1000"
+        },
+        {
+          "offset": 82,
+          "bytes": "48c7042400000000",
+          "instruction": "mov qword ptr [rsp], 0"
+        },
+        {
+          "offset": 90,
+          "bytes": "4883ec68",
+          "instruction": "sub rsp, 0x68"
+        },
+        {
+          "offset": 94,
+          "bytes": "4889f0",
+          "instruction": "mov rax, rsi"
+        },
+        {
+          "offset": 97,
+          "bytes": "4889fe",
+          "instruction": "mov rsi, rdi"
+        },
+        {
+          "offset": 100,
+          "bytes": "4889442448",
+          "instruction": "mov qword ptr [rsp + 0x48], rax"
+        },
+        {
+          "offset": 105,
+          "bytes": "4889542450",
+          "instruction": "mov qword ptr [rsp + 0x50], rdx"
+        },
+        {
+          "offset": 110,
+          "bytes": "48894c2458",
+          "instruction": "mov qword ptr [rsp + 0x58], rcx"
+        },
+        {
+          "offset": 115,
+          "bytes": "4c89442460",
+          "instruction": "mov qword ptr [rsp + 0x60], r8"
+        },
+        {
+          "offset": 120,
+          "bytes": "4c894c2468",
+          "instruction": "mov qword ptr [rsp + 0x68], r9"
+        },
+        {
+          "offset": 125,
+          "bytes": "4c898c2420600000",
+          "instruction": "mov qword ptr [rsp + 0x6020], r9"
+        },
+        {
+          "offset": 133,
+          "bytes": "c684241f60000000",
+          "instruction": "mov byte ptr [rsp + 0x601f], 0"
+        },
+        {
+          "offset": 141,
+          "bytes": "c684241f60000001",
+          "instruction": "mov byte ptr [rsp + 0x601f], 1"
+        },
+        {
+          "offset": 149,
+          "bytes": "48c78424982b0000ffffffff",
+          "instruction": "mov qword ptr [rsp + 0x2b98], 0xffffffffffffffff"
+        },
+        {
+          "offset": 161,
+          "bytes": "488dbc24a82b0000",
+          "instruction": "lea rdi, [rsp + 0x2ba8]"
+        },
+        {
+          "offset": 169,
+          "bytes": "ba48110000",
+          "instruction": "mov edx, 0x1148"
+        },
+        {
+          "offset": 174,
+          "bytes": "488b0500000000",
+          "instruction": "mov rax, qword ptr [rip]"
+        },
+        {
+          "offset": 181,
+          "bytes": "ffd0",
+          "instruction": "call rax"
+        }
+      ],
+      "name": "<q_periapt_continuity_identity_candidate[d53fabc23a826007]::enrollment::managed_root::Owners>::transition_owners"
+    },
+    {
+      "symbol": "_RNvMs1_NtNtNtCsij7jdMxXMCp_39q_periapt_continuity_identity_candidate10enrollment12managed_root10transitionNtB7_29ManagedAccountRootReplacement17resume_transition",
+      "frame_bytes": 27576,
+      "object": "q_periapt_continuity_identity_candidate.4010n0fvvwxayfd7ek0ho9buw.0smksgc.rcgu.o",
+      "object_sha256": "0cfb809bdac667f74040983dc13a76953b488395fc3f7cea24b9d75e406774ed",
+      "cfa_rows": [
+        {
+          "pc": 0,
+          "register": 7,
+          "offset": 8
+        },
+        {
+          "pc": 7,
+          "register": 7,
+          "offset": 4104
+        },
+        {
+          "pc": 22,
+          "register": 7,
+          "offset": 8200
+        },
+        {
+          "pc": 37,
+          "register": 7,
+          "offset": 12296
+        },
+        {
+          "pc": 52,
+          "register": 7,
+          "offset": 16392
+        },
+        {
+          "pc": 67,
+          "register": 7,
+          "offset": 20488
+        },
+        {
+          "pc": 82,
+          "register": 7,
+          "offset": 24584
+        },
+        {
+          "pc": 97,
+          "register": 7,
+          "offset": 27584
+        },
+        {
+          "pc": 1230,
+          "register": 7,
+          "offset": 8
+        },
+        {
+          "pc": 1231,
+          "register": 7,
+          "offset": 27584
+        }
+      ],
+      "cie_record_hex": "1c00000000000000017a504c5200017810079b000000001b1b0c070890010000",
+      "fde_record_hex": "3c0000004004000000000000f50400000400000000470e88204f0e88404f0e88604f0e8880014f0e88a0014f0e88c0014f0ec0d701036d040e08410ec0d70100",
+      "entry_instructions": [
+        {
+          "offset": 0,
+          "bytes": "4881ec00100000",
+          "instruction": "sub rsp, 0x1000"
+        },
+        {
+          "offset": 7,
+          "bytes": "48c7042400000000",
+          "instruction": "mov qword ptr [rsp], 0"
+        },
+        {
+          "offset": 15,
+          "bytes": "4881ec00100000",
+          "instruction": "sub rsp, 0x1000"
+        },
+        {
+          "offset": 22,
+          "bytes": "48c7042400000000",
+          "instruction": "mov qword ptr [rsp], 0"
+        },
+        {
+          "offset": 30,
+          "bytes": "4881ec00100000",
+          "instruction": "sub rsp, 0x1000"
+        },
+        {
+          "offset": 37,
+          "bytes": "48c7042400000000",
+          "instruction": "mov qword ptr [rsp], 0"
+        },
+        {
+          "offset": 45,
+          "bytes": "4881ec00100000",
+          "instruction": "sub rsp, 0x1000"
+        },
+        {
+          "offset": 52,
+          "bytes": "48c7042400000000",
+          "instruction": "mov qword ptr [rsp], 0"
+        },
+        {
+          "offset": 60,
+          "bytes": "4881ec00100000",
+          "instruction": "sub rsp, 0x1000"
+        },
+        {
+          "offset": 67,
+          "bytes": "48c7042400000000",
+          "instruction": "mov qword ptr [rsp], 0"
+        },
+        {
+          "offset": 75,
+          "bytes": "4881ec00100000",
+          "instruction": "sub rsp, 0x1000"
+        },
+        {
+          "offset": 82,
+          "bytes": "48c7042400000000",
+          "instruction": "mov qword ptr [rsp], 0"
+        },
+        {
+          "offset": 90,
+          "bytes": "4881ecb80b0000",
+          "instruction": "sub rsp, 0xbb8"
+        },
+        {
+          "offset": 97,
+          "bytes": "4c894c2460",
+          "instruction": "mov qword ptr [rsp + 0x60], r9"
+        },
+        {
+          "offset": 102,
+          "bytes": "4c89442458",
+          "instruction": "mov qword ptr [rsp + 0x58], r8"
+        },
+        {
+          "offset": 107,
+          "bytes": "48894c2450",
+          "instruction": "mov qword ptr [rsp + 0x50], rcx"
+        },
+        {
+          "offset": 112,
+          "bytes": "4889542448",
+          "instruction": "mov qword ptr [rsp + 0x48], rdx"
+        },
+        {
+          "offset": 117,
+          "bytes": "48897c2438",
+          "instruction": "mov qword ptr [rsp + 0x38], rdi"
+        },
+        {
+          "offset": 122,
+          "bytes": "48897c2440",
+          "instruction": "mov qword ptr [rsp + 0x40], rdi"
+        },
+        {
+          "offset": 127,
+          "bytes": "488b8424c06b0000",
+          "instruction": "mov rax, qword ptr [rsp + 0x6bc0]"
+        },
+        {
+          "offset": 135,
+          "bytes": "4889442468",
+          "instruction": "mov qword ptr [rsp + 0x68], rax"
+        },
+        {
+          "offset": 140,
+          "bytes": "488dbc24d8480000",
+          "instruction": "lea rdi, [rsp + 0x48d8]"
+        },
+        {
+          "offset": 148,
+          "bytes": "ba48110000",
+          "instruction": "mov edx, 0x1148"
+        },
+        {
+          "offset": 153,
+          "bytes": "e800000000",
+          "instruction": "call 0x9e"
+        }
+      ],
+      "name": "<q_periapt_continuity_identity_candidate[d53fabc23a826007]::enrollment::managed_root::ManagedAccountRootReplacement>::resume_transition"
+    },
+    {
+      "symbol": "_RNvMs1_NtNtNtNtNtCsij7jdMxXMCp_39q_periapt_continuity_identity_candidate7durable12write_intent12account_root8transfer6parentNtB9_26AccountRootJournalRecovery13resume_parent",
+      "frame_bytes": 2472,
+      "object": "q_periapt_continuity_identity_candidate.4mb54a67wtkdjxbd3svz4mx97.0smksgc.rcgu.o",
+      "object_sha256": "022e8f0c2d42c5e2b3f822ab71ae0066abd0c2a5eedf2b75f673ddb5ef73e989",
+      "cfa_rows": [
+        {
+          "pc": 0,
+          "register": 7,
+          "offset": 8
+        },
+        {
+          "pc": 7,
+          "register": 7,
+          "offset": 2480
+        },
+        {
+          "pc": 722,
+          "register": 7,
+          "offset": 8
+        },
+        {
+          "pc": 723,
+          "register": 7,
+          "offset": 2480
+        }
+      ],
+      "cie_record_hex": "1c00000000000000017a504c5200017810079b000000001b1b0c070890010000",
+      "fde_record_hex": "200000006804000000000000f30200000400000000470eb01303cb020e08410eb0130000",
+      "entry_instructions": [
+        {
+          "offset": 0,
+          "bytes": "4881eca8090000",
+          "instruction": "sub rsp, 0x9a8"
+        },
+        {
+          "offset": 7,
+          "bytes": "4c89442440",
+          "instruction": "mov qword ptr [rsp + 0x40], r8"
+        },
+        {
+          "offset": 12,
+          "bytes": "48894c2438",
+          "instruction": "mov qword ptr [rsp + 0x38], rcx"
+        },
+        {
+          "offset": 17,
+          "bytes": "4889542430",
+          "instruction": "mov qword ptr [rsp + 0x30], rdx"
+        },
+        {
+          "offset": 22,
+          "bytes": "4889f0",
+          "instruction": "mov rax, rsi"
+        },
+        {
+          "offset": 25,
+          "bytes": "4889442428",
+          "instruction": "mov qword ptr [rsp + 0x28], rax"
+        },
+        {
+          "offset": 30,
+          "bytes": "48897c2418",
+          "instruction": "mov qword ptr [rsp + 0x18], rdi"
+        },
+        {
+          "offset": 35,
+          "bytes": "48897c2420",
+          "instruction": "mov qword ptr [rsp + 0x20], rdi"
+        },
+        {
+          "offset": 40,
+          "bytes": "488bb424b8090000",
+          "instruction": "mov rsi, qword ptr [rsp + 0x9b8]"
+        },
+        {
+          "offset": 48,
+          "bytes": "4889742448",
+          "instruction": "mov qword ptr [rsp + 0x48], rsi"
+        },
+        {
+          "offset": 53,
+          "bytes": "488bb424b0090000",
+          "instruction": "mov rsi, qword ptr [rsp + 0x9b0]"
+        },
+        {
+          "offset": 61,
+          "bytes": "48898424e8000000",
+          "instruction": "mov qword ptr [rsp + 0xe8], rax"
+        },
+        {
+          "offset": 69,
+          "bytes": "48899424f0000000",
+          "instruction": "mov qword ptr [rsp + 0xf0], rdx"
+        },
+        {
+          "offset": 77,
+          "bytes": "48898c24f8000000",
+          "instruction": "mov qword ptr [rsp + 0xf8], rcx"
+        },
+        {
+          "offset": 85,
+          "bytes": "4c89842400010000",
+          "instruction": "mov qword ptr [rsp + 0x100], r8"
+        },
+        {
+          "offset": 93,
+          "bytes": "498b01",
+          "instruction": "mov rax, qword ptr [r9]"
+        },
+        {
+          "offset": 96,
+          "bytes": "4889842410010000",
+          "instruction": "mov qword ptr [rsp + 0x110], rax"
+        },
+        {
+          "offset": 104,
+          "bytes": "498b4108",
+          "instruction": "mov rax, qword ptr [r9 + 8]"
+        },
+        {
+          "offset": 108,
+          "bytes": "4889842418010000",
+          "instruction": "mov qword ptr [rsp + 0x118], rax"
+        },
+        {
+          "offset": 116,
+          "bytes": "498b4110",
+          "instruction": "mov rax, qword ptr [r9 + 0x10]"
+        },
+        {
+          "offset": 120,
+          "bytes": "4889842420010000",
+          "instruction": "mov qword ptr [rsp + 0x120], rax"
+        },
+        {
+          "offset": 128,
+          "bytes": "498b4118",
+          "instruction": "mov rax, qword ptr [r9 + 0x18]"
+        },
+        {
+          "offset": 132,
+          "bytes": "4889842428010000",
+          "instruction": "mov qword ptr [rsp + 0x128], rax"
+        },
+        {
+          "offset": 140,
+          "bytes": "488dbc2430010000",
+          "instruction": "lea rdi, [rsp + 0x130]"
+        },
+        {
+          "offset": 148,
+          "bytes": "ba28080000",
+          "instruction": "mov edx, 0x828"
+        },
+        {
+          "offset": 153,
+          "bytes": "e800000000",
+          "instruction": "call 0x9e"
+        }
+      ],
+      "name": "<q_periapt_continuity_identity_candidate[d53fabc23a826007]::durable::write_intent::account_root::AccountRootJournalRecovery>::resume_parent"
+    },
+    {
+      "symbol": "_RNvMs_NtNtNtNtNtCsij7jdMxXMCp_39q_periapt_continuity_identity_candidate7durable12write_intent12account_root8transfer6parentNtB8_6Owners13parent_owners",
+      "frame_bytes": 11688,
+      "object": "q_periapt_continuity_identity_candidate.4mb54a67wtkdjxbd3svz4mx97.0smksgc.rcgu.o",
+      "object_sha256": "022e8f0c2d42c5e2b3f822ab71ae0066abd0c2a5eedf2b75f673ddb5ef73e989",
+      "cfa_rows": [
+        {
+          "pc": 0,
+          "register": 7,
+          "offset": 8
+        },
+        {
+          "pc": 7,
+          "register": 7,
+          "offset": 4104
+        },
+        {
+          "pc": 22,
+          "register": 7,
+          "offset": 8200
+        },
+        {
+          "pc": 37,
+          "register": 7,
+          "offset": 11696
+        },
+        {
+          "pc": 825,
+          "register": 7,
+          "offset": 8
+        },
+        {
+          "pc": 826,
+          "register": 7,
+          "offset": 11696
+        }
+      ],
+      "cie_record_hex": "1c00000000000000017a504c5200017810079b000000001b1b0c070890010000",
+      "fde_record_hex": "280000002c06000000000000800300000400000000470e88204f0e88404f0eb05b0314030e08410eb05b0000",
+      "entry_instructions": [
+        {
+          "offset": 0,
+          "bytes": "4881ec00100000",
+          "instruction": "sub rsp, 0x1000"
+        },
+        {
+          "offset": 7,
+          "bytes": "48c7042400000000",
+          "instruction": "mov qword ptr [rsp], 0"
+        },
+        {
+          "offset": 15,
+          "bytes": "4881ec00100000",
+          "instruction": "sub rsp, 0x1000"
+        },
+        {
+          "offset": 22,
+          "bytes": "48c7042400000000",
+          "instruction": "mov qword ptr [rsp], 0"
+        },
+        {
+          "offset": 30,
+          "bytes": "4881eca80d0000",
+          "instruction": "sub rsp, 0xda8"
+        },
+        {
+          "offset": 37,
+          "bytes": "4c894c2420",
+          "instruction": "mov qword ptr [rsp + 0x20], r9"
+        },
+        {
+          "offset": 42,
+          "bytes": "4c89442428",
+          "instruction": "mov qword ptr [rsp + 0x28], r8"
+        },
+        {
+          "offset": 47,
+          "bytes": "48897c2430",
+          "instruction": "mov qword ptr [rsp + 0x30], rdi"
+        },
+        {
+          "offset": 52,
+          "bytes": "48897c2438",
+          "instruction": "mov qword ptr [rsp + 0x38], rdi"
+        },
+        {
+          "offset": 57,
+          "bytes": "488b8424b82d0000",
+          "instruction": "mov rax, qword ptr [rsp + 0x2db8]"
+        },
+        {
+          "offset": 65,
+          "bytes": "4889442440",
+          "instruction": "mov qword ptr [rsp + 0x40], rax"
+        },
+        {
+          "offset": 70,
+          "bytes": "488b8424b02d0000",
+          "instruction": "mov rax, qword ptr [rsp + 0x2db0]"
+        },
+        {
+          "offset": 78,
+          "bytes": "4889442448",
+          "instruction": "mov qword ptr [rsp + 0x48], rax"
+        },
+        {
+          "offset": 83,
+          "bytes": "48894c2450",
+          "instruction": "mov qword ptr [rsp + 0x50], rcx"
+        },
+        {
+          "offset": 88,
+          "bytes": "4889b424582d0000",
+          "instruction": "mov qword ptr [rsp + 0x2d58], rsi"
+        },
+        {
+          "offset": 96,
+          "bytes": "48899424602d0000",
+          "instruction": "mov qword ptr [rsp + 0x2d60], rdx"
+        },
+        {
+          "offset": 104,
+          "bytes": "4c898424682d0000",
+          "instruction": "mov qword ptr [rsp + 0x2d68], r8"
+        },
+        {
+          "offset": 112,
+          "bytes": "c68424572d000000",
+          "instruction": "mov byte ptr [rsp + 0x2d57], 0"
+        },
+        {
+          "offset": 120,
+          "bytes": "c68424572d000001",
+          "instruction": "mov byte ptr [rsp + 0x2d57], 1"
+        },
+        {
+          "offset": 128,
+          "bytes": "488b0500000000",
+          "instruction": "mov rax, qword ptr [rip]"
+        },
+        {
+          "offset": 135,
+          "bytes": "488dbc24081b0000",
+          "instruction": "lea rdi, [rsp + 0x1b08]"
+        },
+        {
+          "offset": 143,
+          "bytes": "ffd0",
+          "instruction": "call rax"
+        }
+      ],
+      "name": "<q_periapt_continuity_identity_candidate[d53fabc23a826007]::durable::write_intent::account_root::Owners>::parent_owners"
+    },
+    {
+      "symbol": "_RNvMNtNtNtCsij7jdMxXMCp_39q_periapt_continuity_identity_candidate10enrollment12account_root10transitionNtB4_6Owners26retained_transition_owners",
+      "frame_bytes": 14488,
+      "object": "q_periapt_continuity_identity_candidate.bs98pxhd4zw2d3xx15hb8yc65.0smksgc.rcgu.o",
+      "object_sha256": "9c5598827ae9ce29ee08ee08d3c820a6deaadb325be34fef91c6416a6d3e1ab8",
+      "cfa_rows": [
+        {
+          "pc": 0,
+          "register": 7,
+          "offset": 8
+        },
+        {
+          "pc": 7,
+          "register": 7,
+          "offset": 4104
+        },
+        {
+          "pc": 22,
+          "register": 7,
+          "offset": 8200
+        },
+        {
+          "pc": 37,
+          "register": 7,
+          "offset": 12296
+        },
+        {
+          "pc": 52,
+          "register": 7,
+          "offset": 14496
+        },
+        {
+          "pc": 466,
+          "register": 7,
+          "offset": 8
+        },
+        {
+          "pc": 467,
+          "register": 7,
+          "offset": 14496
+        }
+      ],
+      "cie_record_hex": "1c00000000000000017a504c5200017810079b000000001b1b0c070890010000",
+      "fde_record_hex": "2c0000009400000000000000e60100000400000000470e88204f0e88404f0e88604f0ea071039e010e08410ea0710000",
+      "entry_instructions": [
+        {
+          "offset": 0,
+          "bytes": "4881ec00100000",
+          "instruction": "sub rsp, 0x1000"
+        },
+        {
+          "offset": 7,
+          "bytes": "48c7042400000000",
+          "instruction": "mov qword ptr [rsp], 0"
+        },
+        {
+          "offset": 15,
+          "bytes": "4881ec00100000",
+          "instruction": "sub rsp, 0x1000"
+        },
+        {
+          "offset": 22,
+          "bytes": "48c7042400000000",
+          "instruction": "mov qword ptr [rsp], 0"
+        },
+        {
+          "offset": 30,
+          "bytes": "4881ec00100000",
+          "instruction": "sub rsp, 0x1000"
+        },
+        {
+          "offset": 37,
+          "bytes": "48c7042400000000",
+          "instruction": "mov qword ptr [rsp], 0"
+        },
+        {
+          "offset": 45,
+          "bytes": "4881ec98080000",
+          "instruction": "sub rsp, 0x898"
+        },
+        {
+          "offset": 52,
+          "bytes": "48897c2430",
+          "instruction": "mov qword ptr [rsp + 0x30], rdi"
+        },
+        {
+          "offset": 57,
+          "bytes": "4889742438",
+          "instruction": "mov qword ptr [rsp + 0x38], rsi"
+        },
+        {
+          "offset": 62,
+          "bytes": "4889542448",
+          "instruction": "mov qword ptr [rsp + 0x48], rdx"
+        },
+        {
+          "offset": 67,
+          "bytes": "488b442448",
+          "instruction": "mov rax, qword ptr [rsp + 0x48]"
+        },
+        {
+          "offset": 72,
+          "bytes": "4889442440",
+          "instruction": "mov qword ptr [rsp + 0x40], rax"
+        },
+        {
+          "offset": 77,
+          "bytes": "4883e007",
+          "instruction": "and rax, 7"
+        },
+        {
+          "offset": 81,
+          "bytes": "4883f800",
+          "instruction": "cmp rax, 0"
+        },
+        {
+          "offset": 85,
+          "bytes": "7519",
+          "instruction": "jne 0x70"
+        },
+        {
+          "offset": 87,
+          "bytes": "488b442440",
+          "instruction": "mov rax, qword ptr [rsp + 0x40]"
+        },
+        {
+          "offset": 92,
+          "bytes": "4883f800",
+          "instruction": "cmp rax, 0"
+        },
+        {
+          "offset": 96,
+          "bytes": "0f94c0",
+          "instruction": "sete al"
+        },
+        {
+          "offset": 99,
+          "bytes": "24ff",
+          "instruction": "and al, 0xff"
+        },
+        {
+          "offset": 101,
+          "bytes": "34ff",
+          "instruction": "xor al, 0xff"
+        },
+        {
+          "offset": 103,
+          "bytes": "a801",
+          "instruction": "test al, 1"
+        },
+        {
+          "offset": 105,
+          "bytes": "751c",
+          "instruction": "jne 0x87"
+        },
+        {
+          "offset": 107,
+          "bytes": "e915010000",
+          "instruction": "jmp 0x185"
+        },
+        {
+          "offset": 112,
+          "bytes": "488b742440",
+          "instruction": "mov rsi, qword ptr [rsp + 0x40]"
+        },
+        {
+          "offset": 117,
+          "bytes": "bf08000000",
+          "instruction": "mov edi, 8"
+        },
+        {
+          "offset": 122,
+          "bytes": "488d1500000000",
+          "instruction": "lea rdx, [rip]"
+        },
+        {
+          "offset": 129,
+          "bytes": "ff1500000000",
+          "instruction": "call qword ptr [rip]"
+        }
+      ],
+      "name": "<q_periapt_continuity_identity_candidate[d53fabc23a826007]::enrollment::account_root::Owners>::retained_transition_owners"
+    },
+    {
+      "symbol": "_RNvMs_NtNtNtCsij7jdMxXMCp_39q_periapt_continuity_identity_candidate10enrollment12account_root10transitionNtB6_29AccountRootEnrollmentRecovery23resume_transition_state",
+      "frame_bytes": 4712,
+      "object": "q_periapt_continuity_identity_candidate.bs98pxhd4zw2d3xx15hb8yc65.0smksgc.rcgu.o",
+      "object_sha256": "9c5598827ae9ce29ee08ee08d3c820a6deaadb325be34fef91c6416a6d3e1ab8",
+      "cfa_rows": [
+        {
+          "pc": 0,
+          "register": 7,
+          "offset": 8
+        },
+        {
+          "pc": 7,
+          "register": 7,
+          "offset": 4104
+        },
+        {
+          "pc": 22,
+          "register": 7,
+          "offset": 4720
+        },
+        {
+          "pc": 462,
+          "register": 7,
+          "offset": 8
+        },
+        {
+          "pc": 463,
+          "register": 7,
+          "offset": 4720
+        }
+      ],
+      "cie_record_hex": "1c00000000000000017a504c5200017810079b000000001b1b0c070890010000",
+      "fde_record_hex": "240000004003000000000000ef0100000400000000470e88204f0ef02403b8010e08410ef0240000",
+      "entry_instructions": [
+        {
+          "offset": 0,
+          "bytes": "4881ec00100000",
+          "instruction": "sub rsp, 0x1000"
+        },
+        {
+          "offset": 7,
+          "bytes": "48c7042400000000",
+          "instruction": "mov qword ptr [rsp], 0"
+        },
+        {
+          "offset": 15,
+          "bytes": "4881ec68020000",
+          "instruction": "sub rsp, 0x268"
+        },
+        {
+          "offset": 22,
+          "bytes": "4c890424",
+          "instruction": "mov qword ptr [rsp], r8"
+        },
+        {
+          "offset": 26,
+          "bytes": "48894c2428",
+          "instruction": "mov qword ptr [rsp + 0x28], rcx"
+        },
+        {
+          "offset": 31,
+          "bytes": "4889542420",
+          "instruction": "mov qword ptr [rsp + 0x20], rdx"
+        },
+        {
+          "offset": 36,
+          "bytes": "48897c2408",
+          "instruction": "mov qword ptr [rsp + 8], rdi"
+        },
+        {
+          "offset": 41,
+          "bytes": "4488c8",
+          "instruction": "mov al, r9b"
+        },
+        {
+          "offset": 44,
+          "bytes": "88442417",
+          "instruction": "mov byte ptr [rsp + 0x17], al"
+        },
+        {
+          "offset": 48,
+          "bytes": "48897c2418",
+          "instruction": "mov qword ptr [rsp + 0x18], rdi"
+        },
+        {
+          "offset": 53,
+          "bytes": "48898c2490000000",
+          "instruction": "mov qword ptr [rsp + 0x90], rcx"
+        },
+        {
+          "offset": 61,
+          "bytes": "4c89842498000000",
+          "instruction": "mov qword ptr [rsp + 0x98], r8"
+        },
+        {
+          "offset": 69,
+          "bytes": "2401",
+          "instruction": "and al, 1"
+        },
+        {
+          "offset": 71,
+          "bytes": "888424a6000000",
+          "instruction": "mov byte ptr [rsp + 0xa6], al"
+        },
+        {
+          "offset": 78,
+          "bytes": "488dbc24a8000000",
+          "instruction": "lea rdi, [rsp + 0xa8]"
+        },
+        {
+          "offset": 86,
+          "bytes": "ba70090000",
+          "instruction": "mov edx, 0x970"
+        },
+        {
+          "offset": 91,
+          "bytes": "e800000000",
+          "instruction": "call 0x60"
+        }
+      ],
+      "name": "<q_periapt_continuity_identity_candidate[d53fabc23a826007]::enrollment::account_root::AccountRootEnrollmentRecovery>::resume_transition_state"
+    }
+  ]
+}

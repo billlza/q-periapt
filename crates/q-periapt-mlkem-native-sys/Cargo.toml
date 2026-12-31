@@ -21,6 +21,7 @@ include = [
     "/src/*.c",
     "/src/*.h",
     "/src/*.rs",
+    "/src/chained/**",
     "/vendor/INVENTORY.sha256",
     "/vendor/LICENSE-INVENTORY.md",
     "/vendor/LICENSE.mlkem-native",
@@ -35,9 +36,16 @@ include = [
 workspace = true
 
 [features]
+# Opt-in public key expansion. Standard operations are unchanged.
+prepared-peer = ["dep:tempfile"]
+# Experimental 64-bit portable encapsulation. Does not enable SIMD dispatch.
+portable-one-shot = ["prepared-peer"]
+# Single public decode on AArch64 Linux GNU and macOS, retaining native assembly.
+aarch64-one-shot = ["prepared-peer"]
 # Candidate only until Linux runtime, binary CT and performance gates qualify it.
 # Always includes the same-algorithm portable path and checks CPU/OS support.
 linux-x86_64-avx2 = []
+linux-x86_64-avx512 = ["linux-x86_64-avx2"]
 
 [build-dependencies]
 # Pin the current C build driver for repeatable target-specific qualification.
@@ -45,6 +53,8 @@ linux-x86_64-avx2 = []
 # The default maintenance profile retains its historical cc 1.2.67 contract;
 # its frozen receipts do not qualify this dependency or the SDK 0.2 binaries.
 cc = "=1.12.0"
+# Only opt-in builds need a private generated include directory on the host.
+tempfile = { version = "=3.27.0", optional = true }
 
 [dev-dependencies]
 sha3 = { version = "=0.12.0", default-features = false }

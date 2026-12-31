@@ -1,0 +1,345 @@
+{
+  "schema": 1,
+  "repository": "billlza/q-periapt",
+  "assembled_at": "2026-12-13T01:52:41.155424+00:00",
+  "lanes": [
+    {
+      "lane": "main",
+      "base_commit": "c3ee37bfed36190e171bcf9d57a420e120d626ce",
+      "source_commit": "5e94a6dad1c54a77d5c330cda75e95db3b91d046",
+      "source_tree": "2e1512150b39c793b2ca7e89836bc0eaa8fa5317",
+      "tests": 151,
+      "warnings": "error",
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsed_seconds": 12.204252819999965,
+      "raw_log_sha256": "c5bb3b2d4b5a1f941c022dfe5523867d1148962b55fcc4c9292aabde32a98448",
+      "raw_log_bytes": 28483,
+      "source_bundle": "main-source.bundle",
+      "bundle_prerequisite": "c3ee37bfed36190e171bcf9d57a420e120d626ce"
+    },
+    {
+      "lane": "030",
+      "base_commit": "86b0282f0a6cdd93d2b4f01152d4ba8fe4524a3b",
+      "source_commit": "d9e1e709c0917c88045ceaf4f382d1a0388f3d6e",
+      "source_tree": "4a6eb283c2fc867dccaf4a45d191861791e2abe8",
+      "tests": 151,
+      "warnings": "error",
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "elapsed_seconds": 12.6094555640002,
+      "raw_log_sha256": "a374db85407fcca01ae0ca5830da38aae80ee651aa518fce06fa62c3f51fe030",
+      "raw_log_bytes": 28481,
+      "source_bundle": "030-source.bundle",
+      "bundle_prerequisite": "86b0282f0a6cdd93d2b4f01152d4ba8fe4524a3b"
+    }
+  ],
+  "validation_scope": "151 adjacent Android SDK/AGP and publication receipt I/O tests per lane, independent existing .git checkout. This packet does not certify hosted CI completion or a release.",
+  "new_executable_sources": false,
+  "final_source_sdk_sha256": "56b54cbf422bd4a14fb83b798580d98be23945ab91b66368e2dca6f07f2a0705",
+  "artifacts": [
+    {
+      "path": "030-bundle-verify.txt.gz",
+      "bytes": 235,
+      "sha256": "5fb6c28880a251d5d21c98561338d2e2b53c567f2065a23f5b51c5df4faad731"
+    },
+    {
+      "path": "030-source-preservation.json",
+      "bytes": 84450,
+      "sha256": "c7b99af3511fefcd8c528a1daf3959bdf33796fea1b17227a6c3e6b10ba4d6b1"
+    },
+    {
+      "path": "030-source.bundle",
+      "bytes": 674023,
+      "sha256": "6f5ac548d9ad9ef547a2b3cab4bf1757671241207b1b8f356bb5b2e7de3be684"
+    },
+    {
+      "path": "030-tests.json",
+      "bytes": 37976,
+      "sha256": "7d2cc9c5d4038526ec466960e24d3731f20ab43d801808cfef209b0daf7d2348"
+    },
+    {
+      "path": "030-tests.log.gz",
+      "bytes": 4626,
+      "sha256": "7f932d56dbc795922c5357753d843f68c4f520e88db5ec17ff10efd1b89563c5"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6113,
+      "sha256": "05b6878e6de23a4c5a366c7a073282b910637fad89675801d95d58a3ec7f32c7"
+    },
+    {
+      "path": "codeql/FINAL-EVIDENCE-MANIFEST.json",
+      "bytes": 3897,
+      "sha256": "866e51db1844090bf6e1e321e3f87363a0d091e2c98022e06239ffc313e74f8f"
+    },
+    {
+      "path": "codeql/FINAL-INDEPENDENT-REVIEW.json",
+      "bytes": 6848,
+      "sha256": "888d6f6944ef76b2f3f2a239f681efd256028a660a5487d2df01b359e8e0ba57"
+    },
+    {
+      "path": "codeql/FIX-SOURCE-qualified.json",
+      "bytes": 1005,
+      "sha256": "28c3df447399658e1b758bb13a3ac4ddb54eb00494c86507ba9041d29ba5aa41"
+    },
+    {
+      "path": "codeql/RETENTION-MANIFEST.json",
+      "bytes": 11001,
+      "sha256": "85cbc178bd5cc5ab718af4eaa1c756b3058315b1b0ce26464e21e91b3000031c"
+    },
+    {
+      "path": "codeql/python-query-inventory.json",
+      "bytes": 13926,
+      "sha256": "3a0466522155c2c1461eaa698a339f69857c2968207f53b4e3c9dedde40ba353"
+    },
+    {
+      "path": "codeql/python-scan-030-qualified/COVERAGE.json",
+      "bytes": 575,
+      "sha256": "afb353d2dbbcfaa7e584189cae66c11ea6190f5f5e7d7c47c41307058104e3c7"
+    },
+    {
+      "path": "codeql/python-scan-030-qualified/FOCUS.json",
+      "bytes": 5411,
+      "sha256": "3b96253cf12f4c1349379c72ea5e779f244f099e0f7658dd5f91550f89c7f521"
+    },
+    {
+      "path": "codeql/python-scan-030-qualified/QUERY-OUTPUTS.json",
+      "bytes": 19568,
+      "sha256": "6ea72c343ca679da0e4cc80377cbb2d145d75d873253ca7ee32a562182c7c703"
+    },
+    {
+      "path": "codeql/python-scan-030-qualified/RESULT-SUMMARY.json",
+      "bytes": 596,
+      "sha256": "1c511f9a9992e87eb445add764347022b9681a5ef0497274d95b4a66d4029b73"
+    },
+    {
+      "path": "codeql/python-scan-030-qualified/RESULT.json.gz",
+      "bytes": 18313,
+      "sha256": "f63100fdd8d8d6ce108888549b76cfef27140daa8afd6b0ca4ec708db6979968"
+    },
+    {
+      "path": "codeql/python-scan-030-qualified/SOURCE.json.gz",
+      "bytes": 53916,
+      "sha256": "6b677b558e5576f983d3d0d4e576a037089fd976a95e032a1aaefb9ca056f7fe"
+    },
+    {
+      "path": "codeql/python-scan-030-qualified/analyze.json",
+      "bytes": 957,
+      "sha256": "37793e53678b641fb8ba87deb8fc1a16bf8118251e0d33f247f6f71729d17d93"
+    },
+    {
+      "path": "codeql/python-scan-030-qualified/analyze.stderr.gz",
+      "bytes": 2307,
+      "sha256": "dcfc22e6a978b40bda7e94269efee5a612ffa9f3d4a3e7dfa3b61ad407d6b0f2"
+    },
+    {
+      "path": "codeql/python-scan-030-qualified/analyze.stdout.gz",
+      "bytes": 165,
+      "sha256": "4665986198ef96f05b6b010af257b2e6bad15ce48b9c5d13c25fd9c69347f36f"
+    },
+    {
+      "path": "codeql/python-scan-030-qualified/create.json",
+      "bytes": 850,
+      "sha256": "c1c2ae224d5355b948e1795c2eff2a5f6a9f1590a1c76d69de235d87b222df06"
+    },
+    {
+      "path": "codeql/python-scan-030-qualified/create.stderr.gz",
+      "bytes": 390,
+      "sha256": "1191c16266c9af4809b605c48122c78751ca3b175a1273356808ea2e7d53cff8"
+    },
+    {
+      "path": "codeql/python-scan-030-qualified/create.stdout.gz",
+      "bytes": 20014,
+      "sha256": "2e8fd5f377b100a11d295349d87a5be8c283d0ea40bc6bc937e5f6d94a9625e8"
+    },
+    {
+      "path": "codeql/python-scan-030-qualified/results.sarif.gz",
+      "bytes": 258062,
+      "sha256": "4a15ed46d4c26fcd014d787fd5a6c4b9be047c74e6aadc2518036e4c7f239db1"
+    },
+    {
+      "path": "codeql/python-scan-config.yml",
+      "bytes": 105,
+      "sha256": "473c49c525780a0b08427689f463cf2776199f32ffbede19848f44dd727afb41"
+    },
+    {
+      "path": "codeql/python-scan-main-qualified/COVERAGE.json",
+      "bytes": 575,
+      "sha256": "b8472bd245ab76e81c53250a3ae10e06f74b6ce5a6310e534e43d11ba8e8c940"
+    },
+    {
+      "path": "codeql/python-scan-main-qualified/FOCUS.json",
+      "bytes": 3521,
+      "sha256": "8f7036c26da6305cf0cae42c51563bb3ec4ad4b5c5e65cab502bb3a21ba3507e"
+    },
+    {
+      "path": "codeql/python-scan-main-qualified/QUERY-OUTPUTS.json",
+      "bytes": 19568,
+      "sha256": "544ba1e21622dc2f4b6330f03c122fddbe8945a4b12a3efa6fe13320e265e8b1"
+    },
+    {
+      "path": "codeql/python-scan-main-qualified/RESULT-SUMMARY.json",
+      "bytes": 596,
+      "sha256": "4384f5ba5caf05ffddec4ba3be6c54f49c3d814e4102f70a134abc44b2de9142"
+    },
+    {
+      "path": "codeql/python-scan-main-qualified/RESULT.json.gz",
+      "bytes": 18338,
+      "sha256": "67322d1c3cf6a4f71e11cedc74dfdd8d06c60fbba2b8f1eda5993339cc99bfba"
+    },
+    {
+      "path": "codeql/python-scan-main-qualified/SOURCE.json.gz",
+      "bytes": 56080,
+      "sha256": "07a17dca2f0a95dee99b408c948a5a95b3cc5c6a782f0bb6987205ea3f049f53"
+    },
+    {
+      "path": "codeql/python-scan-main-qualified/analyze.json",
+      "bytes": 959,
+      "sha256": "67122bea31f8f671bbd0aad59083cb815b75368704eb3910df89667764859497"
+    },
+    {
+      "path": "codeql/python-scan-main-qualified/analyze.stderr.gz",
+      "bytes": 2330,
+      "sha256": "28da1534fb90df652a545fb1a7417d9b7f5d1abd1e1eae96917da6f5ae505cc9"
+    },
+    {
+      "path": "codeql/python-scan-main-qualified/analyze.stdout.gz",
+      "bytes": 165,
+      "sha256": "ca207be51eedd7e9a5bd342f3222d2a4f1875d7ed2f4bbdfd748444c709745af"
+    },
+    {
+      "path": "codeql/python-scan-main-qualified/create.json",
+      "bytes": 850,
+      "sha256": "fb70bda6dc0388045a9f8ee2f9b762fad90eb93e708e91b95d81283f1b5a23f1"
+    },
+    {
+      "path": "codeql/python-scan-main-qualified/create.stderr.gz",
+      "bytes": 385,
+      "sha256": "9f1b34b386ecaa55c80bcc105efbf96b388935f7d34b31b8ad7753ecabba17bf"
+    },
+    {
+      "path": "codeql/python-scan-main-qualified/create.stdout.gz",
+      "bytes": 20735,
+      "sha256": "58f93571a97c829c4e30c7f886e648dfd9f432c51a5658827464875b9fb0ee93"
+    },
+    {
+      "path": "codeql/python-scan-main-qualified/results.sarif.gz",
+      "bytes": 259766,
+      "sha256": "96c83e421ad572d413607410a9c2a0b471c2f37eb7f9c82e1d55a1294eaa805c"
+    },
+    {
+      "path": "codeql/run-python-scan-030-qualified.py.txt",
+      "bytes": 5391,
+      "sha256": "e1adb7d866759ed23f89f144366093e94b1e45aca7d615d5287dda91bab8e34f"
+    },
+    {
+      "path": "codeql/run-python-scan-main-qualified.py.txt",
+      "bytes": 5238,
+      "sha256": "c2695d31e7d343ce6efb3d458b7543d13b543ab92eb139769104341848bd7487"
+    },
+    {
+      "path": "control-flow-review.json",
+      "bytes": 2264,
+      "sha256": "6626003e98ea2097b91417f6b656f49372e428b9a8e78561d7859b9af7d2e493"
+    },
+    {
+      "path": "main-bundle-verify.txt.gz",
+      "bytes": 236,
+      "sha256": "c4be60fe304dd958618ac425f9ceba0954468b346f7bf31875fb2b6b4f2eb15d"
+    },
+    {
+      "path": "main-source.bundle",
+      "bytes": 7507,
+      "sha256": "bfff0576600d3d886daaf40ee98c80e1e57c9800e0dca3accc78e638315992a6"
+    },
+    {
+      "path": "main-tests.json",
+      "bytes": 37978,
+      "sha256": "64f7c1b843c45df80aea37852a080d212eca5b901fdbe5077765c18c1e2104ce"
+    },
+    {
+      "path": "main-tests.log.gz",
+      "bytes": 4626,
+      "sha256": "4f594e71091b87a92bf0482d2c65fdd3fb6a6aec3361092bb8c9bb3c78088058"
+    },
+    {
+      "path": "queue-cleanup.json",
+      "bytes": 2650,
+      "sha256": "41170ffcdf4cbbb94f40f8a806a4a9c71de83093d1dd9bdb31f59cd38082f12c"
+    },
+    {
+      "path": "reference-continuation-audit.json",
+      "bytes": 17229,
+      "sha256": "45220e1c73ffa7a4bac5c06598268a4daf56684c5a6b98e953d7c4224f9358f7"
+    },
+    {
+      "path": "reference-upload-scope-review.json",
+      "bytes": 1108,
+      "sha256": "d5258ac14118e24e04a17d113b9c64ae09a275377db77ee53d0486284af6e76e"
+    },
+    {
+      "path": "source-and-helper-identity.json",
+      "bytes": 1454,
+      "sha256": "e100b8f121ccabd4e5fd6d46ac52ac83584d638c016221c75fc43a2983e62a40"
+    },
+    {
+      "path": "validation-harness.py.txt",
+      "bytes": 4602,
+      "sha256": "078cbd022af20eb9ae460c643666df170bc69b21377597fbfcd52abb178bb91e"
+    }
+  ],
+  "extended_at": "2026-12-13T01:54:36.634934+00:00",
+  "static_analysis": {
+    "codeql": "2.27.6",
+    "query_pack": "codeql/python-queries@1.9.2",
+    "queries": 52,
+    "threat_models": [
+      "local"
+    ],
+    "branches": [
+      {
+        "source_commit": "5e94a6dad1c54a77d5c330cda75e95db3b91d046",
+        "source_tree": "2e1512150b39c793b2ca7e89836bc0eaa8fa5317",
+        "python_source_count": 1045,
+        "full_sarif_records": 1409,
+        "primary_findings_on_changed_lines": 0,
+        "codeflow_intersections_with_changed_lines": 4,
+        "original_retry_log_sinks_absent": true,
+        "hosted_verdict": "pending"
+      },
+      {
+        "source_commit": "d9e1e709c0917c88045ceaf4f382d1a0388f3d6e",
+        "source_tree": "4a6eb283c2fc867dccaf4a45d191861791e2abe8",
+        "python_source_count": 1007,
+        "full_sarif_records": 1408,
+        "primary_findings_on_changed_lines": 0,
+        "codeflow_intersections_with_changed_lines": 4,
+        "original_retry_log_sinks_absent": true,
+        "hosted_verdict": "pending"
+      }
+    ]
+  },
+  "lossless_retention": [
+    {
+      "original_path": "validation/030-bundle-verify.txt",
+      "original_bytes": 321,
+      "original_sha256": "ce84f749b86261c97252b4b04bbd286d02f84154d070ee2a66fe66999c1814cf",
+      "retained_path": "validation/030-bundle-verify.txt.gz",
+      "retained_bytes": 235,
+      "retained_sha256": "5fb6c28880a251d5d21c98561338d2e2b53c567f2065a23f5b51c5df4faad731",
+      "encoding": "gzip"
+    },
+    {
+      "original_path": "validation/main-bundle-verify.txt",
+      "original_bytes": 322,
+      "original_sha256": "fb8a6926cb6aa7aa692f379f381fdaacd8466ca33b99addb47e6450622ebe4ca",
+      "retained_path": "validation/main-bundle-verify.txt.gz",
+      "retained_bytes": 236,
+      "retained_sha256": "c4be60fe304dd958618ac425f9ceba0954468b346f7bf31875fb2b6b4f2eb15d",
+      "encoding": "gzip"
+    }
+  ]
+}

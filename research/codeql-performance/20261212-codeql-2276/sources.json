@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "source_base_commit": "a0f4d3bccd960288c9c43040a3e429fe04bb6415",
+  "action": {
+    "tag": "refs/tags/v4.39.6",
+    "tag_object": "ffc7fcb0bf2af26a8781c331b5da2f3c9cbe7a2e",
+    "peeled_commit": "819595899d1cfe1cc8699600736abce75d59edb3",
+    "tag_verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    },
+    "defaults": {
+      "bundleVersion": "codeql-bundle-v2.27.6",
+      "cliVersion": "2.27.6",
+      "priorBundleVersion": "codeql-bundle-v2.27.5",
+      "priorCliVersion": "2.27.5"
+    },
+    "defaults_url": "https://github.com/github/codeql-action/blob/819595899d1cfe1cc8699600736abce75d59edb3/src/defaults.json"
+  },
+  "bundle": {
+    "release_id": 452948920,
+    "release_tag": "codeql-bundle-v2.27.6",
+    "published_at": "2026-11-24T09:57:45Z",
+    "metadata_url": "https://api.github.com/repos/github/codeql-action/releases/tags/codeql-bundle-v2.27.6",
+    "assets": [
+      {
+        "id": 772587758,
+        "name": "codeql-bundle-linux64.tar.gz",
+        "bytes": 696152722,
+        "digest": "sha256:89824352b54c92eaff54dfcd27cfada6cb579a4c09d6668eba01a32d5a63745d",
+        "url": "https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.6/codeql-bundle-linux64.tar.gz"
+      },
+      {
+        "id": 772587753,
+        "name": "codeql-bundle-linux64.tar.gz.checksum.txt",
+        "bytes": 95,
+        "digest": "sha256:a52ed18a568fd485ebf56a72d19b6c9c80bfdf5f02e85948ddd40cef7d36a15f",
+        "url": "https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.6/codeql-bundle-linux64.tar.gz.checksum.txt"
+      },
+      {
+        "id": 772592495,
+        "name": "codeql-bundle-osx64.tar.gz",
+        "bytes": 1260469923,
+        "digest": "sha256:991a83be952f0276c1901bc27b40f4898a2d44a91ab752607aa0ce7c5c17e27a",
+        "url": "https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.6/codeql-bundle-osx64.tar.gz"
+      },
+      {
+        "id": 772592950,
+        "name": "codeql-bundle-osx64.tar.gz.checksum.txt",
+        "bytes": 93,
+        "digest": "sha256:04e3fb5f6f2bc6a2dff87cd94767553a267d70c762e84e2d41a754898e8fffed",
+        "url": "https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.6/codeql-bundle-osx64.tar.gz.checksum.txt"
+      },
+      {
+        "id": 772595944,
+        "name": "codeql-bundle-rust-linux64.tar.zst",
+        "bytes": 98453434,
+        "digest": "sha256:f414638c092843f32185745676a9f737aa7bfbb47606f7756668e94cdad30896",
+        "url": "https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.6/codeql-bundle-rust-linux64.tar.zst"
+      }
+    ]
+  },
+  "extractor": {
+    "toolchain_source_url": "https://github.com/github/codeql/blob/codeql-cli/v2.27.6/rust/extractor/src/toolchain.rs",
+    "fixed_rust_toolchain": "1.99.0",
+    "source_line": "const FIXED_RUST_TOOLCHAIN: &str = \"1.99.0\";"
+  }
+}

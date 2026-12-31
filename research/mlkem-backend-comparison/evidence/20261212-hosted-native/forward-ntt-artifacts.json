@@ -1,0 +1,38 @@
+{
+  "run_id": 49012690868,
+  "workflow_status": "completed",
+  "workflow_conclusion": "success",
+  "head_commit": "c558e7e3466716343b345cf7cbf71b4d0a1caba1",
+  "artifacts": [
+    {
+      "id": 16634586820,
+      "name": "forward-ntt-native-avx512-1",
+      "size_in_bytes": 34409,
+      "digest": "sha256:9b874dcf0f3009dce56d3810516f804d2b6222e178d0bf46448eed8af323cc4d",
+      "created_at": "2026-12-12T19:28:50Z",
+      "workflow_run": {
+        "id": 49012690868,
+        "repository_id": 1279236693,
+        "head_repository_id": 1279236693,
+        "head_branch": "performance/codeql-ntt-030",
+        "head_sha": "c558e7e3466716343b345cf7cbf71b4d0a1caba1"
+      },
+      "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16634586820"
+    },
+    {
+      "id": 16634073536,
+      "name": "forward-ntt-linux-x86-64",
+      "size_in_bytes": 31361,
+      "digest": "sha256:deede2efbafe2ca141e161b5d4c31dfdfa96dc9e3a53343e06f015cc3ed99fc6",
+      "created_at": "2026-12-12T19:21:04Z",
+      "workflow_run": {
+        "id": 49012690868,
+        "repository_id": 1279236693,
+        "head_repository_id": 1279236693,
+        "head_branch": "performance/codeql-ntt-030",
+        "head_sha": "c558e7e3466716343b345cf7cbf71b4d0a1caba1"
+      },
+      "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16634073536"
+    }
+  ]
+}

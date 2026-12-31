@@ -1,0 +1,96 @@
+{
+  "schema": 1,
+  "windows": {
+    "head_commit": "c3ee37bfed36190e171bcf9d57a420e120d626ce",
+    "actual_checkout_commit": "9f2b3db04106f9795f7d8fd5911065e962c3f83d",
+    "tree": "8eadda4cd2157f95c4cf08f43e6402a4231387c3",
+    "run_id": 49028217533,
+    "native_profiles": [
+      {
+        "name": "windows-installed-c-windows-2022-release",
+        "artifact_id": 16648897289,
+        "archive_bytes": 20066456,
+        "archive_digest": "sha256:bfd632b8805f8682978a336756eb179342134516af2edbe8ac91abd1418ab86c",
+        "checkout": "9f2b3db04106f9795f7d8fd5911065e962c3f83d",
+        "owned_connection_returncode": 0,
+        "owned_connection_summary": "ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 75.89s",
+        "c_owner_returncode": 0,
+        "c_owner_summary": "ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 134.77s"
+      },
+      {
+        "name": "windows-installed-c-windows-2022-debug",
+        "artifact_id": 16648734929,
+        "archive_bytes": 20854877,
+        "archive_digest": "sha256:f252801dd0a1d4a14ed355b3fe42184576dc106daadbfccb0c7a15fe4ea71c07",
+        "checkout": "9f2b3db04106f9795f7d8fd5911065e962c3f83d",
+        "owned_connection_returncode": 0,
+        "owned_connection_summary": "ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 89.25s",
+        "c_owner_returncode": 0,
+        "c_owner_summary": "ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 156.24s"
+      },
+      {
+        "name": "windows-installed-c-windows-2025-debug",
+        "artifact_id": 16648399702,
+        "archive_bytes": 20845985,
+        "archive_digest": "sha256:033de2918ba3789e427c3a491296edeb1a250270195430270acef905c106dff9",
+        "checkout": "9f2b3db04106f9795f7d8fd5911065e962c3f83d",
+        "owned_connection_returncode": 0,
+        "owned_connection_summary": "ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 86.72s",
+        "c_owner_returncode": 0,
+        "c_owner_summary": "ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 149.59s"
+      },
+      {
+        "name": "windows-installed-c-windows-2025-release",
+        "artifact_id": 16647690891,
+        "archive_bytes": 20056317,
+        "archive_digest": "sha256:b304df3ef109386d144a3a35e8f403040cc5f8d9dd3f0b64bc16958dd478c322",
+        "checkout": "9f2b3db04106f9795f7d8fd5911065e962c3f83d",
+        "owned_connection_returncode": 0,
+        "owned_connection_summary": "ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 63.88s",
+        "c_owner_returncode": 0,
+        "c_owner_summary": "ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 119.08s"
+      }
+    ],
+    "remaining_separate_jobs": [
+      "public-readback (windows-2022)",
+      "public-readback (windows-2025)"
+    ]
+  },
+  "android": {
+    "head_commit": "86b0282f0a6cdd93d2b4f01152d4ba8fe4524a3b",
+    "actual_checkout_commit": "2997e3ee4a3ea5e613fda12a64a995e24c37e6e1",
+    "tree": "7e0826f17125077d79c59471b31b1e4b08465cd0",
+    "run_id": 49029338033,
+    "job_id": 150838013067,
+    "artifact_id": 16647690110,
+    "archive_bytes": 73964362,
+    "archive_sha256": "fcb442524b891fb9fb087a98d09f17d7719b3ce208a992241c40262f01382750",
+    "target": {
+      "kind": "emulator",
+      "api": 35,
+      "abi": "x86_64",
+      "page_size": 16384
+    },
+    "profiles": {
+      "full": {
+        "status": "pass",
+        "tests": [
+          "sdkOwnersAndPurposeKeys",
+          "sdkExpertCancellationAndInputSnapshot",
+          "sdkSignedPolicyRevocationAndRecovery"
+        ]
+      },
+      "minimal": {
+        "status": "pass",
+        "tests": [
+          "runtimeVersionOnly"
+        ]
+      }
+    },
+    "original_stage_release_claim_eligible": false,
+    "remaining_separate_jobs": [
+      "bindings-android-runtime-replay-api35-16k"
+    ]
+  },
+  "archive_verification": "All five complete platform archives were checked against their GitHub sizes and SHA-256 digests, and all ZIP members passed CRC. This packet stores selected original members as deterministic gzip, with raw-byte hashes; large SDK payloads remain in the original Actions artifacts."
+}

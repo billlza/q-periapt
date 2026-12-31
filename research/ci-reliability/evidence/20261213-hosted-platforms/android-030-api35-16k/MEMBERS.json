@@ -1,0 +1,52 @@
+{
+  "android-sdk-runtime-stage-api35-16k/REPORT.json": {
+    "file": "android-sdk-runtime-stage-api35-16k__REPORT.json.gz",
+    "bytes": 10369,
+    "sha256": "94f676c33e727dcb16c91a3670d1a6f1ebab630ccbffc75d75eb2fabcc121a70"
+  },
+  "android-system-image-runtime/REPORT.json": {
+    "file": "android-system-image-runtime__REPORT.json.gz",
+    "bytes": 7209,
+    "sha256": "69016ac62f806138049b44edb7b2251da62c9d8b2d05945c5d7dd673efe4d53f"
+  },
+  "qperiapt-android-device-smoke-runs/6097f77a7b08496fa37d2976f0d76c57/proof/agp-evidence/proof.json": {
+    "file": "qperiapt-android-device-smoke-runs__6097f77a7b08496fa37d2976f0d76c57__proof__agp-evidence__proof.json.gz",
+    "bytes": 10777,
+    "sha256": "9ae28a5af2aa1a0aa74709844afeba6343776129e41ab258b4f6146446fb9919"
+  },
+  "qperiapt-android-device-smoke-runs/6097f77a7b08496fa37d2976f0d76c57/proof/agp-evidence/runtime/evidence/qperiapt-android-device-result.json": {
+    "file": "qperiapt-android-device-smoke-runs__6097f77a7b08496fa37d2976f0d76c57__proof__agp-evidence__runtime__evidence__qperiapt-android-device-result.json.gz",
+    "bytes": 147,
+    "sha256": "2ca47aaaa17cda630634c0ad9b045485ecc436829599b2ecef149177bed0f841"
+  },
+  "qperiapt-android-device-smoke-runs/6097f77a7b08496fa37d2976f0d76c57/proof/qperiapt-android-device-proof.json": {
+    "file": "qperiapt-android-device-smoke-runs__6097f77a7b08496fa37d2976f0d76c57__proof__qperiapt-android-device-proof.json.gz",
+    "bytes": 10777,
+    "sha256": "9ae28a5af2aa1a0aa74709844afeba6343776129e41ab258b4f6146446fb9919"
+  },
+  "qperiapt-android-device-smoke-runs/90e3390e583de3ef05ed7ec8259fa7a8/proof/agp-evidence/proof.json": {
+    "file": "qperiapt-android-device-smoke-runs__90e3390e583de3ef05ed7ec8259fa7a8__proof__agp-evidence__proof.json.gz",
+    "bytes": 10872,
+    "sha256": "53a65f0fe75db6ec270a5978f41ff43e0ab2ed5231f7c4f8930ee16465d4d806"
+  },
+  "qperiapt-android-device-smoke-runs/90e3390e583de3ef05ed7ec8259fa7a8/proof/agp-evidence/runtime/evidence/qperiapt-android-device-result.json": {
+    "file": "qperiapt-android-device-smoke-runs__90e3390e583de3ef05ed7ec8259fa7a8__proof__agp-evidence__runtime__evidence__qperiapt-android-device-result.json.gz",
+    "bytes": 233,
+    "sha256": "8de2713b18a5a8e7603da17ffb60c38f05a675b942dd8749ba4cf4343d7e3fed"
+  },
+  "qperiapt-android-device-smoke-runs/90e3390e583de3ef05ed7ec8259fa7a8/proof/qperiapt-android-device-proof.json": {
+    "file": "qperiapt-android-device-smoke-runs__90e3390e583de3ef05ed7ec8259fa7a8__proof__qperiapt-android-device-proof.json.gz",
+    "bytes": 10872,
+    "sha256": "53a65f0fe75db6ec270a5978f41ff43e0ab2ed5231f7c4f8930ee16465d4d806"
+  },
+  "qperiapt-android-device-smoke-runs/6097f77a7b08496fa37d2976f0d76c57/proof/agp-evidence/instrumentation.txt": {
+    "file": "qperiapt-android-device-smoke-runs__6097f77a7b08496fa37d2976f0d76c57__proof__agp-evidence__instrumentation.txt.gz",
+    "bytes": 504,
+    "sha256": "99ae64a7ea66c8ea2254c6aad65e8b495025b552d108beaef316263b2822fe43"
+  },
+  "qperiapt-android-device-smoke-runs/90e3390e583de3ef05ed7ec8259fa7a8/proof/agp-evidence/instrumentation.txt": {
+    "file": "qperiapt-android-device-smoke-runs__90e3390e583de3ef05ed7ec8259fa7a8__proof__agp-evidence__instrumentation.txt.gz",
+    "bytes": 620,
+    "sha256": "eeca8434adca4f6eb60ea02c63f50f577c333d41934fd64ff95d7f84e049a932"
+  }
+}

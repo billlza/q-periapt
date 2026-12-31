@@ -1,0 +1,5248 @@
+{
+  "schema": 1,
+  "scan_source_commit": "5e94a6dad1c54a77d5c330cda75e95db3b91d046",
+  "scan_source_tree": "2e1512150b39c793b2ca7e89836bc0eaa8fa5317",
+  "integrated_source_commit": "51005eeb618395b7e2e136beb56fa48654b48028",
+  "integrated_source_tree": "b2741420558a38adfa9710e89bce3dcc52557962",
+  "integration_parents": [
+    "5e94a6dad1c54a77d5c330cda75e95db3b91d046",
+    "64512185129f566ad81101b4a3ece18686e76fec"
+  ],
+  "new_main_commit": "64512185129f566ad81101b4a3ece18686e76fec",
+  "changed_files_from_scanned_tree": [
+    "Cargo.lock"
+  ],
+  "python_input_count": 1045,
+  "python_paths_modes_and_blob_ids_identical": true,
+  "python_inputs": {
+    "artifact/android_agp_build.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "51f3210c392e54dc82f335f877b99c3f2c9d4f55"
+    },
+    "artifact/android_agp_consumer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "00cdd99732f6fa52d143d084602accdb873e00ac"
+    },
+    "artifact/android_agp_consumer_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d0103b1c760a2ac407f48b0ef3a35cd9d5e84520"
+    },
+    "artifact/android_agp_test_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "13c8759d7422701f8f9e48a7cc7405fba1e48504"
+    },
+    "artifact/android_bounded_command.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6d406503655c8f677942fbac6d86aadca8324c41"
+    },
+    "artifact/android_device_proof.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "19c654b0fc78eb43ee4f39a8cee688822a26515f"
+    },
+    "artifact/android_elf.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "724119ebf456efe0f55c148a9ab6e97981c7a837"
+    },
+    "artifact/android_emulator_control.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f76a7cdc37f41e81284537df7bb425ae22b1d982"
+    },
+    "artifact/android_instrumentation_control.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7b91cb2cfb6f3f6ca0e9026488728445984ccc86"
+    },
+    "artifact/android_maintenance_bundle.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5916c5d7c90ecd7ff342eced52b836854e8132b7"
+    },
+    "artifact/android_runtime_control.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "889e21179d3279c5ac5840cb43d6c145232e65e2"
+    },
+    "artifact/android_runtime_profile.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7f54f80a9375514a68e669fd28aa56a956f0ba2d"
+    },
+    "artifact/android_runtime_state.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d13b3debf1c252618743fa750d4c020b9db24bdb"
+    },
+    "artifact/android_sdk_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f5a5628105eb778d8aaa46cb655668d724f0f57d"
+    },
+    "artifact/android_sdk_runtime_replay.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "692b2b3b77a347bbcc48271b37834fd37abab3a3"
+    },
+    "artifact/android_system_image_runtime.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ed2746ee9e2e5ac328da481ca16e1c3749161e07"
+    },
+    "artifact/android_task_lifecycle.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0f8cb244d004a546486fa34938188f1690905e8a"
+    },
+    "artifact/apple_device_proof.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "88af9909097313636575fc542dcae3edd0488f62"
+    },
+    "artifact/apple_distribution.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "eeb514cebe7ff424604e1c521d81d6bb5b40b906"
+    },
+    "artifact/apple_package_coexistence.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "557e9aa1ea5f2dde445757a2341f8dbeadb5fba8"
+    },
+    "artifact/apple_proof_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cbe986ca219fdbe335c2fd857efc0c9b640ed4da"
+    },
+    "artifact/apple_publication_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "55639c70f55c784e416926211fa54d155f596579"
+    },
+    "artifact/apple_release_verification.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1b3933fed128de1298b300a5163c56c764818955"
+    },
+    "artifact/apple_sdk_device_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f244dbec43b0c371eb2aa73359aff88392a1d408"
+    },
+    "artifact/apple_sdk_profile.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5722dfd1c6f5a2e7f2b58db632203c02839edaa5"
+    },
+    "artifact/apple_stable_publication.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "44295f8330fe378c13620fcc69dc5d6fe41e7ff1"
+    },
+    "artifact/apple_toolchain.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4ba8366f0bac96a24b49877775638227e058a68e"
+    },
+    "artifact/apple_verifier_recovery.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0534db65ee9bf9cf25bed64fca47dcb2db064124"
+    },
+    "artifact/bounded_process.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "63bc8ff305c80721469e9f46f480395c8a036b76"
+    },
+    "artifact/c_abi_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "72fa281fb19c13eb3730ebe3893dcc93e834f730"
+    },
+    "artifact/c_package_manifest.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9d52c4664212cf87d2c10d758b18794d4f379bfe"
+    },
+    "artifact/camera_ready_proof.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c5bdedb22434e8b581666fb187f86ea9dfb7c805"
+    },
+    "artifact/ci_protoc.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1cc2b44177f2121c94594317fcfbba7aacb97a04"
+    },
+    "artifact/claim_ledger.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5ad6ad44319cc260a7123667276d3ad2981db2d9"
+    },
+    "artifact/codeql_cargo_metadata.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7ed820aec4761dec8ac073a290393a65c68df185"
+    },
+    "artifact/codeql_compiler_sources.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e7135af2db70d34fbb34403252c14d924cfb6ef6"
+    },
+    "artifact/codeql_consumer_context.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d4ca22eead3f71872f5d5137705e3fe5f90360cf"
+    },
+    "artifact/codeql_evaluator_logs.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "94d33a01a156e8de6b334603464cc1267723b51e"
+    },
+    "artifact/codeql_log_recovery.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ee3986a47a898d1d385fabdc6aa822df72375066"
+    },
+    "artifact/codeql_memory_control.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "257c8f9ef3ccf96d23d1f7b9abddb17f0b038127"
+    },
+    "artifact/codeql_process_resources.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f317f1d16d1a164017695703138fbc52b3d0885d"
+    },
+    "artifact/codeql_rust_checkout.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2b8bbe4e29c88b0439c2528f20ec7adcbc42dadb"
+    },
+    "artifact/codeql_rust_official.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8736997e820edcae0326de50fe818ec5cc16883b"
+    },
+    "artifact/codeql_rust_plan.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e8e42120730dd527346385228a502eea27c778ac"
+    },
+    "artifact/codeql_rust_profile.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "db25ca7603ac272d6aa627266e0bcabb91dbdea9"
+    },
+    "artifact/codeql_rust_publication.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0fe196b89b10511fb882c1d725a13ec923282d23"
+    },
+    "artifact/codeql_rust_quality.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "07438352e7e46ab0b1edf023c18c7a7df8394080"
+    },
+    "artifact/codeql_rust_transfer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5a7ed3aadf9073e1248fcc6793ceaef30bfd12e7"
+    },
+    "artifact/codeql_summary_control.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e93baad69eb68fa11214387848d7138b8ed09fa2"
+    },
+    "artifact/codeql_summary_plan.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f46bbb667ccc35bff778643efd77d955561ecec8"
+    },
+    "artifact/codeql_summary_projection.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "58bb291f4f3427111627485705c07847562dd66b"
+    },
+    "artifact/codeql_target_coverage.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8c392fd6c49a348ded09f7cb0965565c0b448298"
+    },
+    "artifact/continuity_android_account.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bdba0ae73c8513866353ec544c65904167695d46"
+    },
+    "artifact/continuity_android_build.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "28210a7c3f90da32b4f556868e2d1821ffa32f3c"
+    },
+    "artifact/continuity_android_classes.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1182432f9bff6aebeabf26550b83283bfe3cf037"
+    },
+    "artifact/continuity_android_continuation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "79cae56c65fc38d0a601cf832393e8fa067a8a94"
+    },
+    "artifact/continuity_android_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "174c748661babf2db33445bf00bb5083e5499772"
+    },
+    "artifact/continuity_android_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ee0a72b505bb474edd2018e25bd794297a889e6c"
+    },
+    "artifact/continuity_android_credential_terminal.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "13ff184f0e3517d21016a932335f7ed7b973bced"
+    },
+    "artifact/continuity_android_distribution.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4b4ab687e40897264742abb724325ce0440b6241"
+    },
+    "artifact/continuity_android_jni.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b8e9a981aaaea04c7d8d64995f2b272f119c4e3f"
+    },
+    "artifact/continuity_android_joint_cycle.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "39d7db69149efedbce6d5d02ff85e62220083dc0"
+    },
+    "artifact/continuity_android_joint_policy.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6de6c7cf60090b6675c9653a862c56ce60e5967d"
+    },
+    "artifact/continuity_android_local_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7c9513fb9ec3dad00ff7a86f702afe855301f297"
+    },
+    "artifact/continuity_android_pending.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cb98d4858def262a362594fe06aabf1da57a1c3a"
+    },
+    "artifact/continuity_android_policy_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e68e150952065203e5e69fdcc9a205d920dfb65e"
+    },
+    "artifact/continuity_android_policy_expiry.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5e9ef43e3943c8cd347c3e1a602c1539334ac687"
+    },
+    "artifact/continuity_android_policy_renewal.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "85df212273a3e656c17b04a5fa7667e09405b550"
+    },
+    "artifact/continuity_android_policy_roster.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6f9cb8c39d56ee381ff69eba27022940f42b590c"
+    },
+    "artifact/continuity_android_recovery.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7cc61d11ecceab52983fa032208dffcc69b87780"
+    },
+    "artifact/continuity_android_recovery_records.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1d6cbeffaaf109f6836f9c6ca0f590c9aac9577e"
+    },
+    "artifact/continuity_android_remote_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e2b356634bbdffd35dc27be31ff2ef31b904704d"
+    },
+    "artifact/continuity_android_retirement.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "156a180f90d65b039336b8dfbd552bc3a0cef765"
+    },
+    "artifact/continuity_android_root.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "da46c4641692a826b8010084f6822b6c0be023ec"
+    },
+    "artifact/continuity_android_roster.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3b60833baf8bd87a23e3f4d8a00afc90ade54ea7"
+    },
+    "artifact/continuity_android_roster_qualification.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cd17ce87e66df1a48b1879bd6751f453958b909c"
+    },
+    "artifact/continuity_android_roster_witness.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "44685010bd3a03400366b50674274005301c530b"
+    },
+    "artifact/continuity_android_witness.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4d647f0005b4c51e3f6b8f1d3268aa1ac2cf959b"
+    },
+    "artifact/continuity_android_witness_joint.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cfcbe9875042dd1036599e31ea7b4ff64cc65f8a"
+    },
+    "artifact/continuity_apple_consumer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "58f34f292d800536c2aaa7142ef0ddd1ae17ac29"
+    },
+    "artifact/continuity_apple_native.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7a56c1fe801f1218e4f8becdbd3ce90234ae9cc7"
+    },
+    "artifact/continuity_apple_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "60b47dca497181433040653d5d99613e1bbdc7df"
+    },
+    "artifact/continuity_apple_r1.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1379e38047e6c955be8f7667ce296e00ab52ad25"
+    },
+    "artifact/continuity_browser_creation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9341a7811c99ab0cea7306846594bc5c76a93cc0"
+    },
+    "artifact/continuity_browser_exchange_records.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e257e628a9f048ee1689dc3381cca626c867853c"
+    },
+    "artifact/continuity_browser_http.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "908cd0ac66713e8e53c0bcc721978ff2f6875fa7"
+    },
+    "artifact/continuity_browser_records.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f7ba76cf4e8a4bfcf6b24529c73535d219183e54"
+    },
+    "artifact/continuity_browser_reverse.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "80126ee2f9b82dda3258e66ab1ef05746e2a2617"
+    },
+    "artifact/continuity_browser_reverse_records.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bb631716f56546faf1e4250c3f82bbff5f55ee30"
+    },
+    "artifact/continuity_browser_session.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d04471d54b0fa0699753bc664cd2749a0fb94a33"
+    },
+    "artifact/continuity_browser_session_records.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "411de3f12d965780791adf9cd5ac395faec52026"
+    },
+    "artifact/continuity_browser_witness.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "52f61348dba9a85aec3baf7019d0b9815d5423d0"
+    },
+    "artifact/continuity_browser_witness_records.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "19916034da639ed09691326641687e092c290e97"
+    },
+    "artifact/continuity_c_abi.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "73e20187bc24dd6ca7467d1460e95c42025d2b9e"
+    },
+    "artifact/continuity_c_account.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "424bd36d8315ca9eec55a4934aabd3a13cfdc008"
+    },
+    "artifact/continuity_c_account_cleanup.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "904e2e832bfa461ad95502330aa5cd45718e6406"
+    },
+    "artifact/continuity_c_account_delivery.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "131e7ae16956f1ad1d8f20f08b25c5174afad428"
+    },
+    "artifact/continuity_c_account_tls.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "90a79fa6dee52e61a2741e5b048fda1d7024d75b"
+    },
+    "artifact/continuity_c_account_tls_loss.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e6d97ae1ca6be1dfea9848d255e043407840ccb0"
+    },
+    "artifact/continuity_c_account_witness.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9ba35ab6c2d63e1f8b8b056287f7e2a34f9b5b6a"
+    },
+    "artifact/continuity_c_authority.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f328cc60d36747ee8bd25f85bdc0e232cd755cdc"
+    },
+    "artifact/continuity_c_consumer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "89bc50afa678518bcd4a52e38ac0a907527d072f"
+    },
+    "artifact/continuity_c_device.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "eb9b8b6ff7ce6a87e5287aefea48dc452ce10e48"
+    },
+    "artifact/continuity_c_enrollment.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bb5d10305b9fd5d88b1a9ceb0ef4f1a0d8dc0394"
+    },
+    "artifact/continuity_c_faults.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "73bd2cdc646b8d3780a35a4d8481db6cb5f6bb90"
+    },
+    "artifact/continuity_c_independent_policy.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "be7a0da1033dc14c88fcdf5daf0abc770025258e"
+    },
+    "artifact/continuity_c_managed.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "88b81aafdf6bd76221ed8e0ef21c082cec1c00f1"
+    },
+    "artifact/continuity_c_opening.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "008386d3e7d1a47fa3ccf5c6b4c1378b1ecc001b"
+    },
+    "artifact/continuity_c_recovery.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c97d5b7acd6a1426e9235bf8d3d1c334c4de23bf"
+    },
+    "artifact/continuity_c_root.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1a95be9c8c366c998a39a17d910abe2314c2d87b"
+    },
+    "artifact/continuity_c_root_alternatives.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "dd571337a36c1b898fa7650768ec722440eb79b2"
+    },
+    "artifact/continuity_c_root_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6b4596359b855987d4a496b37a5539baec732aa7"
+    },
+    "artifact/continuity_c_root_reverse.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "331434526bd129f07743b8956dde3ab5c103350c"
+    },
+    "artifact/continuity_c_root_traffic.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "42623e781590cd881758b793e6730f1f3148d33c"
+    },
+    "artifact/continuity_c_setup.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9116deb94c4106d69d7afa0d9be09c0190077902"
+    },
+    "artifact/continuity_c_witness.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8c14f9837ed4687d352b86fcf0063ae16a522b39"
+    },
+    "artifact/continuity_c_witness_openssl.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "01bb93f2db3e3acd0196b922f6ef0e59591c3b46"
+    },
+    "artifact/continuity_c_witness_tls.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "751580462eb58bc4cf5f127e3a6baa78bd6cd7ef"
+    },
+    "artifact/continuity_configuration_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c13a166fccfcdb86bb56cb430ca901042bcb5b92"
+    },
+    "artifact/continuity_configuration_policy.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2ecec734cb65cb11c492537e25826e0eb9f2f4c0"
+    },
+    "artifact/continuity_configuration_policy_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1567bc4aa0f2540ef57026a42a6311f6d8b218b8"
+    },
+    "artifact/continuity_connection_public.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "645186464b2b067cb300c019e3e00a0a5b0f2cfd"
+    },
+    "artifact/continuity_context.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6879cffbb36410ed2a7546d2112dfc2824752279"
+    },
+    "artifact/continuity_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "549ec6339e3c0012f02dd1222ad1c5e959fa287a"
+    },
+    "artifact/continuity_device_replacement.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9e2e0f78a296f0a84d13be628c396227ed030d3b"
+    },
+    "artifact/continuity_device_retirement.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c1066384b96988eb54ec5855d57e6f458abb0663"
+    },
+    "artifact/continuity_enrollment.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "16200150c11cbd624d2bbbd443175588fb9387d3"
+    },
+    "artifact/continuity_fetch.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "96ac80e4af15e9d148a12a525758cd2e54984b76"
+    },
+    "artifact/continuity_first_account.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "462724e918a14389abe48d57c453a01754e03be5"
+    },
+    "artifact/continuity_first_configuration.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0b44d064e50a0636d07464932e96d5091ebe20fe"
+    },
+    "artifact/continuity_foreign_account_results.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "728e2eb567161a5718ba2f3971a4943a6edb8821"
+    },
+    "artifact/continuity_foreign_policy.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3fff2ca47041960086beb24bc4a352978b7d37ff"
+    },
+    "artifact/continuity_foreign_roster.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ac1961b44be129f725434ee379e4e00e077c4525"
+    },
+    "artifact/continuity_host_account.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4147fd6328dd29643620202b25c86cb15436e4e8"
+    },
+    "artifact/continuity_host_account_evidence.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "81220028e9688a03cf2bee675a76db1d9cc17765"
+    },
+    "artifact/continuity_host_account_expiry.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "462822f55cfa272e4a68638f8ba854749b52f200"
+    },
+    "artifact/continuity_host_cli.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5db714dfe25633bd5972ade8c0170104bae47395"
+    },
+    "artifact/continuity_host_cli_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bdae828747dbd51e72ab699610d4044dd8429d2e"
+    },
+    "artifact/continuity_host_exchange.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cf7ba5c516656c7a34a17e5d1c0a53f63322b3ec"
+    },
+    "artifact/continuity_host_native_exchange.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "096810a238b218e458c0712c915140a775f6be8a"
+    },
+    "artifact/continuity_host_network.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "784f0caf060468b5a18fe2749ec9c907b0e8c636"
+    },
+    "artifact/continuity_host_peer_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a06ff1d6f47a4ca03aaf67548445853122ee9f90"
+    },
+    "artifact/continuity_host_peer_policy.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "919e4afe93dd674fd8c300ca9c136854734b17dd"
+    },
+    "artifact/continuity_host_peer_reapproval.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "be6803c26ff33c0eb37a70001732ed606683c9ad"
+    },
+    "artifact/continuity_host_replacement.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1fcf37554bde363788746735b0ca051f4f77c603"
+    },
+    "artifact/continuity_host_replacement_evidence.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "47b09d443766cf1f533d07b8cbdbffca90e564b1"
+    },
+    "artifact/continuity_host_roster.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2d83dc38548b7224b7bbcb6a25af785bf0649061"
+    },
+    "artifact/continuity_host_roster_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7ec02aae8d38259c4e01e3a7b57bef838bf2293d"
+    },
+    "artifact/continuity_host_roster_policy.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cab9d0c9a6cec8979bd8c4edd886f1a0b9ed7868"
+    },
+    "artifact/continuity_host_witness.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5c4341f1aa088e636cd2023befab0ed135af6106"
+    },
+    "artifact/continuity_host_witness_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8d029523c1cf8b6b8bf77872827431caaa5b80a1"
+    },
+    "artifact/continuity_independent_composition.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5b5c62f9c0578b6a9ad3adfedc8eaecd127c03b3"
+    },
+    "artifact/continuity_independent_install.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c29d9484a108d68817e19ae24d5cc5208c4df9f0"
+    },
+    "artifact/continuity_independent_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a086be75fb138d432ceed75273c33866bb6624e2"
+    },
+    "artifact/continuity_independent_python.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4af3f724665d236ed60969ec4f77937c839b2a19"
+    },
+    "artifact/continuity_independent_python_probe.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f49ab612965977f0eea5633ae968b35ba52ae455"
+    },
+    "artifact/continuity_independent_python_run.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3d9b3c1062685bb8082941a42bb4f125ac4d26b5"
+    },
+    "artifact/continuity_independent_readback.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3ff4660b48776cb61d7bbad1745c6ce923c59dbb"
+    },
+    "artifact/continuity_kotlin_consumer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d27153b84c51eeba3743413176df4df764ddfa17"
+    },
+    "artifact/continuity_kotlin_root.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7dbdf6139592b2bbab5962de3803fbc3875ea32f"
+    },
+    "artifact/continuity_multi_epoch_search.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "96bac259c5b6f55cb67bd31d4dc323f61382ec60"
+    },
+    "artifact/continuity_native_approval_fault.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "63a062bd8502812d0c035a0c86137a64aa82f757"
+    },
+    "artifact/continuity_native_approval_instrument.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9b341a3f120ba1e66666e17613efc8bb4f9c134b"
+    },
+    "artifact/continuity_native_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "973b7098953d95e8f1b8a1d02db80773325bf76e"
+    },
+    "artifact/continuity_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3a29cd352090bb308edb8c07d543258370ebf48a"
+    },
+    "artifact/continuity_package_archive.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8c2bed107ee0b6653636bb7c2d948e351f9dd331"
+    },
+    "artifact/continuity_peer_configuration.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "df9882d44c9a3b20e44095ef1d956182101d926f"
+    },
+    "artifact/continuity_peer_tls_preprocessing.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "75d26cbfd70b73d0afa88a06f66f93fde6a3998f"
+    },
+    "artifact/continuity_process_crash.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "486785d37c7184cb11926efde4c73e38defca994"
+    },
+    "artifact/continuity_process_failure.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c5f9a44a0595204f0003b8247e8eb03707ff399c"
+    },
+    "artifact/continuity_profiles.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4905c265e7ba23d6e1640a1c83b8594082e3bd97"
+    },
+    "artifact/continuity_proof_fragments.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "136b73f0bef3ce1ea274b1103a376242ecfc958f"
+    },
+    "artifact/continuity_recovery_composition.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "30293c67cdb0f9be1ca02afbea65c931f65ac6c2"
+    },
+    "artifact/continuity_recovery_profiles.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ddefde83902c92d26f83e20f7366b85b2aea78eb"
+    },
+    "artifact/continuity_recovery_proof.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "09f400f0184b3c46a804420dfaca1cc878dedd76"
+    },
+    "artifact/continuity_release_manifest.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ba7a2a93e22b5d376c3237f7ed0f59ccb7951a61"
+    },
+    "artifact/continuity_root_failure.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "dd4a87ad56a48dea136b2363cf561f90381537fe"
+    },
+    "artifact/continuity_roster_renewal.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fed55feab0328315a0a4f69eb5f7d351ed587645"
+    },
+    "artifact/continuity_service_installation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "857b48bde82ffa33872c49c24b442c4c8ec7254c"
+    },
+    "artifact/continuity_service_licenses.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ef0eed74eccc7d8af38b852ed65f9745cc9037dd"
+    },
+    "artifact/continuity_service_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5ae70fd3587a80b0be89b8e2abb2916e4bfff3f1"
+    },
+    "artifact/continuity_setup_faults.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7db9058f14a9dc6ec9feee293ca28faf849e52c2"
+    },
+    "artifact/continuity_setup_io.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4d0ace54d83fe795ad44e8570f20b46734dc910c"
+    },
+    "artifact/continuity_setup_witness_faults.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "242484c80fe7c7687176fd3e9e63b9083d05e424"
+    },
+    "artifact/continuity_swift_consumer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ca90831131250c5bcfede23b2f611d4bb66ecbcd"
+    },
+    "artifact/continuity_swift_root.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7aed7d65f005c282025077efed81b1bffa41ff92"
+    },
+    "artifact/continuity_swift_root_msrv.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2df981943eb8b887491dd4ecd88da266b6871b92"
+    },
+    "artifact/continuity_windows_bundle.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5d37ae7eb09a8ee26016090d55e152a05a04280c"
+    },
+    "artifact/continuity_windows_c_public.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "35e14ac6c39857f73a01daadcdbd2daa60e3b3be"
+    },
+    "artifact/continuity_windows_configuration.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fdde65d6a0138caa1ae25c6c3493d27a42da9121"
+    },
+    "artifact/continuity_windows_consume.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "51acc3e7fdfcf6f1cc331a06a804a978d4ca931a"
+    },
+    "artifact/continuity_windows_network_review.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9c36884df403a83a557bf287fdeafbca4ba2f39d"
+    },
+    "artifact/continuity_windows_prepare.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "994609a95033bb8485f2c0f2c8bfad3e81d24ffd"
+    },
+    "artifact/continuity_windows_root.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b6651c80ab87c0e1a9332acee953384766a59d42"
+    },
+    "artifact/continuity_windows_workflow_paths.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9969aed9bfaac4fec4b6e1e76d290acdb544eebc"
+    },
+    "artifact/continuity_witnessed_cancellation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "756dc85cdf37ef4f35832a1aa1757c69dd56ae13"
+    },
+    "artifact/continuity_witnessed_commit_error.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b6a0250439bb50346aaf8b479ad346bda0149f70"
+    },
+    "artifact/continuity_witnessed_policy_expiry.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6d189c485e45b8e39c140e8ccaa57b745e7b6e45"
+    },
+    "artifact/continuity_witnessed_renewal.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "29bc83d92be2c0bf681232d8b3c6728a2a084539"
+    },
+    "artifact/crates_io_publication.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fb5e4038e3666eeb05311942bb599a568326c911"
+    },
+    "artifact/crates_io_publication_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b99803531f653947dd30ca32d6119cd596a8fb68"
+    },
+    "artifact/crates_io_registry_metadata.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "72e7d0b9e88cacd8d4c9ceb2923d9765b9fb315d"
+    },
+    "artifact/crates_io_tooling_recovery.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d306fec0cfe000ceedceb2ed29d56e2ee1b5690e"
+    },
+    "artifact/crates_io_upload_diagnostic.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3ff58fa0ecd7f141b2c55b31f04af4ba9a84be84"
+    },
+    "artifact/crates_io_uploader_build.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ade006daadb2261d7f6cea967d39178e9783eb82"
+    },
+    "artifact/deterministic_archive.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2e619f73ffd5abba6462c5d6d44a9b358ab3bdf4"
+    },
+    "artifact/easycrypt_binding_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "49d6fbcb8662092afcad80fc1618c29501783eb0"
+    },
+    "artifact/evidence_io.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a0358296cc398609c048e56cbcd960ff81fe7d27"
+    },
+    "artifact/fanout_latency.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a7d1ecb95eef1dd0add86f965ce10b653ccfdda8"
+    },
+    "artifact/fanout_latency_review.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b26f2a821986cb6feadc4766e58bd8ed2561f5d8"
+    },
+    "artifact/formal_tool_asset.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "af9dac2700810d2647bcbfb18a1de2275d0748f9"
+    },
+    "artifact/formal_toolchain_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3d0ec02808c9a2e8c4065a4eb4716c933d72ed16"
+    },
+    "artifact/git_provenance.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "01d2deae7a5575eb27e77b785a391355456e1766"
+    },
+    "artifact/github_release_observation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fcecb1c51366a8d174486740e5925100a4dea1cf"
+    },
+    "artifact/http_connect_proxy.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bf1e6f876e8065fef75a8b87f63ab4ab0d985a67"
+    },
+    "artifact/installed_rust_graph.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fbcbcd4d26545c1e7f4406d02d83d3deb63c1abe"
+    },
+    "artifact/jvm_sdk_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cf1ac923b4f7b001aaa047c6f2565ca1bb8ade39"
+    },
+    "artifact/migration_context.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7610331e63fa3d66a24d41f186d1915e63eef2f1"
+    },
+    "artifact/migration_contract_v2.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "dbab9dd6cf5c9f675ccf09d35037f9695f64db89"
+    },
+    "artifact/package_bom.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f0269c023fe3fd62fa9ab8cd207057e8ddade64d"
+    },
+    "artifact/performance_gate.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "90df99a265515f163b8e197e39ec0a4b0975d9c2"
+    },
+    "artifact/platform_candidate_attestation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5c52a2175214319789111ab0465cb74d427cad71"
+    },
+    "artifact/platform_distribution.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d3bd87b25460ef172eaf02604d510b4bfea4344f"
+    },
+    "artifact/platform_distribution_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "370627ccdd35d32438dcbb8ff4b6c5bae2299420"
+    },
+    "artifact/platform_maintenance.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fa7f062c1cb3d35a56f3dba7796855bac946f86d"
+    },
+    "artifact/platform_maintenance_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "04085d11b7c892afd18c78536d441b1a457b83d0"
+    },
+    "artifact/platform_publication_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3113f3443d13b7929bbaaeade7c7c29412669069"
+    },
+    "artifact/platform_release_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "87034fcf8ded49f6afce98b42e6c85222667d326"
+    },
+    "artifact/platform_stable_publication.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "54aebff0d02d710ad4e7a387160634316a7b4568"
+    },
+    "artifact/platform_stable_publication_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f7d99b9172d7826d8e31dfc7d8bf85d37ab90c8c"
+    },
+    "artifact/policy_maintenance_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "97883a6ebb5596d7ff815e7acbf2fdacf91e2df3"
+    },
+    "artifact/policy_store_migration_installed.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "198b8677401816e7c7127777313527891a80543e"
+    },
+    "artifact/prekey_selection.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b4eba136747717a35951ae3fa86609b0029c31eb"
+    },
+    "artifact/process_identity.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "53f098b9a0bc7e7bbd28df63069eb0334b7b27db"
+    },
+    "artifact/proof_manifest.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d46bcfdfcdc994a524972f9ff04e44ef1a0b5d76"
+    },
+    "artifact/proof_to_byte_finalizer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "91151a3807cbfab0747c36052bb32ed975042521"
+    },
+    "artifact/proof_to_byte_inputs.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9f2ff546af191e98f774ea07343bbdaab2478fcd"
+    },
+    "artifact/publication_receipt_io.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4f27b7840b5090d67d1e9224e1dd8c25736a00f1"
+    },
+    "artifact/python_bootstrap.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "55e2d783ea31043b097804ffa2c640803eca299e"
+    },
+    "artifact/reference_baseline.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a01de1dc6ad09870fba706cf5938aedc91d10444"
+    },
+    "artifact/release_binary_scan.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "da9ada9bedd7934b0ba4681bb56e32aa607edb14"
+    },
+    "artifact/release_consumer_smoke.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "273919cf4d76a7e88792a884c2a10117157b1112"
+    },
+    "artifact/release_index.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "08d328e78616958d92696974b3f5edec57922d45"
+    },
+    "artifact/release_publication_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "23bd9e0ba500f179ce1a772130156d53433fdb14"
+    },
+    "artifact/release_receipt_finalizer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bbc14bcb19b527878ba8d903b486a90e5c01f68c"
+    },
+    "artifact/rust_package_handoff.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "aa7e50935b8188a9ba7f9c085bd82e43f1876751"
+    },
+    "artifact/rust_publish_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "400a017accd8cada590a027befa0702b412128c5"
+    },
+    "artifact/rust_sdk_maintenance.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8c879b5b18b4999ff79c777914cfdf054c928df3"
+    },
+    "artifact/rust_sdk_msrv.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2b9d4087ea3ff61186a861bf0b7f53cd452859a4"
+    },
+    "artifact/rust_sdk_profile.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3ec8e5bfb069d91fe80ed8be515b6fde2f66261d"
+    },
+    "artifact/rust_sdk_publication.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "15ffb7a849c24015b85d66a5bfd9802694baeb5e"
+    },
+    "artifact/sdk_abi2_spec.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c0ba6c590055dc709e00ec232d3946f01aea15b8"
+    },
+    "artifact/sdk_connection_interop.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "04a3ce7aae9d1fa3209bbb9c391b3cd4bdeadfa2"
+    },
+    "artifact/sdk_connection_performance.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ae4f4f7182b04d56f7c7a34ccce8aef524d257f4"
+    },
+    "artifact/sdk_github_publication.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "059e7de5fc221d22a34b700fe4a2619584b478fe"
+    },
+    "artifact/sdk_github_publication_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "94ce4108d2a5ee6da7a4fdb15a889c90916edaac"
+    },
+    "artifact/sdk_installed_connection.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a62e756cfb6fb2c06bd349936280d13413b22989"
+    },
+    "artifact/sdk_maintenance_source.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "89be11a6459212a90be330bce10212679abc8097"
+    },
+    "artifact/sdk_path_performance.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d48147387adbc070cc7105502b7b140382697e82"
+    },
+    "artifact/sdk_policy_fixtures.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c3cd656fd41a74b3d229e3f84509a86793888072"
+    },
+    "artifact/source_results_assembler.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7bd0e2da2cfcea96839fa9042ae403ef281275c1"
+    },
+    "artifact/spqr_chunk64.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7b0f3b18bbce45e48e0b066628df2e5a8b6fb1ab"
+    },
+    "artifact/spqr_reference.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "95d8145197953fe453bde561ca7e4f8936e4a05e"
+    },
+    "artifact/stable_github_publication.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4942bda8813512098be4f608bdd42d51d9f2305f"
+    },
+    "artifact/standard_tls_interop.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b131f156b1a14cc9967f2ab19b73967f3d004f92"
+    },
+    "artifact/test_android_agp_collector.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "082de417274a98ad4ec08751652c84eb4193c244"
+    },
+    "artifact/test_android_agp_consumer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "dec651c95e3dfead5052de978d6169d3df78c08a"
+    },
+    "artifact/test_android_agp_export.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "80379c97f845b7abb9a25330f00be2e973e196c5"
+    },
+    "artifact/test_android_bounded_command.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "eeb4978abffaf06723ca2c4315c93101e0259e31"
+    },
+    "artifact/test_android_device_proof.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9654d76fefdfac976ba95c115b729ce8495174e4"
+    },
+    "artifact/test_android_elf.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c912e533bb781c9ef32e7ba99695139694a8e46b"
+    },
+    "artifact/test_android_instrumentation_control.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9e61673568d9ece13821077b1406352ed253d8b5"
+    },
+    "artifact/test_android_jni_input_shapes.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bc9b6cc5673ad5a35aff6e1af9a4ffd4a7514dbb"
+    },
+    "artifact/test_android_maintenance_bundle.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "beead9fa09502ab907bd925f582989c8db9bd673"
+    },
+    "artifact/test_android_minimal_consumer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a516edc0e8fb6241e6f4c9219a820dac80393283"
+    },
+    "artifact/test_android_physical_sdk_runtime.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b0e8ffa984f49cc4dd6222e64259ad03a23ac6fc"
+    },
+    "artifact/test_android_platform_probe.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "def1a89a573630ce5da886a897f256cf6d786229"
+    },
+    "artifact/test_android_runtime_control.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cb4ea3969019c8c64a221058362a2ffdb9284354"
+    },
+    "artifact/test_android_runtime_state.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8e6a6d3d5942687d3a8cfab78e95744fc1111aa4"
+    },
+    "artifact/test_android_sdk_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6dbc379088e637a1e86f61574247a3a9bde9b9de"
+    },
+    "artifact/test_android_sdk_profile.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b1cd1b3d8ad563fdf1955e3586bda371208c2c3d"
+    },
+    "artifact/test_android_sdk_runtime.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "67dd3c63aac57f046f55c4985ffb1247cb93dc94"
+    },
+    "artifact/test_android_sdk_runtime_replay.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8ab7c9d0681041e3eb42899a983bf745c6066eee"
+    },
+    "artifact/test_android_smoke_results.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e5a93e80767f18ee75722d71618feaa496e9a869"
+    },
+    "artifact/test_android_system_image_runtime.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8667ed9a472edecbb45639478bf5a7ee7e51e0b6"
+    },
+    "artifact/test_apple_device_proof.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8df03a43aaf14ea8f5657626eeec8c2d20ae182b"
+    },
+    "artifact/test_apple_distribution.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f4c7393265fc7956454aa923557470b78fee85cd"
+    },
+    "artifact/test_apple_publication_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "91717b46439ed9690f9b17f7afae391526854ff2"
+    },
+    "artifact/test_apple_publication_finalizer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a147b8992aaa35a5bd8d3ad7184b7039df541427"
+    },
+    "artifact/test_apple_release_verification.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "37c28bc71e3fd81f9d41c2615e75c89776607740"
+    },
+    "artifact/test_apple_sdk_device.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c1bb2b18629ac4f885d4650bf6d8dd74ab9b8c0f"
+    },
+    "artifact/test_apple_sdk_profile.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "30517a8cbf1705ac8e6c6c3308da2055c6887832"
+    },
+    "artifact/test_apple_stable_publication.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5f1249c8e84445fc5ff1f27d07ca1cbc459ecaa3"
+    },
+    "artifact/test_apple_toolchain.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b88e790285d0ba5c0b3a0f728a50febe4c375707"
+    },
+    "artifact/test_apple_verifier_recovery.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8533b9b5e184f66a092588de3febd828701a5d8a"
+    },
+    "artifact/test_bounded_process.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "448ce33cd4d5727cb480d3991274b02d8adad7b5"
+    },
+    "artifact/test_c_abi_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "485f12571f1247b344f20bf3006dbb26bfc6d0ef"
+    },
+    "artifact/test_c_package_manifest.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "24df4ed4c2b64d4daabc8e6d190a1f0b63c69fb6"
+    },
+    "artifact/test_c_sdk_profile.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f3ac660b213f7fa49ca3ebfe9aaa2f8b2ca05225"
+    },
+    "artifact/test_camera_ready_proof.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "49835fc280b36e8c119c9742e7dccc18ce09cc0b"
+    },
+    "artifact/test_ci_apt.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8b4b9c729b38db159c10c49afa83058d4beccb38"
+    },
+    "artifact/test_ci_protoc.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "52dc80f445d84feffad0172b419ee5d1bce1730e"
+    },
+    "artifact/test_claim_ledger.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ea5025788b48a9d12a30d1158304cf21d64701e2"
+    },
+    "artifact/test_codeql_cargo_metadata.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e0a1517516eecddfeb3293c14000bceaf3b2b55f"
+    },
+    "artifact/test_codeql_compiler_sources.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "30eccfa7a1f586798d3857639e77fea0cb9650c2"
+    },
+    "artifact/test_codeql_consumer_context.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1039322594f0fa4c7c61a5dd947b6cf1e0d4bcbf"
+    },
+    "artifact/test_codeql_log_recovery.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "512b495b86d45ba366798d6c445cbd0b63a7b09f"
+    },
+    "artifact/test_codeql_memory_control.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e83a895a4c3a6433294a6be04bb8b35716aca015"
+    },
+    "artifact/test_codeql_pr_diagnostics.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c315b7243153434f847b51629d7618ea8a5d6948"
+    },
+    "artifact/test_codeql_process_resources.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "16bebc911e0e27ae5db3275f6ccedb1a4b705f7f"
+    },
+    "artifact/test_codeql_progress.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ff319ace5fc1a7483fc70eb6f1307c4b656216d3"
+    },
+    "artifact/test_codeql_rust_official.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6c82cb637d274e1ae9e168be0bd99e3507c4266e"
+    },
+    "artifact/test_codeql_rust_plan.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2cde70ee29d31603f4ef5b0cfeb1705c80dcaea3"
+    },
+    "artifact/test_codeql_rust_profile.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bd53bf290adc47b3279018c02029c65208ec68fd"
+    },
+    "artifact/test_codeql_rust_publication.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "163c766909401973b5bcaae860f4cb8944f668b9"
+    },
+    "artifact/test_codeql_rust_quality.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "745d84070d42d7ee093de09072c7d98ff89cb564"
+    },
+    "artifact/test_codeql_rust_transfer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8e82a8118c5fb031dbffd164f9ada6426ad869f8"
+    },
+    "artifact/test_codeql_summary_archive_input.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "93182ea2e20375f339edb8f61fd26e1e6e09cd96"
+    },
+    "artifact/test_codeql_summary_control.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2d05bd6c0234429045f319b814777445e42ea3ab"
+    },
+    "artifact/test_codeql_summary_plan.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "294aa201d48de8fec2093d2b186bcb07cb290b81"
+    },
+    "artifact/test_codeql_summary_projection.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4443a5e92d749f5a54abae413a1a63d5ef816454"
+    },
+    "artifact/test_codeql_target_coverage.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a045245d29c5be02403cd04aeb88f098c9b54de1"
+    },
+    "artifact/test_codeql_workflow_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c4203abbd987a32619e319861b300feb2e966994"
+    },
+    "artifact/test_continuity_android_account.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "207a36c32c3c4d1b35cf8453984d7adccdd04922"
+    },
+    "artifact/test_continuity_android_build.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6c5409ca0236e97d6eb7c6c5b6bd62cbc80f4a96"
+    },
+    "artifact/test_continuity_android_continuation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "55444cfd0ce8d1c1a1608cad56b2f6db64c53e15"
+    },
+    "artifact/test_continuity_android_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "85ba316f2dda978ec3dd67d09ee2e5946ad12f8e"
+    },
+    "artifact/test_continuity_android_credential_terminal.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b1acbdc119a4eac938a88a482062baddd97736c6"
+    },
+    "artifact/test_continuity_android_distribution.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d58356dd43ab5b82192cb3ce6bf41a6274fc60ee"
+    },
+    "artifact/test_continuity_android_jni.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ec184013412f109d0b3aa522bd5f47de67b8e043"
+    },
+    "artifact/test_continuity_android_joint_cycle.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c5da57d51f46404fd4d1e0a7c82efec9f686cf09"
+    },
+    "artifact/test_continuity_android_joint_policy.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3d88e9add90fac1688d6149b96fa1bdd7b20a128"
+    },
+    "artifact/test_continuity_android_local_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "514d3285311275a42413dcf1a6e7d6aa22e26ff6"
+    },
+    "artifact/test_continuity_android_pending.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6a9dbde3732b809d6fb1bfb5a93e667749697e38"
+    },
+    "artifact/test_continuity_android_policy_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a13ada40f37f34056509b28c531542b086e52218"
+    },
+    "artifact/test_continuity_android_policy_expiry.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bd0c0fd764c578271162d199fa9079c78d4244c1"
+    },
+    "artifact/test_continuity_android_policy_renewal.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cbd80be02ca21dad8c7cae150afda0889f48d24e"
+    },
+    "artifact/test_continuity_android_recovery.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "afdf17153d6571f5ae65d196c550d1ad1d318882"
+    },
+    "artifact/test_continuity_android_remote_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8b552c0d365e294c647541b54165bee04faf40cc"
+    },
+    "artifact/test_continuity_android_retirement.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bc72e13e33c544fbf555d8013b1d5cb1438677e5"
+    },
+    "artifact/test_continuity_android_root.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "57c61f76e3bbf4d89727bda3d205cfe63e5bf8bb"
+    },
+    "artifact/test_continuity_android_roster.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5a4fb972f3d5bb8f6dedf4911d0dc719b7f3d355"
+    },
+    "artifact/test_continuity_android_witness.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8d4a3ff4d8a92a9e24c1b47a95ae5a5f3eacbd7b"
+    },
+    "artifact/test_continuity_android_witness_joint.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5fe0f05fd8161d3f15d8daeba66533bf0b1bcbce"
+    },
+    "artifact/test_continuity_apple_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3b64021ded2bf68048ee2fe8045a456c6c7a513a"
+    },
+    "artifact/test_continuity_browser_creation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cf4a9dc8bd03fc39f7d22ff794009546c0305b87"
+    },
+    "artifact/test_continuity_browser_exchange.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cc7ecb2f226b61c684e8921d86f301e142fccc36"
+    },
+    "artifact/test_continuity_browser_phase.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "86f550e981a83abaf9ce324c2ddcbe9cc5706a45"
+    },
+    "artifact/test_continuity_browser_reverse.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "42d0e00ed0ef55bac5ee0edfd15c0588f9c58303"
+    },
+    "artifact/test_continuity_browser_session.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c6b3fef6990549967f385298ea1508d1e26ee1a0"
+    },
+    "artifact/test_continuity_browser_transport.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ae9c094cb59a40ed5932f848253dde658b36a192"
+    },
+    "artifact/test_continuity_browser_witness.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "665057782230b19656d6a41d944ab213eb114784"
+    },
+    "artifact/test_continuity_c_abi.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "41d7814c9e0406ed61d575d3cfb93c8a9c724482"
+    },
+    "artifact/test_continuity_c_account.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b41e1162d03452cd1c5269f5df18ad681acefb82"
+    },
+    "artifact/test_continuity_c_account_cleanup.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "300bbb2d3b5c11e14dc8c056c970584a7a7846ff"
+    },
+    "artifact/test_continuity_c_account_delivery.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b1404faaf5237df754979ac97b51c9bb0cf31505"
+    },
+    "artifact/test_continuity_c_account_tls.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1443d6c6955760c78518547c5c64e8c0f36b643d"
+    },
+    "artifact/test_continuity_c_account_tls_loss.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "de9a28ce8d8e7b4515f52323e70b26736670eac0"
+    },
+    "artifact/test_continuity_c_account_witness.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0ab3bcce8c16fc1f0672bb620d8cf87908e87c40"
+    },
+    "artifact/test_continuity_c_consumer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "752883101dca69da8f00d5880b93ba2e6313b38e"
+    },
+    "artifact/test_continuity_c_device.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "63ecfbc0e746e28a86f33b962d58abd17d7997c2"
+    },
+    "artifact/test_continuity_c_enrollment.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4d47447d73262507f674a7cc369acfbd91f84403"
+    },
+    "artifact/test_continuity_c_faults.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d69732465db114e17082d75df0e789837e1d1fbb"
+    },
+    "artifact/test_continuity_c_independent_policy.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "af9a4824c71c715b5da49ec7b44a91213ddb8ff6"
+    },
+    "artifact/test_continuity_c_managed.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a67cb5d6d2f7c306efd56db9b278981dc176412a"
+    },
+    "artifact/test_continuity_c_opening.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0add9dfba18dedaa9081819bd4ad227eff9d69fa"
+    },
+    "artifact/test_continuity_c_recovery.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e81daa5af3d123b28c3380e6496c39a99046c50b"
+    },
+    "artifact/test_continuity_c_root_alternatives.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fc6127118377a6ca5ac530335bbfc85e94e1533b"
+    },
+    "artifact/test_continuity_c_root_reverse.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ee73f85b4b0ca06ac5f246cbd1587b4fb2e62f3c"
+    },
+    "artifact/test_continuity_c_setup.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c82e016c085aabe227c12cb97d630d8c3360f324"
+    },
+    "artifact/test_continuity_c_witness.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1c53637ad98b8c9b80d6b95f1031601df456a2ef"
+    },
+    "artifact/test_continuity_c_witness_openssl.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5a9ff07a46e2698520114cf373110dddad7dd59b"
+    },
+    "artifact/test_continuity_c_witness_tls.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c0d876153a59aa66930da9fa473a14175ea81541"
+    },
+    "artifact/test_continuity_configuration_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c7751620e584b2d3e73449d24032e6c0a6691af9"
+    },
+    "artifact/test_continuity_configuration_policy.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c2c3836f6db471cc4eb918c5f440d2f5ab5a848d"
+    },
+    "artifact/test_continuity_configuration_policy_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9f1519653b60aae9ea4fa030292a2fd92cf3e26d"
+    },
+    "artifact/test_continuity_configuration_policy_credential_kotlin.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f1e0f562b73261df10577b69f6ab6797c5f14de1"
+    },
+    "artifact/test_continuity_connection_public.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "098ab64605bef0830f77ff945be4280a571559e1"
+    },
+    "artifact/test_continuity_context.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "85c7561d237aa6240a84696bcecebdd6e2a62a0c"
+    },
+    "artifact/test_continuity_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7424b25c5a042b7ac2ad305afa0fdd8415bd78e5"
+    },
+    "artifact/test_continuity_device_replacement.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "da0680b11f728368693708e75cfa2ded37c3e8af"
+    },
+    "artifact/test_continuity_device_retirement.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "49a4bd0b7ecb416e8298ec66d34ac325a978bcc5"
+    },
+    "artifact/test_continuity_enrollment.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6038bee3e44e568f4a921f9b663caca808bff540"
+    },
+    "artifact/test_continuity_fetch.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6a3023bf1a813badc37ade97a0a94f87e9e2e1d8"
+    },
+    "artifact/test_continuity_first_account.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6766c8d2801f0c1ea1dff0e28aac1ea1212d47d2"
+    },
+    "artifact/test_continuity_first_configuration.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "070c8b9636bce317f3070fa93fc4139b93702f37"
+    },
+    "artifact/test_continuity_foreign_account_results.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "98db6db514802062cbcf617b4d325f8f891d1bcb"
+    },
+    "artifact/test_continuity_foreign_policy.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d207c26dfa9f01703aead63f23780903313038d8"
+    },
+    "artifact/test_continuity_foreign_roster.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "db946c7cceb8d04a40bde550a7ec5c78bc014746"
+    },
+    "artifact/test_continuity_host_account_expiry.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "dd01249ee739f5a5c2829fdb786c63ba3bca5c30"
+    },
+    "artifact/test_continuity_host_cli.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7de7398de6b4cd41451c78f8e057a7d27cea8537"
+    },
+    "artifact/test_continuity_host_cli_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "94f535881a38cf3a66e92e1b74179806e0f9c9a2"
+    },
+    "artifact/test_continuity_host_native_exchange.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c2bbeaeb58da5fde6bebca3ec75c616ac6348b1c"
+    },
+    "artifact/test_continuity_host_network.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d1bd5c610ccf4a34cc0490565142d3c6234b4f10"
+    },
+    "artifact/test_continuity_host_replacement.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "be8f7a2ed81b19eb079b543169ab285d5b3a0c1b"
+    },
+    "artifact/test_continuity_host_roster.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "732a3b21b014b3a6002c8d7f1cbfbb3f88274da7"
+    },
+    "artifact/test_continuity_host_witness.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6e50f0e77e7a395b5a5554a6d62795ed4029e715"
+    },
+    "artifact/test_continuity_host_witness_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "23757fd69ac0e980f4dfca16c9242b199d16ece5"
+    },
+    "artifact/test_continuity_host_witness_diagnostics.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a3949669c8b580062ecb66c7a35e1839686c20b0"
+    },
+    "artifact/test_continuity_identity_candidate.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "587c7e0dd246f5ea9055c7b0ba05bedcc35ff25b"
+    },
+    "artifact/test_continuity_independent_composition.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "45b4d41f5b681ab73b74878e804a9048a453c34b"
+    },
+    "artifact/test_continuity_independent_directory_cli.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "212094c8baf0dcf39c1a3e822cddd23f5edddb61"
+    },
+    "artifact/test_continuity_independent_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b3dd392d3d1c53e13788fdb22b532f9384144110"
+    },
+    "artifact/test_continuity_independent_program_plan.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a4598cb598eeec1da7092801b46e36c469a0f294"
+    },
+    "artifact/test_continuity_independent_python.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "875eae68ac3e5696511f2e3dd2072780627a8ea6"
+    },
+    "artifact/test_continuity_independent_python_probe.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "957ec599fdab86e6cb4059dd04eeb77c32efbda6"
+    },
+    "artifact/test_continuity_independent_readback.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "88120b7d898f5c6fd4766aea83bf2bc0db5b39ee"
+    },
+    "artifact/test_continuity_kotlin_consumer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1b707b77ad9b2895eeaa4a8391e2a6658deb50f0"
+    },
+    "artifact/test_continuity_kotlin_root.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f5e33e1d28454778affe29873164cb7ca048f56e"
+    },
+    "artifact/test_continuity_model_isolation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f23be6f9db3783f69e7c240b5b175dbbfaca1b01"
+    },
+    "artifact/test_continuity_multi_epoch_search.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "705455c95dc0985b6c4d9957c2b90cb634208204"
+    },
+    "artifact/test_continuity_native_approval.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f83cd027a1630ebfe9cb83a22434763800e01c64"
+    },
+    "artifact/test_continuity_native_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "74229a6321b512b9e9dcc99e278d3d3b08268706"
+    },
+    "artifact/test_continuity_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "600f4521bd2c03bcc7273ec1b78be6923503b352"
+    },
+    "artifact/test_continuity_package_identity.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "df91ff5fb21c7483b97ae4951cda01e26da27ab7"
+    },
+    "artifact/test_continuity_peer_configuration.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "93225b1c6b883bd933062c1c039bee588f8d1b2e"
+    },
+    "artifact/test_continuity_peer_tls_preprocessing.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2729882f3a7cbf76c34e5d07eec0b38178b65935"
+    },
+    "artifact/test_continuity_process_crash.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "655d9792a68a158349c2c48657bb51acb12b8151"
+    },
+    "artifact/test_continuity_process_failure.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6ef41c84828f4e5f3df4fa04383a88d556fb56d7"
+    },
+    "artifact/test_continuity_profiles.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "33e63b916a8cf94efaaa413c18c87b0441975de7"
+    },
+    "artifact/test_continuity_proof_fragments.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "73b45777e22c15b501c5c4deb2089ccd14862557"
+    },
+    "artifact/test_continuity_recovery_composition.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ae0ba695f8f7bc0278329289f43235119b21b9e7"
+    },
+    "artifact/test_continuity_recovery_profiles.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b3fc54b00e7c8ddbbde19598318d5940a708f0fd"
+    },
+    "artifact/test_continuity_recovery_proof.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7122c4415a5b1bea43e16624e8398b84ad9e9cba"
+    },
+    "artifact/test_continuity_recovery_shared_storage.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "03130ecb831dcf0cf22b40d47aca461e10ea6583"
+    },
+    "artifact/test_continuity_release_manifest.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e9e60a4a75734328a6ec7aff993e2388c22cd7f4"
+    },
+    "artifact/test_continuity_root_failure.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4effd892e52994c1d6af181f922e00b543e2e541"
+    },
+    "artifact/test_continuity_roster_renewal.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "798bac4ae7f0fb8756a781795bc898c89b557af3"
+    },
+    "artifact/test_continuity_service_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4116bda5cc186fb9d49be9a1c4c0439cf792ad2e"
+    },
+    "artifact/test_continuity_setup_faults.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f3456fd5d4b8e7edf7998f526447d15bedababfa"
+    },
+    "artifact/test_continuity_setup_io.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1e79374e932455c144acd6bac20e53f4fe32f96e"
+    },
+    "artifact/test_continuity_setup_witness_faults.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "dc50da2122be19c6ae722c33d744b1997889f76d"
+    },
+    "artifact/test_continuity_swift_consumer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2962093f195099f439bbeb81d2d526999367afef"
+    },
+    "artifact/test_continuity_swift_root.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "87dd0a402aaa9d6529f37f9baa4fb35db2d81fae"
+    },
+    "artifact/test_continuity_swift_root_msrv.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0b71db5521c8abcfc0da056b4743dc1baeb12586"
+    },
+    "artifact/test_continuity_windows_bundle.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "235aac77539461cc95c893fecdacd2c2bf43d17f"
+    },
+    "artifact/test_continuity_windows_c_public.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0f4d017bd76db30e39d058612b46a15d99208081"
+    },
+    "artifact/test_continuity_windows_configuration.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e97a2f376f1946929a1f592aafd8c0dae7ea8d4a"
+    },
+    "artifact/test_continuity_windows_fetch.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3f3eb30aead7e9633d063ef1f4b4ec5c148c8bbc"
+    },
+    "artifact/test_continuity_windows_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "730f00f74cb883ed91741a42913c915e5063956c"
+    },
+    "artifact/test_continuity_windows_root.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b5639b2ae3994ffe1e63d09ae2f5d8bac525b3ab"
+    },
+    "artifact/test_continuity_windows_workflow.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b98fb26968f97a746df9af984e2b971de9ec9dce"
+    },
+    "artifact/test_continuity_witnessed_cancellation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3a6cca5be531407c126c69dbe3a81ec78d83b3ad"
+    },
+    "artifact/test_continuity_witnessed_commit_error.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7accde585ff8713d11fb70545c6df1fb858a3f1d"
+    },
+    "artifact/test_continuity_witnessed_policy_expiry.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7166e0cc6a0e8762b4164d6c0450e05a47f7e089"
+    },
+    "artifact/test_continuity_witnessed_renewal.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "85f181b7d19a6a79da122c80b1d717fa43a930f4"
+    },
+    "artifact/test_continuity_workflow_partitions.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "516195a2673e6aefce989eadf05b29b315f8345a"
+    },
+    "artifact/test_crates_io_publication.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8326f0b7e79569f1089fe277b3693639a61aefd6"
+    },
+    "artifact/test_crates_io_publication_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "13483967be4430edc584a40ef286adaacfb29e4b"
+    },
+    "artifact/test_crates_io_registry_metadata.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6577f7e2063497b257a5a8ce1131b4f8cf9d1f09"
+    },
+    "artifact/test_crates_io_tooling_recovery.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2f426ef3460f3ba1b252aeab586c2402321ba7ce"
+    },
+    "artifact/test_crates_io_upload_diagnostic.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "161db0662d958dbe574f1e05d0b953b0d2b92b7d"
+    },
+    "artifact/test_crates_io_uploader_build.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "dd74e54617f957e9561c2e315e0561818e99cc3f"
+    },
+    "artifact/test_crates_io_uploader_diagnostics.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "35bf002da87a52741a171f3a5313234ad728f4da"
+    },
+    "artifact/test_deterministic_archive.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3caf106da311c9318978681141c00657c8b148fc"
+    },
+    "artifact/test_easycrypt_binding_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "73089b31366d49a664acb2e48ae9c9882fb057f8"
+    },
+    "artifact/test_enrollment_fixture_cleanup.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "dd9bae665e668727cc823131b88fa71858951f57"
+    },
+    "artifact/test_evidence_io.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2772532c0028898fd9d23757bd1c3915063a057c"
+    },
+    "artifact/test_fanout_latency.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "15f5fd5e34284cf970a9e7014da8a6050f795aca"
+    },
+    "artifact/test_formal_tool_asset.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "623b3223b779d86b23dd3114abc9ff7f8c3066ea"
+    },
+    "artifact/test_formal_toolchain_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e986129fde9e1145c850f0d793de7e486cead411"
+    },
+    "artifact/test_git_provenance.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b84cc03c54df0fbfb2fa91419e4868b8dc0206e4"
+    },
+    "artifact/test_github_release_observation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "dbceb1b8386bd966ab2880177b197fc9c039bc5f"
+    },
+    "artifact/test_http_connect_proxy.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "083f4264219d869a80c89d34dfb6d1481bd44dd8"
+    },
+    "artifact/test_jvm_sdk_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4ade9712569257728c15e19e6c4a3ddeadccb795"
+    },
+    "artifact/test_migration_context.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "10d04c78eb7b028000192431e4ece6988aa620f7"
+    },
+    "artifact/test_migration_contract_v2.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b0d1a4f4fbbf0ee3d5013550b33ebdd26637380f"
+    },
+    "artifact/test_mlkem_source_profiles.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5b1aff9142bb983fb62151337879f0d322455e93"
+    },
+    "artifact/test_peer_configuration_lifetime.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "34f50eea6463e5f239c4cbed05a50505f28b9b7c"
+    },
+    "artifact/test_performance_gate.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "73dc5b445d013f4213bc9883e0160dbd1cd72b46"
+    },
+    "artifact/test_platform_candidate_attestation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e1e34a41387327d2ac4692e915387a5326d20d0c"
+    },
+    "artifact/test_platform_candidate_verifier.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cdd8a85b15fe745073bfaeae5ca5c3290c94362a"
+    },
+    "artifact/test_platform_distribution.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a3a04ff600da98f7ee9f90b5ed12497f63f0a5e0"
+    },
+    "artifact/test_platform_maintenance.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e7f04ae89ba4176c2c0f2d1b38b276bd66bc7ee5"
+    },
+    "artifact/test_platform_maintenance_r3.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bd7c16e495c1e1781d895d9f3ce63eb5db8354c7"
+    },
+    "artifact/test_platform_publication_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8446f1f9f9afb868cd34b8ed0c66baa4c2edbbf7"
+    },
+    "artifact/test_platform_release_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "175cfc0f676e83e0123f20b786cecdd855bffd71"
+    },
+    "artifact/test_platform_stable_publication.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "659efed52966ca7bc10c11920c4ba0ad4200d92c"
+    },
+    "artifact/test_platform_stable_publication_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4274d0f7ca99a16e300028d4d9ddda04a616db06"
+    },
+    "artifact/test_policy_maintenance_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "62483b797c2465ac726f5488a274d63fc8e404fa"
+    },
+    "artifact/test_prekey_selection.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e7e65373b15478648c520d1bbad0e12489128735"
+    },
+    "artifact/test_proof_manifest.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "86e007f2b56395be8710bd17d226a84883cf099a"
+    },
+    "artifact/test_proof_to_byte_inputs.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "44c2151e497d29440127c4398e2d6943c95ff043"
+    },
+    "artifact/test_proof_to_byte_release.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e14c8706ed5b663e51865764dbaf214cfe48e5c9"
+    },
+    "artifact/test_publication_receipt_io.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d6214e9f781b0cc4de56c38fbcb40f2550acf0d3"
+    },
+    "artifact/test_reference_account_workflow.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e284fc89646042c419e0482b7a4debc992bb05ac"
+    },
+    "artifact/test_reference_baseline.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cc7738bc78757bd4f677e317644366a4c097a60a"
+    },
+    "artifact/test_reference_root_workflow.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "be5a8a84181b23e2a37eaf6aa8ab97f4515c8c2c"
+    },
+    "artifact/test_release_binary_scan.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a3c8c7984c6dcc1683be69bddb257aaa23d86932"
+    },
+    "artifact/test_release_consumer_smoke.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0ca51119eba512f21e1824781eea745f77e4cafe"
+    },
+    "artifact/test_release_index.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8d437ae0a2fd41aacb5e7b85edfd7f7ef597e008"
+    },
+    "artifact/test_release_publication_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fe56cbc0e7ba53fa89f6c6c7eac0f97476524cd8"
+    },
+    "artifact/test_release_publication_proof_manifest.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "719635deebebc5907b56806a83409606df5b2a22"
+    },
+    "artifact/test_release_receipt_finalizer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2931e99490fb6cc7d16ecb0eed244077caf2210f"
+    },
+    "artifact/test_remote_consumer_operations.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3463eb5306c0ad7c1bed0405d601bd8db20c8ff9"
+    },
+    "artifact/test_remote_consumer_verifier_inputs.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ba5d64969aa7bd50d638d54e8ce8a5a1d36e627e"
+    },
+    "artifact/test_rust_package_handoff.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "da4cfb6dc0256069ed7b3a0659834f59efd420fe"
+    },
+    "artifact/test_rust_publish_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3f118d38631364e0f3a6ef71155634fc2a936a63"
+    },
+    "artifact/test_rust_sdk_profile.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "87462db51091eaca43ef7ac5c7072cbe193fc5bf"
+    },
+    "artifact/test_rust_sdk_publication.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "14c78043816ffd5dbd0bd5bb4bfbfea3a2f4114f"
+    },
+    "artifact/test_rust_sdk_uploader.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c26091e9df0385040041d7fabccaa0cbf5e9e84a"
+    },
+    "artifact/test_rust_toolchain_retry.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e1417a84f13d004a0c5b8ea666ab08217df71a02"
+    },
+    "artifact/test_sdk_abi2_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "38ec0320ceb19b45aee157164d9691117bb3bc53"
+    },
+    "artifact/test_sdk_cbom_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c527504b61c969cf1b694a087147a54b54f922bc"
+    },
+    "artifact/test_sdk_connection_performance.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2f4c67da93515f2e869b91ba7531d6d323a1ed63"
+    },
+    "artifact/test_sdk_github_publication.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b169a214c61948a02deee7df012fc6311da8bcb4"
+    },
+    "artifact/test_sdk_installed_connection.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "aa1abca1e23c9b84b964620e2ac5c850c8f5bdc6"
+    },
+    "artifact/test_sdk_jni_contract.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "23409aad2c7ce807a5b377285e8173d4faede12e"
+    },
+    "artifact/test_sdk_path_performance.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "69afb4a3d4068f495c90c50852ffa8536ec02020"
+    },
+    "artifact/test_sdk_readme_coordinates.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c9f7652f932076d7b071df854d91136c7b52edd2"
+    },
+    "artifact/test_source_results_assembler.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "727fb5ccf00f4d24eea11e8df110586ac52c4ec8"
+    },
+    "artifact/test_spqr_chunk64.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3582fcac338e0d368386eedd69748025057f352a"
+    },
+    "artifact/test_spqr_reference.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4259470e5e3bfed971f0b9d3c93cace526b959a6"
+    },
+    "artifact/test_stable_github_publication.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cdd2495eb0ad18ee8b5fa1e003687a3bf3057338"
+    },
+    "artifact/test_standard_tls_interop.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "164f459ac9c73b3b0e6c74377c74115d3dc20746"
+    },
+    "artifact/test_symbolic_completion_inputs.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f3d6e9fc7ad948b9d5997290709b5d1638f0e365"
+    },
+    "artifact/test_third_party_licenses.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "72489cd3f306f2affd180acae5fe390c8d88dc3e"
+    },
+    "artifact/test_wasm_browser_storage.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "82a1c769857121ede3664807a7b0983924c56d86"
+    },
+    "artifact/test_wasm_sdk_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "85506f9dae41ec314bba632e1276775a6dfc6851"
+    },
+    "artifact/test_whole_kem_reference.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "91cbbbef345733924657f2797aeff0c028a6132c"
+    },
+    "artifact/test_windows_build_cleanup.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e6da870d0a1fedd92cf7e6fb5d4d23f81a6916d2"
+    },
+    "artifact/test_windows_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "33a3f3a0cfa6ddf7aea09a7828b131453108cbd9"
+    },
+    "artifact/test_windows_sdk_profile.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d3ac6a18f28f9d7e529e68e2f4c1cc82b0809382"
+    },
+    "artifact/test_workflow_artifact.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3441753017c46351212709cfb79bb8a432dc2edd"
+    },
+    "artifact/testdata/crates_io_uploader/registry-alias-fixture.capture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cb85e02181db01c1f7d3e1d2194e2b3e079a921a"
+    },
+    "artifact/third_party_licenses.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5d88aa67d004eb56b061359946b5e268069abd0d"
+    },
+    "artifact/wasm_browser_storage.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5e42f61551667992fd30886c58790669197a392f"
+    },
+    "artifact/wasm_sdk_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1fc2ef69c4ce8f946b5ed2adf952171624591874"
+    },
+    "artifact/whole_kem_reference.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "647e09ba56270e28a7f9c52ca355548da7de15b0"
+    },
+    "artifact/windows_build_cleanup.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1e6823c1f09f02fe08e96fc1f6a492372fe805bb"
+    },
+    "artifact/windows_package.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4a883a137a6a10eee2fdb13daf1b130f9e3883e5"
+    },
+    "artifact/workflow_artifact.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fda4358d4a769cac79667062660339aaf7933c49"
+    },
+    "crates/q-periapt-mlkem-native-sys/scripts/test_vendor_scripts.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d2070e278ba124e5983e0e09edcc9f2bab3c946c"
+    },
+    "crates/q-periapt-mlkem-native-sys/scripts/update-vendor.py": {
+      "mode": "100755",
+      "type": "blob",
+      "blob": "d8458889e9a09bfd0a3b5308fe9370492ca85230"
+    },
+    "crates/q-periapt-mlkem-native-sys/scripts/verify-vendor.py": {
+      "mode": "100755",
+      "type": "blob",
+      "blob": "149b7e95abbb10db3a7aca48fc583890b3a22f80"
+    },
+    "paper/continuity/artifacts/android-16k-device/verify.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "acd5287f928be4452c4b9c88b34da8e6593d2f57"
+    },
+    "paper/continuity/artifacts/bootstrap/entry/check_entry.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8d7d07a37414e9fad879d70c848df1db5c8c58e7"
+    },
+    "paper/continuity/artifacts/bootstrap/initial/check_initial_source.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e3baae26bfbdf874038816ed65184944e777b542"
+    },
+    "paper/continuity/artifacts/bootstrap/reply/check_source_adapter.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "95982ac2a0cc3673da7a9424059cfd0acd18208e"
+    },
+    "paper/continuity/artifacts/bootstrap/terminal/check_connection.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "572806bfc60c66094835ec8d9db686792c846c78"
+    },
+    "paper/continuity/artifacts/bootstrap/verify_source_export.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "33d6a90a56fff3af2fece2f9bf372db149ad855f"
+    },
+    "paper/continuity/artifacts/chain-prefix/check_prefix.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1af8acf5981878bd7725337d1541cfa2510e8881"
+    },
+    "paper/continuity/artifacts/concrete-bounds/check_bounds.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7a65cfcc6bbe513416060441dcf9febd363344f8"
+    },
+    "paper/continuity/artifacts/concrete-bounds/concrete_bounds.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "43f86d3ad541b968fc3d222378f50bec53c55eed"
+    },
+    "paper/continuity/artifacts/confirmation-traffic/check_interfaces.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "88a0e1eb7512b3bf7b05c3516c751047877f03ff"
+    },
+    "paper/continuity/artifacts/contextbound-connection/audit_source.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f5bfe7c97ba50700158391d213fcd5fa425aef79"
+    },
+    "paper/continuity/artifacts/contextbound-connection/check_contextbound_adapter.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6116cfa9dade0f82f88c3c7aeab81dd901a8017d"
+    },
+    "paper/continuity/artifacts/editorial-review/audit-structure-20261202/extract_main_reading.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1b9ca70a69158ac94c69be18db8005cc213f5790"
+    },
+    "paper/continuity/artifacts/editorial-review/completion-20261202/check_preservation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1b480d84d0cfb09890b894be07f4bbb2a0087b42"
+    },
+    "paper/continuity/artifacts/editorial-review/completion-20261202/extract_main_reading.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1b9ca70a69158ac94c69be18db8005cc213f5790"
+    },
+    "paper/continuity/artifacts/editorial-review/integrated-consistency/focused_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9c6699509e6acee374aac73dcae6b91f85330232"
+    },
+    "paper/continuity/artifacts/editorial-review/integrated-consistency/record_source_preservation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "113ddfd976a9fef034bcc72426e3b6248b3b00c4"
+    },
+    "paper/continuity/artifacts/editorial-review/integrated-consistency/run_audit_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "95ac2e2555e99f0421012f28d6e800dcb8ac76f9"
+    },
+    "paper/continuity/artifacts/experiment-completion/analyze_latency.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3b3edc82181f8206dcb1e57ec43026ab1afe592a"
+    },
+    "paper/continuity/artifacts/experiment-completion/analyze_sweep.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d1a401a4ee05849bbd463918887cee9dc737582b"
+    },
+    "paper/continuity/artifacts/experiment-completion/check_sweep_archive.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4176aedd0bcb1821e0e0d1277d1dca86de8a9761"
+    },
+    "paper/continuity/artifacts/experiment-completion/collect_latency.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8f7314f4c6490f946df35ad78dd938ebef026781"
+    },
+    "paper/continuity/artifacts/experiment-completion/pack_sweep.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e96d5e4f045322d4132ad8727dea1d6960fe4c30"
+    },
+    "paper/continuity/artifacts/experiment-completion/prepare.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bcb0caef774401b55d769b8288e6ebb0860fb202"
+    },
+    "paper/continuity/artifacts/experiment-completion/render_tables.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "71065330c74b29d2964f693847d8bef8737d56d7"
+    },
+    "paper/continuity/artifacts/experiment-completion/run_sweep.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7197c7b3d3b9b0a43bcea81e12e4adadc6173ddc"
+    },
+    "paper/continuity/artifacts/experiment-completion/verify_packet.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3c4444c5533db0cfdf7c4af50ddf814b2a66e5d8"
+    },
+    "paper/continuity/artifacts/experiment-completion/write_section.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5e85878a018efae978d7ebcfc83bb9155f926c0b"
+    },
+    "paper/continuity/artifacts/guarded-provenance/check_exposure.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "398d73a32a9dae30e6549fb217c530165d97bdd4"
+    },
+    "paper/continuity/artifacts/guarded-provenance/check_indexed_exposure.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "89ea21be775102bba639b84da5a3ff92773e488b"
+    },
+    "paper/continuity/artifacts/guarded-provenance/indexed_exposure.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7abb7ce758e0b75b3e13c4012ac6bb909918eeef"
+    },
+    "paper/continuity/artifacts/guarded-provenance/review_exposure.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cf39e1481a997e926153379a69cc009d03425bf5"
+    },
+    "paper/continuity/artifacts/guarded-provenance/review_indexed_exposure.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "93094f5a252862897ca29308021bb9747b61b71a"
+    },
+    "paper/continuity/artifacts/latency/analyze_latency.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a3e57bc3b9e363ec613918ee05d477bfbd15ae19"
+    },
+    "paper/continuity/artifacts/latency/collection/artifact_paths.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a0d9769c2334e544897c4d002204824068065ab5"
+    },
+    "paper/continuity/artifacts/latency/collection/run-delivery.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "12202fde8a8d23f7a2d800ac0a48a8c694b40eec"
+    },
+    "paper/continuity/artifacts/latency/collection/run-microbench.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4f9a71d88a5d11f656908ef893550fb330888773"
+    },
+    "paper/continuity/artifacts/latency/prepare_sources.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c6163341a943fc5a12a3eac852433c6b69bc7053"
+    },
+    "paper/continuity/artifacts/latency/run_latency.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8081d763e29593921689cc18a7aa848cbae68f3b"
+    },
+    "paper/continuity/artifacts/maintenance-021/check_published_sbom.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "62c93fc6170add97ece17f1325b9864fdaecb2cb"
+    },
+    "paper/continuity/artifacts/matched-comparison/analyze_matched.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7407aaf8d159807a9c5017981b58deacf7dbda07"
+    },
+    "paper/continuity/artifacts/matched-comparison/audit_matched_traces.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b31a29f4c78b28b8dd20a3e0dbb356bf0adea238"
+    },
+    "paper/continuity/artifacts/matched-comparison/budget_figure.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bc22823af3a79f5db4bf46a749b18f6ffbd4db6f"
+    },
+    "paper/continuity/artifacts/matched-comparison/check_input_controls.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d4009944ffcc15dfdb7b998e6a98ac10e5905825"
+    },
+    "paper/continuity/artifacts/matched-comparison/test_audit_input_boundaries.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "718e527e6a99b16be71d3a07cec1566c714206bf"
+    },
+    "paper/continuity/artifacts/native-authentication/review_auth_bit_accounting.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8d03805fa4ca2f0b30867ff16571f67033987e92"
+    },
+    "paper/continuity/artifacts/native-online-chain/check_native_chain.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6c6052f7a8dbe94bcadd4f8f623bfd38c64af818"
+    },
+    "paper/continuity/artifacts/pcs-preservation/finite_persistence_model.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a5d37921d1257e72209f768df1c2f6a9b94bec63"
+    },
+    "paper/continuity/artifacts/preprints/qperiapt/verify.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "48c215a17f6a6b7250942b52f3f7473b1fe0e61f"
+    },
+    "paper/continuity/artifacts/preprints/skybridge/check_preparation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "27fd5acd3bb42ad06a7bfecc0f6f2ede4a43f59d"
+    },
+    "paper/continuity/artifacts/preprints/skybridge/prepared/build.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3da6d275a1a53c17d3bec92a3e27d59d66fc4583"
+    },
+    "paper/continuity/artifacts/reference-comparison/analyze_reference.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fa61b0410a24528ff22f580f297dadc6f9248c5a"
+    },
+    "paper/continuity/artifacts/reference-comparison/review_reference_comparison.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6d1625718699009dd01d9e1a96199e80ba37bbda"
+    },
+    "paper/continuity/artifacts/retry-readiness/analyze_retry.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "baf3dc8f05249841ceb134e7f4bc2b49b9cf9ff8"
+    },
+    "paper/continuity/artifacts/sdk-purpose-connection/check_native_root.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d0d60d05b7c21bd512f06ec4a9e6195c6e7353b6"
+    },
+    "paper/continuity/artifacts/sdk-purpose-connection/encoding_check.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d68a469ed8f075473da06f535472e20da11c2a06"
+    },
+    "paper/continuity/artifacts/signature-bridge/check_bridge.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "84c42f745d3152db8a6b7f5d23ce3bcac1f3516f"
+    },
+    "paper/continuity/artifacts/signature-bridge/review_generic_controls.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9b8db81357f76c88273a93ebad56d4082652d75b"
+    },
+    "paper/continuity/artifacts/source-attribution/check_source_attribution.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a12f88a456a8b1ab5706499669c9cadd499776ac"
+    },
+    "paper/continuity/artifacts/source-attribution/review_adversarial_controls.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b7e6020d513001ea43e00796fabd48df6bc7a5ea"
+    },
+    "paper/continuity/artifacts/spqr-selector-replay/replay.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d17c2347801317fc66610e4868440d1037e32344"
+    },
+    "paper/continuity/artifacts/symbolic-query-completion/check_controls.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1ce93b6bf8e7cdc034a42835ea367e5625227288"
+    },
+    "paper/continuity/artifacts/symbolic-query-completion/check_counter_induction.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "067f212e3a1bf25329c5006de802cdbde73c0b05"
+    },
+    "paper/continuity/artifacts/symbolic-query-completion/check_logical_transfers.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "92fd12faf6b98f140d8a04dd1d297e4f0c047c5a"
+    },
+    "paper/continuity/artifacts/symbolic-query-completion/complete_ground_queries.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "43df823219d66b5e67b99166273ac28a1253b9bd"
+    },
+    "paper/continuity/artifacts/symbolic-query-completion/frozen/delayed_trace.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "746d8826451ca703dbdce32302bcf8cc74aa1e21"
+    },
+    "paper/continuity/artifacts/symbolic-query-completion/frozen/ground_trace.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "42cf49b544503a83b0c3f28903c98428bdfdebfe"
+    },
+    "paper/continuity/artifacts/symbolic-query-completion/independent_check.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "66b7ee9632ed4badbb53e73133a4318742b4bfd1"
+    },
+    "paper/continuity/artifacts/symbolic-query-completion/prepare_tamarin.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4f2500d06e9d7ffed821a84cbd51bdb4699d6c81"
+    },
+    "paper/continuity/artifacts/symbolic-query-completion/run_tamarin.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bf20b54ae8ff5c8ab3034a14ad82b20c013dab3b"
+    },
+    "paper/continuity/artifacts/symbolic-query-completion/theory_parser.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6b2a5b0501979a952370fa8c790597399db05a60"
+    },
+    "paper/continuity/artifacts/symbolic-query-completion/verify_completion.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "411d7c5cfc3a485081822d814dba6bc49593f11d"
+    },
+    "paper/continuity/check_build.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "30d88a0dea7f48f9ae8b82d8038291ebe3687970"
+    },
+    "paper/continuity/export_submission.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "331f48bd7bceddad80ab35dd857c7c906dc34cd2"
+    },
+    "paper/continuity/flatten_manuscript.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b3ba50b0840da3ea28d5a2c4627b950fd3226325"
+    },
+    "paper/continuity/test_build_diagnostics.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3237ec8e1c7d48fec80edaf2f7409c4535103470"
+    },
+    "paper/figures/_ieee.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d4e664cbdbc015d7d75171ea172da44933055800"
+    },
+    "paper/figures/fig_ct.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3f9975a7a7eddb18d9bf754eecbfcff3180d2958"
+    },
+    "paper/figures/fig_netem.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cf67de095e60ac1575c6b7288237246dd8db902e"
+    },
+    "paper/figures/fig_wire.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7e1113541c1b5bbd3237c3e4fe1b78ec61aa6b56"
+    },
+    "research/android-platform-probe/run.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "25a0acf740178594328db42396aad7d3f488c8b9"
+    },
+    "research/ci-reliability/evidence/20261212-release-qualification/run-combined-validation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d9c2556389fc62a856fcc7f230752222fb41a816"
+    },
+    "research/codeql-performance/20261212-codeql-2276/derive.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "20340bc1b097dd0d632516a35c6dcd6653e11b61"
+    },
+    "research/codeql-performance/20261212-integrated/run-regressions.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "98cb23bbbbb3e9f3e6f968a1eda26b7e76399d0b"
+    },
+    "research/continuity-identity-candidate/scripts/exercise_bootstrap_bundle.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fe39eeaf1c6bfdf93a953cbab350113fb46da01d"
+    },
+    "research/continuity-identity-candidate/scripts/verify_anchor_vectors.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "279019b6c1a7a692a7aa86efb75b20a5632a1309"
+    },
+    "research/continuity-identity-candidate/scripts/verify_public_vectors.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "228b5f19f82995f18ecc2736a8fd574e81e3e74b"
+    },
+    "research/continuity-matched-comparison/run.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "76ca9c4844ca36eee8a0eecc6bb187bc621396fe"
+    },
+    "research/continuity-matched-comparison/schedule.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9c6febbc40d6a04489cb5e03d1b1d631cc0075b7"
+    },
+    "research/continuity-matched-comparison/test_cleanup.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e40a07c08460a7f644b5cb93fb0488d82ffbc619"
+    },
+    "research/continuity-matched-comparison/test_schedule.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fa210692020528c8176aaa325f747af8ad9b6f50"
+    },
+    "research/continuity-matched-comparison/test_validate.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2e65e91916770ee04ae7e34518c43dd604632be9"
+    },
+    "research/continuity-matched-comparison/validate.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "53730231d575fe46f9555d2c6e092926f4f1655c"
+    },
+    "research/continuity-openssl-peer/account_boundary_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "83ad0d34187a14017f17fbec28962e25ed26a858"
+    },
+    "research/continuity-openssl-peer/account_capacity_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2300d7e76d8ab25b7508901d5b9298ebfab5569e"
+    },
+    "research/continuity-openssl-peer/account_credential_input_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "afcc2d1f4dcd6b311b52a430c3b610187ab56317"
+    },
+    "research/continuity-openssl-peer/account_renewal_actions.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3b8f7899336fe89ff30dc5edc407d7f31d8e233d"
+    },
+    "research/continuity-openssl-peer/account_state_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ce403f40e3122a4af14fdaea32e7a75a9c0905d3"
+    },
+    "research/continuity-openssl-peer/application_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9bec04badc748b96a1e630a11356b254974b69e2"
+    },
+    "research/continuity-openssl-peer/archived_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bd1e2afa18ca495d85c0e02c6330726b0ca955b6"
+    },
+    "research/continuity-openssl-peer/capacity_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "09290343304ae31c3fc4076d10bb7d9015214d4d"
+    },
+    "research/continuity-openssl-peer/control_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c7d8b1c3f37d9070af9787b3390a91dab1b7687c"
+    },
+    "research/continuity-openssl-peer/control_scenario.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9f5f835be18afe98fb4f552e0a74bcd857a4033a"
+    },
+    "research/continuity-openssl-peer/directory_cli_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "facc3fd4aaa5ff15227ac9bc0c0e32fbe1365d03"
+    },
+    "research/continuity-openssl-peer/directory_lease_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4b6287f00a5a9fcf4a0331c9b5678704ec79a0e8"
+    },
+    "research/continuity-openssl-peer/durability_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1fc0b739560e73865f9ff5804dee3f3855aa76cb"
+    },
+    "research/continuity-openssl-peer/durable_rekey_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5f338bbdda853aa76075ac25f47f318f0f2cacd2"
+    },
+    "research/continuity-openssl-peer/enrollment_extension_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4eccb52c449f12f5a1e7863e98a7c24a593ae90c"
+    },
+    "research/continuity-openssl-peer/enrollment_extension_session.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "624a12f660dd396a15a17259d91e5b969649e1ab"
+    },
+    "research/continuity-openssl-peer/enrollment_session_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c4360e89bc2b04d608e3eca868c51ffbe498c77a"
+    },
+    "research/continuity-openssl-peer/fixture_inputs.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8fc7fb498eaa77ca6786a9d76b9e470dcbeafc98"
+    },
+    "research/continuity-openssl-peer/local_budget_controls.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "aed4db438887aa012458a60c987fc977a6461b60"
+    },
+    "research/continuity-openssl-peer/local_credential_capacity_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "124523feb6e573fe803e80663fae57400b0182ee"
+    },
+    "research/continuity-openssl-peer/local_credential_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "763f964d5f55ce6d0f4bd7a66e43200577975b52"
+    },
+    "research/continuity-openssl-peer/local_credential_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1bca9dfe5c824474dbf319730cce01620de634ae"
+    },
+    "research/continuity-openssl-peer/local_policy_boundary_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ef686dac33fe3cf23cbec75ce0d2bd4afaab4ad0"
+    },
+    "research/continuity-openssl-peer/local_policy_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "89e4406d075991b4dfa794d5cf74e56942ade691"
+    },
+    "research/continuity-openssl-peer/local_renewal_actions.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8c116c547d61883328567a9a1a452b444022b67a"
+    },
+    "research/continuity-openssl-peer/local_renewal_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d40031a586f380e721b6ee74f392ac4b90fcf879"
+    },
+    "research/continuity-openssl-peer/local_renewal_controls.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2b25548799a2a30e554f644e1f1da9b903147659"
+    },
+    "research/continuity-openssl-peer/native_program_plan.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b126a0b1611194170903ae7da2c8e0562929325e"
+    },
+    "research/continuity-openssl-peer/native_restart.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b3c9abbbba3ff3512b28c8ac1249c93cd7b4c2e3"
+    },
+    "research/continuity-openssl-peer/one_time_publication_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "08aabb6c2506d9e39f7c7f5aaea90b044c719a5c"
+    },
+    "research/continuity-openssl-peer/peer_intermediate_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "98bf2b1970dba34fa6176ea86468b9362dfac911"
+    },
+    "research/continuity-openssl-peer/peer_lifecycle_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fd08b746d13eff5b34a882143f87040c9edd7c88"
+    },
+    "research/continuity-openssl-peer/peer_lifecycle_controls.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "76da9bee206e74d38ec2f98467a30df1be035430"
+    },
+    "research/continuity-openssl-peer/peer_reply_release_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c9b5cadeab4aa4c646d9f9ab530b4caba5a51476"
+    },
+    "research/continuity-openssl-peer/pending_recovery_actions.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d0fc45918f96cd9b0a9703f76b4064ce7a5759bb"
+    },
+    "research/continuity-openssl-peer/pending_recovery_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "142a2f77943f92fd21b462c926ecf3504f41d6ff"
+    },
+    "research/continuity-openssl-peer/pending_recovery_controls.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "15b3a0ed8c0d13491844e502dce34df317233e91"
+    },
+    "research/continuity-openssl-peer/pending_recovery_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a26d86a96abe4481ae1d1d16dcd7a65d84ffc6e3"
+    },
+    "research/continuity-openssl-peer/policy_capacity_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "45c84051918c701378b23e296c7e48b5b955390b"
+    },
+    "research/continuity-openssl-peer/policy_composition_capacity_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ae92fd07e317509d5fcfe0997cc39320ea470d08"
+    },
+    "research/continuity-openssl-peer/policy_composition_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "494da0ead6c4596ad1af3faf5d9104fc386b6607"
+    },
+    "research/continuity-openssl-peer/policy_credential_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "03baac5a21d2975aef8a115ed9914f324e913a89"
+    },
+    "research/continuity-openssl-peer/policy_record_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "74c815bbf9887c94cf0d415d71e4e2d17faf1e28"
+    },
+    "research/continuity-openssl-peer/policy_renewal_proof_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0c3fbb2f130a471f5f6905304f48cbe382e0838d"
+    },
+    "research/continuity-openssl-peer/public_input_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "255e01c091f478dc918966b36a2ba9618f648cc5"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/__init__.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "809037d64ae2d1efb01341983b9b6841d67973ff"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/account_authority.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4f7eb8ce1c03c45d55cb5c27769661bb52840789"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/account_authority_state.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8d591c36eb6b1882cf760054e31954f004acfe0c"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/account_binding.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "09dd6fd811b15c0b1270ae0b83be2f0283247bc4"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/account_record.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7310cd323b7d47aa7b613ad7d901932b13a4a7a6"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/account_request.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4d7f3f2c60b3cdef12e2a68a4c81ab14dc7601dc"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/account_root_protocol.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5e867b24242809cd8099d43088b9a746f94adace"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/account_root_record.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4185b881f0768b92546e5392ec19a5a9d7789144"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/account_snapshot.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e19f072e88646747d2a2d1dd7d5441d66795a299"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/account_state.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c30f17a4c05d3a2b9f8a7734f94cb0c548563341"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/authority.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "db971e1b57fb822371a1a139b8b213cd9425b0b0"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/bootstrap.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fd5d0ac4b94b75c614623ad3b4aa66f6203003b6"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/bootstrap_bundle.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "259fb6e1fae5784525630a70ecd64511654681c8"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/cli_files.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c1c1a9388f4ca1292cca0694dbf48309591e7ff0"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/client_configuration.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ed14f4b34606d49bb70977b37cc33f82bc8c06d2"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/client_root.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a0afcbc969c94aa0ef7160aa741f2ad8060f67d9"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/client_root_adoption.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "aca48e27a49fc30c778082568c2276a9e6962f05"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/client_root_recovery.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "177976dff6cf889f6e5357fc49bd0a8988999d6e"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/client_root_successor.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8b371806465e07387a5485b71b578afd9e26408b"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/client_root_winner.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d86ca9f306d62a608318c0614451fcb78a6f4d5b"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/client_successor_retirement.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "95bc6ec805682d9bbd347560d4709fbe0e0fec4a"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/connection.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f665d962fe33bcedfbce0eeb6af2b0b3d3f5cf16"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/connection_confirmation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2481fa8e294b34d156688ca9a8b9bb37f31aaa3a"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/connection_run.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f5ea3a7a8eec7d809b6b1ba82c39a58b0186b09f"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/connection_wire.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "66a69049c882cbe4650b76a830639df8f3810e4e"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/control.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8275bbd1d03e0569f8e0d8a4e098fc4ce11f6b8f"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/credential_cli.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6e9d498a9d5be9c7d7096cf4d1a626d74adeaf16"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/credential_inputs.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3401f55838a094690bee1943a3a46faac2a67028"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/credential_request.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "796ff74fd4e261c1603c0ce06defc5dae9fe3d16"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/directory_lease.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bea490a485f3f8f6bd77f71401ad6c2525af5949"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/durable.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a704fa51e757e1330442fb089a4e4c858642266f"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/enrollment_cli.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "17b1ef9bdee6447ae1ddd0505e3bd94c4c037dc3"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/enrollment_client.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "479068f14ee443ab5e7f58035c12044749b5f6a7"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/enrollment_exchange.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5168043a8d3a0f307f81300d442a474fbf2381d3"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/enrollment_extension.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f8b46c8690a079fb3e638a291a852034ccb0f99c"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/epoch_codec.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fac63fd122ec0fccc3828fee7059cfb5dee3eb1f"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/epoch_state.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b58ecdc387261cf43d04a10dabb2b322a30d4890"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/epoch_validation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "39725c8832c3b475d0e611bcc71b9edf160ded87"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/historical_inputs.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e7cbdeb1131d68894295492fcb3e68dcfe36cfb9"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/identity.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "042901f911896aba08cd7ba728a7bf09a824898d"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/identity_state.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b01ad32aa037833859e479737f6b35cd4f8f62f6"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/journal.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "43fea176603d8baed0c08b31f723e92d332a6086"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/kem.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ee08a43f90da61927cb167db91d449c28fc2f044"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/local_authority_control.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bcd076beaf9ed75103b91682bdc8b5ddd899d0dc"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/local_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "001946116f4f793f1b38e658e6385bba8108988c"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/local_policy.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c03517a0a6347ae62eedce3b2600b42863ac7c98"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/local_renewal.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b9e76f3b2c880b3d1cf1cebe65e75dfc28954282"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/local_renewal_intent.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6821101d9c5424c48919e40a62720b0fc9b55bd5"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/local_renewal_protocol.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "409cdb643b845eb11ca9ff3d10829665d9d37f0a"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/local_renewal_record.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "25606123e77a7f0230ba75b812b50a0490340c7f"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/mailbox.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "334600a18736b64f152a6b4b4dc3120910b0589d"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/maintenance_terminal.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3f541083f9a60e7d8e9a0126ec1e29fb6004ab09"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/network.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8d16a1a9cec16291c0a3463f507bf4ad1d727c2a"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/network_server.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "569308fb3729513fd5ab9be06f980adb003e1619"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/one_time_publication.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c85f3b7e111f8376edc6e27acdc6bdde4b8fc2cf"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/owner_guard.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f06ccc3296fab918238542e96a385826a01a85fc"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/peer_owner.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f3de8065bb6e30716466e1164443d234c13fd0d5"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/pending_recovery.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "89d0b88891ac48e47e1445346c34cdcb98a08abd"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/pending_recovery_protocol.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "dcd00b4be4d9a89506c1ca3332f61e6dfb01bf77"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/pending_recovery_views.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3f9223086eb11bed7a948165e44eddfe4dadbc5d"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/policy_cli.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ca25b915499c1996e72b9894e58faeef16bf3b48"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/policy_control.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3c26202da2c512ff8e83eaa1c2638c1b7bb4df1e"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/policy_intent.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "578fe33abc01d132af5cde7d97752a0d91000812"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/policy_owner_inputs.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5c9d98c11dea639c590fe628f7c8c51df9d634bc"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/policy_record.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "69cd233252f9de9117dac63e17eeeb9ac134aebf"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/policy_renewal_proof.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9a7f48cb83b916ff0b282fe70e3f83aec587c903"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/policy_request.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8aef1f627030ba3d013701db3180c7577c1d5948"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/policy_snapshot.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "00715bd35d2ebd08f662149657f50ce84f82f154"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/policy_witness_protocol.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1205856a256c8acb21160358ff57bb659d173c7a"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/private_files.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2245c3860fdd82c4db688e5f35b0779b2d0c316b"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/provider.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7e85c5a92e86efc671fd7456fe5ebddd92e0dce6"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/publication.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "aadf5640085495551fbac5f40fb038fe900330ac"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/publication_inputs.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "89ceffe91bf7c0f9bfe58780482baa3dbb908a3d"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/registered_owner.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d3cd67ba6c5f44e5a37205ab1144da491db132c9"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/registration.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0ace9650812fec9ec7f99b17417a63d3a133b288"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/registration_connection.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4c186aee708b9cebd719aaa7295e307113222eed"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/registration_extension.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "52a1fe15eef0cd8c86f8708d131fc653e4d0da23"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/registration_inputs.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c496992ecdeaf5ed643586fbf587a6908cddab0b"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/registration_protocol.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0631b8593804bb444309ca9d81e76fb867412949"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/registration_session.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c42e38390daff8c4a242282cb37c94f57dd8fce2"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/registration_state.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "32715718b9e41de79c71f392b3b547042baba994"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/rekey.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2a41f4f3995427af8a887debcb10f50a28275aea"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/rekey_owner.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b8e89565db51dbf97b8a380fd05ad37cc5d8ba72"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/renewal.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d2ffcbe58a5fd7f08d5c7869c64dca1e26528922"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/resolution.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b37c678e4772dd92f7947bf6ae2476274c469e12"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/resolution_owner.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d97e1a790ed543483ae0f7ac1a68eff1cb856fe0"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/root_adoption_journal.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b6130b4132b9b8168dfd5da0625526d223e01359"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/root_child_snapshot.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "da3f98192869129e6170d23ad1818cea9a90886c"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/root_fence.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "29d8d552fc32efdc625d9d5c8e06cb4e84a10ef9"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/roster_control.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cb1c9fa7c139ddc5bce4da78d9c8dfb6e8cb539f"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/roster_intent.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "94626032d493a82d33f0767450b473c059e65326"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/roster_protocol.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "41a30f81e199828f4ebb771fa807fd121204b01f"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/roster_refresh.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4ee8d3ea13c2f7fcb53724daa1bd14d3d49607af"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/session_cli.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f5c5b10bdc07e82725855bcf66db73943d356246"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/session_server.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "51e71fd54853ff690c68e88ebba8584df7a3426c"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/snapshot_fields.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "89430896782d8e87f3382c9509b0e018f0500236"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/state_codec.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0785d8f4827caa3b2de8fd2c743547c9bc5f9570"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/storage_budget.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3dc0bd5a9a7486095cec241ba8abc73437d2a8fa"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/traffic.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4eea82eb45c01e65bd8e317ab1edf7c189a68916"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/traffic_codec.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fcaa811f0c92a2049bbbe1e9079bafcade858675"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/wire.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "460567b0b7cf85c9bf0e0798a211ef0cd0af89af"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/witness.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2d35325421b9a34ba9fb1b9d57530efc3b8b82d8"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/witness_journal.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e0fd1a72681aa44b5a026a79b8dd8e4eb647160f"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/witness_policy.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b2a96d79123ad8483207bc6b321eaafb1d7549fb"
+    },
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/witness_session.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "43129c535ded2b9d1343c801021d0a54303dcff0"
+    },
+    "research/continuity-openssl-peer/registration_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2c907f8c8384aea715ff4df2c6a96f8614d9a688"
+    },
+    "research/continuity-openssl-peer/registration_controls.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8d197d65b0888f7dc4855065f420a60d127b2ea2"
+    },
+    "research/continuity-openssl-peer/registration_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3c8aed9b660d439e9ef772e4c4442443c05cdb49"
+    },
+    "research/continuity-openssl-peer/registration_worker.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f491a13efb019e8513374435bf048d27b7292e9d"
+    },
+    "research/continuity-openssl-peer/rekey_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b5c3f2b3d6808a0ef29623c984a6779e19ed1ad1"
+    },
+    "research/continuity-openssl-peer/resolution_capacity_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "51726ce8b80c4f52e095cc5956134b3dc49984fd"
+    },
+    "research/continuity-openssl-peer/resolution_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4cb144f330135803668bd0ef3b371c54c6c55a26"
+    },
+    "research/continuity-openssl-peer/resolution_disclosure_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4a10e20f4ff1fcc929a9b55c5799996267cf8f14"
+    },
+    "research/continuity-openssl-peer/resolution_scenario.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "dd1351e91bd16bc696f72bbccc47b556b11ce146"
+    },
+    "research/continuity-openssl-peer/root_adoption_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "85a4a7c775b8f7d5a60b4ab01612fe4ccecd99b3"
+    },
+    "research/continuity-openssl-peer/root_adoption_client_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7479d8f6d46335b08edf9501bc4ebbec488aaf7e"
+    },
+    "research/continuity-openssl-peer/root_child_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "85442d1bf377d3425d0f243c2c7c92d4a0daf361"
+    },
+    "research/continuity-openssl-peer/root_later_commit_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "665e3896b900e43b6123b86961e5583f5d6f3dd2"
+    },
+    "research/continuity-openssl-peer/root_retirement_cuts.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "901112f5537b038dcd86d47a4ef8910f930f152d"
+    },
+    "research/continuity-openssl-peer/root_retirement_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6c0492b459c71a40eae93dc3e869e8acd2552c0a"
+    },
+    "research/continuity-openssl-peer/root_retirement_worker.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a90784d4c76d952392d1ad192c42eec3b42338d2"
+    },
+    "research/continuity-openssl-peer/root_successor_authority_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "88ce5e57aace514ca945d106821a678055024630"
+    },
+    "research/continuity-openssl-peer/root_successor_cancel.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b0db4f8177645cb9b87f1f9cada5ae56e37c476a"
+    },
+    "research/continuity-openssl-peer/root_successor_cuts.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bde5f0d3225e89b1d36431a8195f662f8660380e"
+    },
+    "research/continuity-openssl-peer/root_successor_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ee54ced43c8a97994e48e657f60ae7ee9e19cda1"
+    },
+    "research/continuity-openssl-peer/root_successor_peer_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3b66743608534ad7f1180d1dde27383a13d1ff93"
+    },
+    "research/continuity-openssl-peer/root_successor_worker.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a0c84f2b7f42daaa49ce104a547fdcf386b741ac"
+    },
+    "research/continuity-openssl-peer/root_target_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6275df741f326389b57acc05a7b654897a4c8894"
+    },
+    "research/continuity-openssl-peer/root_transition_cancel.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "04a4d8f8c1f2d04fc63bb9d45a3511a15e507532"
+    },
+    "research/continuity-openssl-peer/root_transition_cuts.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d853c1336594428ecf98f9050117dff99de8e924"
+    },
+    "research/continuity-openssl-peer/root_transition_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "44c822a22b88262ea381b1bd6c35052235e3f55d"
+    },
+    "research/continuity-openssl-peer/root_transition_worker.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "42c440d3ed9528683c99e32ebf323084baa84693"
+    },
+    "research/continuity-openssl-peer/root_unactivated_boundaries.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5156d677f0f0721a859151733bb11f538887a548"
+    },
+    "research/continuity-openssl-peer/root_unactivated_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0b68c7c10001e757dc1413f6e22f9b4fe7da66bc"
+    },
+    "research/continuity-openssl-peer/root_unactivated_peer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "68c25901468c9d1ac500785bc1561999f5f93fc0"
+    },
+    "research/continuity-openssl-peer/root_unactivated_worker.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6cec829292755578ca05c9f2e8a5dfea16503679"
+    },
+    "research/continuity-openssl-peer/root_winner_continuation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "16d4fa33b9314cc267e319d0eeb2a7816c7aeb6a"
+    },
+    "research/continuity-openssl-peer/root_winner_cuts.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5dc2d9dbe8a8c18bdb947c972ea05af9d06f2df3"
+    },
+    "research/continuity-openssl-peer/root_winner_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3dd6e58aaa2310eff024cdf9c1cd7b238794993f"
+    },
+    "research/continuity-openssl-peer/root_winner_worker.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0fe0b327da02cbb7967e514c271d12731649d7aa"
+    },
+    "research/continuity-openssl-peer/roster_boundary_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e0c7def2004abe9bb0a316a485cff04dfcfd7628"
+    },
+    "research/continuity-openssl-peer/roster_capacity_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "58acb2c33217627bcbcad3da3f4f3883e20a2b96"
+    },
+    "research/continuity-openssl-peer/roster_refresh_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "10e9c71a3a5b523cc31958ef9bf9ae09baa34ad1"
+    },
+    "research/continuity-openssl-peer/roster_revocation_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3a5d8a2c14d9c43a5cbec29afdf5a7c63abc3454"
+    },
+    "research/continuity-openssl-peer/run.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c5d9dbf715c026431c5c03c62f571ddfef39d66d"
+    },
+    "research/continuity-openssl-peer/session_driver.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "60e36ba890868f220bfd0f4481cc0cf58e4f8b00"
+    },
+    "research/continuity-openssl-peer/session_worker.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c6ce28b3e71086495602d4fe3871e7d886ea24a6"
+    },
+    "research/continuity-openssl-peer/shared_account_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "df2954a553a63ef663d869d16a7bb3620e885be3"
+    },
+    "research/continuity-openssl-peer/shared_migration_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "be795d2c4fe5e41b27fe4e76d35d980bd9d2b3d3"
+    },
+    "research/continuity-openssl-peer/shared_pending_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5edb1e4304b5521b7046ce873e815fac9c1a7299"
+    },
+    "research/continuity-openssl-peer/shared_witness_expiry_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "30e868ccb3f5c0d26fe90a9fdd73d536eb37905c"
+    },
+    "research/continuity-openssl-peer/signing_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "be62b1c031a31d3ec412dedd0ebf3b516296bacd"
+    },
+    "research/continuity-openssl-peer/storage_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c49ceade25e1b4402a9179dc0bc41be376fe493a"
+    },
+    "research/continuity-openssl-peer/tests/account_authority.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "beafc86b8a45c71da86bd3663a4971f5e89876ea"
+    },
+    "research/continuity-openssl-peer/tests/account_authority_compatibility.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d6c65dcd7e05f8d5ad061aac273fc85a5d76fbe5"
+    },
+    "research/continuity-openssl-peer/tests/account_authority_support.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "683fe6157bf0c55b52d253ecc265ec17bbfe3243"
+    },
+    "research/continuity-openssl-peer/tests/account_root_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c1989d6c3e4015537e1bb4294afb3cde2d33ace2"
+    },
+    "research/continuity-openssl-peer/tests/account_root_protocol.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cfa9c0920621abdb1fc65b0f6dafe6c785caee3b"
+    },
+    "research/continuity-openssl-peer/tests/enrollment_client.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "79ed42c99d4fbae61f1ba569ac0270526a16cf4e"
+    },
+    "research/continuity-openssl-peer/tests/enrollment_exchange.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7f0fbf5258c0df0e14714e050a4184a832906d2a"
+    },
+    "research/continuity-openssl-peer/tests/enrollment_extension.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "631e9562050ea1b805c23b94bc4d48b04dfd1726"
+    },
+    "research/continuity-openssl-peer/tests/mailbox.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bd18bb308b7713acd12fce1014060353a49c37ac"
+    },
+    "research/continuity-openssl-peer/tests/network.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a21de2c6c1e29337b619fcbd971a0a262411c136"
+    },
+    "research/continuity-openssl-peer/tests/root_adoption_journal.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cb01472ce46f27011ce76b9346e0071fa85e7c5a"
+    },
+    "research/continuity-openssl-peer/tests/root_bound_client.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "02127f0f88cea802ccdc42102a9a68c341488b63"
+    },
+    "research/continuity-openssl-peer/tests/root_successor_origin.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fd0bdfd0764b57a6fe90d9789f047d8363b92a04"
+    },
+    "research/continuity-openssl-peer/tests/verification_cache.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "18413ff706dd81859748a3bfea7cdb5f0a230424"
+    },
+    "research/continuity-openssl-peer/traffic_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "198678776741951dfeb940f6a73f4fccfe1616d2"
+    },
+    "research/continuity-openssl-peer/witness_account_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "33005e0f21b87e1d61b1290d542c3059f1516506"
+    },
+    "research/continuity-openssl-peer/witness_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8c5f53d2bd55d38f356a68678877ba9cccd5cd57"
+    },
+    "research/continuity-openssl-peer/witness_controls.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "37b4aed15d26d4da9daeda681cd787b42f24b084"
+    },
+    "research/continuity-openssl-peer/witness_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "46f8b3bcf3b5fe32bf872a63e0a5268e2f4cdbad"
+    },
+    "research/continuity-openssl-peer/witness_policy_boundary_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5b7e21a07d5bf2ceb3cee39759ff9bb5c8b116f3"
+    },
+    "research/continuity-openssl-peer/witness_policy_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f332b3fce551f04b87a18c4233b9aad2a4c03ad8"
+    },
+    "research/continuity-openssl-peer/worker_process.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5622f454758d21c57cb8438ffd32bdeee124ac0d"
+    },
+    "research/continuity-reference-app/tests/account_credential_cli.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "98b10de0e792789c5c52a53e8d1a4466cd8c6f3e"
+    },
+    "research/continuity-reference-app/tests/host_account_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6ef7b710290bcabdab15b3a98fd1eb0eaa30560e"
+    },
+    "research/continuity-reference-app/tests/host_account_credential_grants.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "17fccb88a244f6441e895218d9d69eb4ebf1edeb"
+    },
+    "research/continuity-reference-app/tests/host_account_expiry.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fbf08e66f77a5fd685b8b0ffad03cbcc34e3a474"
+    },
+    "research/continuity-reference-app/tests/host_account_native_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "df99738e988c697296f387f1232218ec636aa370"
+    },
+    "research/continuity-reference-app/tests/host_peer_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b4b88f8e42bd28575516cbbfa030c7d3a31472d7"
+    },
+    "research/continuity-reference-app/tests/host_peer_policy.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "591ec818ed0a45a365855c5f5cb938104874747f"
+    },
+    "research/continuity-reference-app/tests/host_peer_reapproval.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "96bf864bfc3699b26f2292e5a81f1725872879f4"
+    },
+    "research/continuity-reference-app/tests/host_replacement.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4413c98b10adb0d43dcf1490d3f8bfd4e4db5881"
+    },
+    "research/continuity-reference-app/tests/host_replacement_device.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "89416d9147c323f20ab91adf95031312edb13f49"
+    },
+    "research/continuity-reference-app/tests/host_replacement_process.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2d948fe567870f1792294c1a37703981e14d1286"
+    },
+    "research/continuity-reference-app/tests/host_roster.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c5b51587173fbd86698ddfa1f1fbad3797dedf38"
+    },
+    "research/continuity-reference-app/tests/host_roster_credential.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "30cfd9534959bfb24f0583b93601e41b3d5e1280"
+    },
+    "research/continuity-reference-app/tests/host_roster_policy.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "80686b714b2ab5d2312ffe5827ec67cb09124ea7"
+    },
+    "research/continuity-reference-app/tests/independent_cli_flow.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "604bc6211e8908d23cf086480ca50c6e5d4f38ad"
+    },
+    "research/continuity-reference-app/tests/independent_inbound_cli.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5e29cdc7113cb5fd0cf07346ee090d626a4549bd"
+    },
+    "research/continuity-reference-app/tests/native_connection_checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d93bb90ca2c0c35f8b07359feda585c25443df6a"
+    },
+    "research/continuity-reference-app/tests/native_connection_flow.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "694bb3eae31ac61bbeebde8f17f1a9c9270b2c9d"
+    },
+    "research/continuity-reference-app/tests/native_exchange.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "15d620e2af2c8ed19b4e37a41c2f2d4221379d1a"
+    },
+    "research/continuity-reference-app/tests/native_exchange_cuts.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "62298af639df6ec5b1beb83a09ee1d93a8d6aef8"
+    },
+    "research/continuity-reference-app/tests/native_exchange_fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "75b060c9531c7bf5896da7cbca93990a7f33b5bf"
+    },
+    "research/continuity-reference-app/tests/native_inbound_flow.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "990cd7d6acc31f5da8da79c6130a8027dddc80f3"
+    },
+    "research/continuity-reference-app/tests/native_network_driver.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0f14c8e1be3103b48d2a9258db52b06a28622b2a"
+    },
+    "research/continuity-reference-app/tests/native_network_flow.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c1f78944d8102eb6e6da9be22e7aec7ba2db6ca4"
+    },
+    "research/continuity-reference-app/tests/native_outgoing_driver.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "cf69fc7d1ccffbf0151eb7eb050c2935c5510911"
+    },
+    "research/continuity-reference-app/tests/opposing_cli_flow.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "97a31555434ef699d882a66082c2825325c2317b"
+    },
+    "research/continuity-reference-app/tests/opposing_rekey_cli_flow.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "073d6f29060a6ab38efe36d565d5f72c3e5a367c"
+    },
+    "research/continuity-reference-app/tests/policy_interop.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e62fdba2de9811fab2cd5a8a2bfe42ff3b0a8fb5"
+    },
+    "research/continuity-reference-app/tests/witness_account_credential_cli.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9fea39e104dc0f1af2c80b52aa9b274bc1287f2b"
+    },
+    "research/continuity-reference-app/tests/witness_cli_diagnostics.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6317ac61d84b32f0855c7d4426b2889366f37a3c"
+    },
+    "research/continuity-reference-app/tests/witness_cli_exchange.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "42dcfd2529f23609c03fad07ff24fe5f8884bc8e"
+    },
+    "research/continuity-reference-app/tests/witness_root_operator.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1869c59fa281f8778542aa5bc7d7a17f4ff1f36a"
+    },
+    "research/continuity-retry-age-comparison/run.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ed01b21ca0b5c65f16b409a57785a68f753e352d"
+    },
+    "research/continuity-retry-age-comparison/test_run.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "29a346e88f68cf27e70fa53b8c29287fe6f5f55d"
+    },
+    "research/sdk-alpha1/capture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f08e5e5f7793f5148d6f7e8e7d07f66428b7bea6"
+    },
+    "research/sdk-alpha1/evidence/20261004-c-credential-lifecycle-37a605eb/run-development.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ef141c59ce72942c0730716b8f13c51907aaf626"
+    },
+    "research/sdk-alpha1/evidence/20261004-enrollment-cancellation-6b7a940e/run-cancellation-codeql-tests.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e778488eeccddc2ef87eedd5f2a8b40617337996"
+    },
+    "research/sdk-alpha1/evidence/20261004-enrollment-cancellation-6b7a940e/run-cancellation-doctests.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a940e27dfe854a0621d3880d8ac28e65f10df0cc"
+    },
+    "research/sdk-alpha1/evidence/20261004-enrollment-cancellation-6b7a940e/run-ci-preflight.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "66273ec2d5cbd76229cc048a4181d391807eee3f"
+    },
+    "research/sdk-alpha1/evidence/20261004-enrollment-cancellation-6b7a940e/run-development.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fd313d3fd961757869f156f0b069f0376f0d406c"
+    },
+    "research/sdk-alpha1/evidence/20261004-enrollment-cancellation-6b7a940e/run-history-foreign.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6b37b4a81802267b784c6c7f1198592f328a93a6"
+    },
+    "research/sdk-alpha1/evidence/20261004-enrollment-cancellation-6b7a940e/run-history-witness-flow.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c8c346415b98461948f34c55335c53d459599946"
+    },
+    "research/sdk-alpha1/evidence/20261004-enrollment-cancellation-6b7a940e/run-native-quality.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6b6a2cbf4d87d07d825d04d79538628fce506004"
+    },
+    "research/sdk-alpha1/evidence/20261004-enrollment-cancellation-6b7a940e/run-policy-expiry-foreign.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5c02891af042ba6cc5661ac30b97f34e392b86cb"
+    },
+    "research/sdk-alpha1/evidence/20261004-enrollment-cancellation-6b7a940e/seal-enrollment-cancellation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c864bf77f621a7001deb38dedf495a91c1da904a"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-cancellation-7d92d80a/run-cancellation-c-quality.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b9d6ddaee339b738b4eb787c366911c06eb809de"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-cancellation-7d92d80a/run-cancellation-fixture-regression.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "11f472e0f81b62f660e7f6759e0f27608beca5e8"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-cancellation-7d92d80a/run-cancellation-foreign-flow.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6156570b3ffaa879a76ec359a57273eda83e3ad6"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-cancellation-7d92d80a/run-cancellation-kotlin-consumer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "640c347617cf2c72847483e1b6d9074f7a20cd6a"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-cancellation-7d92d80a/run-cancellation-readers.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2d042ccd2c830d38e6b177742f98852d488b40ff"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-cancellation-7d92d80a/run-foreign-cancellation-codeql-tests.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5200680ad23c72393309c9548a728b83a5eef353"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-cancellation-7d92d80a/run-history-foreign.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6b37b4a81802267b784c6c7f1198592f328a93a6"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-cancellation-7d92d80a/seal-foreign-cancellation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "270dc5061870affeedd7a007f49b0a8990e31658"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-commit-error-2a1d5ada/run-ci-preflight.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "66273ec2d5cbd76229cc048a4181d391807eee3f"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-commit-error-2a1d5ada/run-commit-error-cancellation-regression.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0705aab8df8f82b2fd0b5ab1c5a2076133ebfdd3"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-commit-error-2a1d5ada/run-commit-error-flow.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "44b5af981e91034318a02cc0ced6606330cb754c"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-commit-error-2a1d5ada/run-commit-error-kotlin-consumer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "06a7052a117cabfff07d58ed7d99a528c82cda7d"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-commit-error-2a1d5ada/run-commit-error-language-build.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1810007751c193d58a0ca9810975f0893407c600"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-commit-error-2a1d5ada/run-commit-loss-flow.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d319c0d2c6d7ad192b9d8517accedad0dad93ab1"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-commit-error-2a1d5ada/run-commit-loss-quality.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ca46e30071e30d14337d0be0433327ae03d2fa2b"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-commit-error-2a1d5ada/seal-foreign-commit-error.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "27caae9d292f49e70c0e79cefb5eba968722a38a"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-commit-loss-dc1c2fd1/run-ci-preflight.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "66273ec2d5cbd76229cc048a4181d391807eee3f"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-commit-loss-dc1c2fd1/run-commit-loss-flow.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d319c0d2c6d7ad192b9d8517accedad0dad93ab1"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-commit-loss-dc1c2fd1/run-commit-loss-quality.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ca46e30071e30d14337d0be0433327ae03d2fa2b"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-commit-loss-dc1c2fd1/run-commit-loss-relay-regression.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7a3d1a83fae8c5e2113fa9f14a0ea62d1b882c19"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-commit-loss-dc1c2fd1/seal-foreign-commit-loss.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1e8559c8c95a93275b6a7d5587474d2b0747b158"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-credential-renewal-4a9f8c46/build-kotlin.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c97d72ed9a7f12ddc9530af4d8a5489df3d94e6f"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-credential-renewal-4a9f8c46/package-kotlin.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a6f7c5d4e647e393243bcddfe78a810b2ea4aed9"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-credential-renewal-4a9f8c46/package-swift.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8373784b9968a6d75e7411aa2d5dda423c672b23"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-credential-renewal-4a9f8c46/prepare-archive-cohort.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d5a122fbcfdb76423619f0188d30a49bf843c815"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-credential-renewal-4a9f8c46/qualify-archive-c.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2ac0126eabae84f2e00157417eeba8f96c0b50bf"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-credential-renewal-4a9f8c46/run-foreign-renewal.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c9a7558e5413131faa4b1dca5b5270cded120d6e"
+    },
+    "research/sdk-alpha1/evidence/20261004-foreign-credential-renewal-4a9f8c46/run-swift.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0ea3e6e65660107a6508aeedefb8b60773b99718"
+    },
+    "research/sdk-alpha1/evidence/20261004-grant-cancellation-bb295722/run-ci-preflight.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "66273ec2d5cbd76229cc048a4181d391807eee3f"
+    },
+    "research/sdk-alpha1/evidence/20261004-grant-cancellation-bb295722/run-development.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fd313d3fd961757869f156f0b069f0376f0d406c"
+    },
+    "research/sdk-alpha1/evidence/20261004-grant-cancellation-bb295722/run-history-foreign.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6b37b4a81802267b784c6c7f1198592f328a93a6"
+    },
+    "research/sdk-alpha1/evidence/20261004-grant-cancellation-bb295722/run-history-witness-flow.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c8c346415b98461948f34c55335c53d459599946"
+    },
+    "research/sdk-alpha1/evidence/20261004-grant-cancellation-bb295722/run-native-quality.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6b6a2cbf4d87d07d825d04d79538628fce506004"
+    },
+    "research/sdk-alpha1/evidence/20261004-grant-cancellation-bb295722/run-policy-expiry-foreign.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5c02891af042ba6cc5661ac30b97f34e392b86cb"
+    },
+    "research/sdk-alpha1/evidence/20261004-grant-cancellation-bb295722/seal-grant-cancellation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6ccb1bc8c92e5a8dd224cef8df6a8834b53d6248"
+    },
+    "research/sdk-alpha1/evidence/20261004-historical-foreign-3eaa0fc9/run-ci-preflight.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "66273ec2d5cbd76229cc048a4181d391807eee3f"
+    },
+    "research/sdk-alpha1/evidence/20261004-historical-foreign-3eaa0fc9/run-development-before-connect-fixture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "582632f78eb906a3c8cfab3aeed2b960076195db"
+    },
+    "research/sdk-alpha1/evidence/20261004-historical-foreign-3eaa0fc9/run-development.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fd313d3fd961757869f156f0b069f0376f0d406c"
+    },
+    "research/sdk-alpha1/evidence/20261004-historical-foreign-3eaa0fc9/run-history-foreign.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6b37b4a81802267b784c6c7f1198592f328a93a6"
+    },
+    "research/sdk-alpha1/evidence/20261004-historical-foreign-3eaa0fc9/run-history-kotlin-consumer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "75b082188ee6c41aa91b478ffa6e9be23f023ec7"
+    },
+    "research/sdk-alpha1/evidence/20261004-historical-foreign-3eaa0fc9/run-history-witness-flow.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "812bb47b37cdfd6622f70dcb3dff4ccb91669d33"
+    },
+    "research/sdk-alpha1/evidence/20261004-historical-foreign-3eaa0fc9/run-native-quality.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6b6a2cbf4d87d07d825d04d79538628fce506004"
+    },
+    "research/sdk-alpha1/evidence/20261004-historical-foreign-3eaa0fc9/run-witnessed-collector-component.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "957a5f66cfd805b86454e88c1a11f0fa128d7000"
+    },
+    "research/sdk-alpha1/evidence/20261004-historical-foreign-3eaa0fc9/seal-historical-foreign.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2798ffacbe97c4bb99c98d6aa282ea25f81cc095"
+    },
+    "research/sdk-alpha1/evidence/20261004-installed-account-census-3e2a5b67/build-account-reproduction.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "19be89330876c364eb19764d8a86995baf3a2ae7"
+    },
+    "research/sdk-alpha1/evidence/20261004-installed-account-census-3e2a5b67/qualify-account-workloads-02.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "46eb715e645ec302217cd2373d6884b6367f6181"
+    },
+    "research/sdk-alpha1/evidence/20261004-installed-account-census-3e2a5b67/qualify-account-workloads-03.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bbf02f81ace3faae17d195b7315bcfabfe5f9ee6"
+    },
+    "research/sdk-alpha1/evidence/20261004-installed-account-census-3e2a5b67/qualify-account-workloads.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "53018e526849dba96f9556814a08af08613ba03b"
+    },
+    "research/sdk-alpha1/evidence/20261004-installed-account-census-3e2a5b67/reproduce-swift-test-host-02.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "892019081849005ea5dbc650a55abf9a8f25533d"
+    },
+    "research/sdk-alpha1/evidence/20261004-installed-account-census-3e2a5b67/reproduce-swift-test-host.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ac52da05d1e7841f05082705b9dbc07b2a59ade3"
+    },
+    "research/sdk-alpha1/evidence/20261004-installed-account-census-3e2a5b67/verify-account-workloads.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "23810d7e89b91f3d7d4e28a8b5eae40bcb67a79b"
+    },
+    "research/sdk-alpha1/evidence/20261004-installed-apk-copy-observation-864cc594/analyze-apk-protocol-run.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9b3cd0e58f2f630bd719a02a75f17ddb13ca2cec"
+    },
+    "research/sdk-alpha1/evidence/20261004-installed-apk-copy-observation-864cc594/download-apk-protocol-run.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1e88620d8dd96f1e93addc96b0651271c8cc63e3"
+    },
+    "research/sdk-alpha1/evidence/20261004-joint-lifecycle-authorization-2d7d05b1/run-lifecycle-native-checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "702fd0a7cafcf34221bcb10b76a854c27b3ce182"
+    },
+    "research/sdk-alpha1/evidence/20261004-joint-lifecycle-authorization-2d7d05b1/run-policy-joint-authorization.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "75c0e36f16a28fa10f6dee7b3d8a1353c190a44c"
+    },
+    "research/sdk-alpha1/evidence/20261004-joint-lifecycle-authorization-2d7d05b1/run-policy-lifecycle-capability.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c1fd40397c203f2743a119ee27f977d712619e47"
+    },
+    "research/sdk-alpha1/evidence/20261004-joint-lifecycle-authorization-2d7d05b1/run-policy-witness-head.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "03e3267ae9d601b80e403368819fc5e025e3b813"
+    },
+    "research/sdk-alpha1/evidence/20261004-joint-renewal-public-oracle-c87325c0/exercise-joint-oracle-negative.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3466fe45852e70d54ac616beeb4e61bdde4ecaef"
+    },
+    "research/sdk-alpha1/evidence/20261004-joint-renewal-public-oracle-c87325c0/run-development.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9facf46f12b4e809ecef157222eda7718b59dd14"
+    },
+    "research/sdk-alpha1/evidence/20261004-joint-renewal-public-oracle-c87325c0/run-native-quality.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9bfd74b5bb03229aa431400b6b8a2220f6bea5fc"
+    },
+    "research/sdk-alpha1/evidence/20261004-joint-renewal-public-oracle-c87325c0/run-public-oracles.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f4daa1c0b6055dbca772c449ebe485b7e0b07e61"
+    },
+    "research/sdk-alpha1/evidence/20261004-joint-witness-renewal-32d04a10/run-ci-preflight.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "66273ec2d5cbd76229cc048a4181d391807eee3f"
+    },
+    "research/sdk-alpha1/evidence/20261004-joint-witness-renewal-32d04a10/run-development.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2f9997bdd468271f010f6e62d86bb1d9879c6ece"
+    },
+    "research/sdk-alpha1/evidence/20261004-journal-credential-preparation-383f3ba3/credential-terminal-model.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0ad197bd7409defb8a0be478a220e66ac1faa800"
+    },
+    "research/sdk-alpha1/evidence/20261004-journal-credential-preparation-383f3ba3/run-ci-preflight.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "66273ec2d5cbd76229cc048a4181d391807eee3f"
+    },
+    "research/sdk-alpha1/evidence/20261004-journal-credential-preparation-383f3ba3/run-development.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5b8860e7f65c54f602ba4c2d354b7bc2dfa8a6d2"
+    },
+    "research/sdk-alpha1/evidence/20261004-local-witness-recovery-075d2f15/run-ci-preflight.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "66273ec2d5cbd76229cc048a4181d391807eee3f"
+    },
+    "research/sdk-alpha1/evidence/20261004-local-witness-recovery-075d2f15/run-development.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "de696bdcd9135842471e7d2272c5c84fb6f645b5"
+    },
+    "research/sdk-alpha1/evidence/20261004-local-witness-recovery-075d2f15/run-native-quality.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9bfd74b5bb03229aa431400b6b8a2220f6bea5fc"
+    },
+    "research/sdk-alpha1/evidence/20261004-policy-expiry-0411862b/run-ci-preflight.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "66273ec2d5cbd76229cc048a4181d391807eee3f"
+    },
+    "research/sdk-alpha1/evidence/20261004-policy-expiry-0411862b/run-history-foreign.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6b37b4a81802267b784c6c7f1198592f328a93a6"
+    },
+    "research/sdk-alpha1/evidence/20261004-policy-expiry-0411862b/run-history-kotlin-consumer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "75b082188ee6c41aa91b478ffa6e9be23f023ec7"
+    },
+    "research/sdk-alpha1/evidence/20261004-policy-expiry-0411862b/run-history-witness-flow.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c8c346415b98461948f34c55335c53d459599946"
+    },
+    "research/sdk-alpha1/evidence/20261004-policy-expiry-0411862b/run-policy-expiry-collector-component.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "53c3732b51a549a32f80997e5dabb42aa2e7cff6"
+    },
+    "research/sdk-alpha1/evidence/20261004-policy-expiry-0411862b/run-policy-expiry-foreign.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5c02891af042ba6cc5661ac30b97f34e392b86cb"
+    },
+    "research/sdk-alpha1/evidence/20261004-policy-expiry-0411862b/run-policy-expiry-quality.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6d218996da93db54585971ea4731d7e90be9a2f8"
+    },
+    "research/sdk-alpha1/evidence/20261004-policy-expiry-0411862b/seal-policy-expiry.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "007836b1552cf723f5f48d719077822d121009fe"
+    },
+    "research/sdk-alpha1/evidence/20261004-swift-traced-build-383f3ba3/reproduce-swift-split-host.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e7f86b88ca6e18e9b996b219b97ba7409c6e9149"
+    },
+    "research/sdk-alpha1/evidence/20261004-tls-cancellation-cut-a55a8c76/analyze-tls-cancel-diagnostic.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5b69f1f6ae908aae9d37d8da9d93baa1d0a09781"
+    },
+    "research/sdk-alpha1/evidence/20261004-tls-cancellation-cut-a55a8c76/readback-tls-cut-typed.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9711efe441fea26193ab8113d6769cf5bce4d70e"
+    },
+    "research/sdk-alpha1/evidence/20261004-tls-cancellation-cut-a55a8c76/run-ci-preflight.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "66273ec2d5cbd76229cc048a4181d391807eee3f"
+    },
+    "research/sdk-alpha1/evidence/20261004-tls-cancellation-cut-a55a8c76/run-commit-error-cancellation-regression.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6dde7a86a63ac91f2873edb678b4a0e213e7c442"
+    },
+    "research/sdk-alpha1/evidence/20261004-tls-cancellation-cut-a55a8c76/run-commit-loss-quality.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ca46e30071e30d14337d0be0433327ae03d2fa2b"
+    },
+    "research/sdk-alpha1/evidence/20261004-tls-cancellation-cut-a55a8c76/run-commit-loss-relay-regression.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7a3d1a83fae8c5e2113fa9f14a0ea62d1b882c19"
+    },
+    "research/sdk-alpha1/evidence/20261004-tls-cancellation-cut-a55a8c76/run-tls-cancel-diagnostic.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "262e2c67b2e40a8fcf65eb80572ccbc9a9c3f8c9"
+    },
+    "research/sdk-alpha1/evidence/20261004-tls-cancellation-cut-a55a8c76/seal-tls-cut-typed.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "35a7adf964e0348d7231c2c64924cc1718dfd45f"
+    },
+    "research/sdk-alpha1/evidence/20261004-witness-authorization-prototype-af55fbf7/patch-witness-authorization-experiment.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a7712e69a36ef8268801cff382dc7e67bafc5f74"
+    },
+    "research/sdk-alpha1/evidence/20261004-witness-authorization-prototype-af55fbf7/patch-witness-authorization-release.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "652315cc33cc735761a82c0dfa77168db19e80a4"
+    },
+    "research/sdk-alpha1/evidence/20261004-witness-authorization-prototype-af55fbf7/run-witness-authorization-experiment.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ab55bb5c464a7ec05ec4832dec08af6222a12089"
+    },
+    "research/sdk-alpha1/evidence/20261004-witness-credential-authority-3e2a5b67/run-development-before-doc.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9a97e804a560972b33a6d09e36b78970678fc7f2"
+    },
+    "research/sdk-alpha1/evidence/20261004-witness-credential-authority-3e2a5b67/run-development.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1cbf2add1f5d1c2643ca6f714c7de3a03af2d1a5"
+    },
+    "research/sdk-alpha1/evidence/20261004-witness-enrollment-1a6d4911/run-ci-preflight.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "66273ec2d5cbd76229cc048a4181d391807eee3f"
+    },
+    "research/sdk-alpha1/evidence/20261004-witness-enrollment-1a6d4911/run-development.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "90b1db7b69e4cfee34bd988126059eb6ad5639a7"
+    },
+    "research/sdk-alpha1/evidence/20261004-witness-enrollment-1a6d4911/run-native-quality.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6b6a2cbf4d87d07d825d04d79538628fce506004"
+    },
+    "research/sdk-alpha1/evidence/20261004-witness-enrollment-1a6d4911/run-witness-foreign.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f87707c292c8880ff028060999eea953e072578c"
+    },
+    "research/sdk-alpha1/evidence/20261004-witness-enrollment-1a6d4911/run-witness-kotlin-consumer.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c3b1e32c2560f31e7a564d41754756350d31672a"
+    },
+    "research/sdk-alpha1/evidence/20261005-installed-foreign-ci-split-33a795cf/run-foreign-ci-preflight.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "176946bd5a6a7ab3043c1b973e8d5f7a23bb6529"
+    },
+    "research/sdk-alpha1/evidence/20261005-peer-policy-recovery-e5b271cf/run-joint-policy-check.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d1bbc2476f0c77394c8a70f6b92e843c4704b5dd"
+    },
+    "research/sdk-alpha1/evidence/20261005-peer-policy-recovery-e5b271cf/run-peer-policy-c-compat.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "924021a94764d3939691ec2d1822be489adffd82"
+    },
+    "research/sdk-alpha1/evidence/20261005-policy-continuation-a5bdbde4/run-joint-c-compat.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c39ad6e17e5aa820251099f8c8c8c4d3ad823aef"
+    },
+    "research/sdk-alpha1/evidence/20261005-policy-continuation-a5bdbde4/run-joint-policy-check.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d1bbc2476f0c77394c8a70f6b92e843c4704b5dd"
+    },
+    "research/sdk-alpha1/evidence/20261005-witness-legacy-upgrade-7368c34a/patch-witness-authorization-experiment.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a7712e69a36ef8268801cff382dc7e67bafc5f74"
+    },
+    "research/sdk-alpha1/evidence/20261005-witness-legacy-upgrade-7368c34a/patch-witness-authorization-release.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "652315cc33cc735761a82c0dfa77168db19e80a4"
+    },
+    "research/sdk-alpha1/evidence/20261005-witness-legacy-upgrade-7368c34a/run-witness-legacy-upgrade-clippy.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8aed0ac5532e5fb37a6d2a7f029f7edd5a47c7fa"
+    },
+    "research/sdk-alpha1/evidence/20261005-witness-legacy-upgrade-7368c34a/run-witness-legacy-upgrade.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "807759579fd41d2f20d1670b81088d63f753c9ca"
+    },
+    "research/sdk-alpha1/evidence/20261008-apple-sdk-recovery-package/drivers/run-simulator.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e2b3e1599230d292b00c0a222bdd6b109e8c7d99"
+    },
+    "research/sdk-alpha1/evidence/20261008-apple-sdk-recovery-package/drivers/run.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "699a533aba1ccd6542664ddcd5385c4742298c3b"
+    },
+    "research/sdk-alpha1/evidence/20261008-c-swift-policy-recovery/drivers/run-c-current.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "94c06206815559d85f56968c1b387f9e33cb6207"
+    },
+    "research/sdk-alpha1/evidence/20261008-c-swift-policy-recovery/drivers/run-installed-current.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a0f36c4133ec040fb23e3ae68c6a1f2beff767c8"
+    },
+    "research/sdk-alpha1/evidence/20261008-c-swift-policy-recovery/drivers/run-source-checks.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5a2b66ee066f47273e156eb5cec29127888c12e5"
+    },
+    "research/sdk-alpha1/evidence/20261008-c-swift-policy-recovery/drivers/run-swift-current.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bd2973746159792973c74c58502a5b06d32b4848"
+    },
+    "research/sdk-alpha1/evidence/20261009-configuration-fixture-isolation/run.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4abe7c4dce711d0bb64289b5199761e809a17d76"
+    },
+    "research/sdk-alpha1/evidence/20261009-explicit-peer-configuration/run-gate.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a0bcc474b56764508ca0d1ee781e0ea571653276"
+    },
+    "research/sdk-alpha1/evidence/20261009-publication-test-isolation/probe-test-isolation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e17344cae2154cde54055964d7d7b21782033037"
+    },
+    "research/sdk-alpha1/evidence/20261009-publication-test-isolation/repeat-admission.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7ee70ff5cbd982cc9314bb3b8645102c16c5870c"
+    },
+    "research/sdk-alpha1/evidence/20261018-hosted-recovery-replay/review-recovery.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "14fad922c72a77cff694101307150784635e40e0"
+    },
+    "research/sdk-alpha1/evidence/20261105-continuity-kotlin-maintenance/verify_negative_receipts.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e8ddfc7a6e3ba56a2ff3f4a3e0bf04aedc57ccae"
+    },
+    "research/sdk-alpha1/evidence/20261105-hosted-swift-pair/verify_interfaces.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "11358610fbf6c762ccbf5c29727d653baea74f43"
+    },
+    "research/sdk-alpha1/evidence/20261105-installed-operation-observer/readback.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ef5b4b1098b7c9b8547c9eec958a20492cc3c151"
+    },
+    "research/sdk-alpha1/evidence/20261106-current-c-openssl/replay.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f40efcef0b27d8782d771ea81f34a48ea119a950"
+    },
+    "research/sdk-alpha1/evidence/20261106-current-jni-debug/archive_replay.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "96602db7bfbc164571f0f09ed986b9a60698c365"
+    },
+    "research/sdk-alpha1/evidence/20261106-current-jni-debug/replay-capsule.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e7ec9e207c7d188625a399420f52f3b44f7ff522"
+    },
+    "research/sdk-alpha1/evidence/20261106-current-jni-release/archive_replay.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "96602db7bfbc164571f0f09ed986b9a60698c365"
+    },
+    "research/sdk-alpha1/evidence/20261106-current-rust-contract/PUBLIC_REPLAY_DRIVER.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "16eb6243b06ce87ba66b3177c13fff8647d9e3b4"
+    },
+    "research/sdk-alpha1/evidence/20261106-installed-fanout-observer/readback.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "f3b8df780bc7099b1de979f5791cf6ac6deec67f"
+    },
+    "research/sdk-alpha1/evidence/20261106-installed-fanout-observer/replay-capsule.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "81985aa1818ecad8100a4714dd20e4499c030fef"
+    },
+    "research/sdk-alpha1/evidence/20261106-installed-throughput/replay-capsule.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0e0f43b17b436088ca283efc7fe82bf072183865"
+    },
+    "research/sdk-alpha1/evidence/20261106-pending-offer-recovery/validate-02.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "9d466dd5503df3007b824fcef94bfa027c086ded"
+    },
+    "research/sdk-alpha1/evidence/20261106-pending-offer-recovery/validate.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "db94e81f2465e03c2490876427d6c0bf345e98ac"
+    },
+    "research/sdk-alpha1/evidence/20261106-resource-repeats/replay-capsule.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e598b173adb9f162b88dd9c1454eb1fabc1ce469"
+    },
+    "research/sdk-alpha1/evidence/20261108-wasm-allocation/executed_cli_probe.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fc883fa17f48272650464a80f1582b524ad9d131"
+    },
+    "research/sdk-alpha1/evidence/20261108-wasm-allocation/executed_native_probe.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "673776b0941271b7f162e03c033b101f8a76f6cd"
+    },
+    "research/sdk-alpha1/evidence/20261109-archive-input-ownership/reproduce_log_binding.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "25857c21d38f9eee7cec4b49dfe7e56d5de0d67a"
+    },
+    "research/sdk-alpha1/evidence/20261109-bootstrap-joint-entry/check_entry.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "8d7d07a37414e9fad879d70c848df1db5c8c58e7"
+    },
+    "research/sdk-alpha1/evidence/20261109-bootstrap-joint-schedule-review/check_review.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "598d4437d8a738e7a0e4f4f43773b54b44d3ca73"
+    },
+    "research/sdk-alpha1/evidence/20261109-bootstrap-reply-source-adapter/check_source_adapter.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "95982ac2a0cc3673da7a9424059cfd0acd18208e"
+    },
+    "research/sdk-alpha1/evidence/20261109-bootstrap-terminal-agreement/check_terminal_confirmation.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "72e1c7cea0da0fd0e599d245988012ae6a93b28e"
+    },
+    "research/sdk-alpha1/evidence/20261109-bootstrap-terminal-schedule-connection/check_connection.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "572806bfc60c66094835ec8d9db686792c846c78"
+    },
+    "research/sdk-alpha1/evidence/20261109-codeql-summary-control-outcome/audit_arm.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "b189ab50238da4c3383a543b49bbae5c9d03f125"
+    },
+    "research/sdk-alpha1/evidence/20261109-formal-android-distribution/independent_controls.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0da4275c65e2ebdec4735d8d286daaf5098fb941"
+    },
+    "research/sdk-alpha1/evidence/20261109-macos-receipt-fixture/receipt-alias-repro.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3fc5e2b9f39d5f9a583b94b2617c0ac5e5153a58"
+    },
+    "research/sdk-alpha1/evidence/20261109-release-lock-rebuild/reproduce.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "4af99593ecf01b95a4a65e94aed9db91c3ccfa06"
+    },
+    "research/sdk-alpha1/evidence/20261109-workload-budget-review/review_existing.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "bce9aed8c6e19641da566d843b2b61208efaea72"
+    },
+    "research/sdk-alpha1/evidence/20261110-bootstrap-initial-source-adapter/check_initial_source.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "e3baae26bfbdf874038816ed65184944e777b542"
+    },
+    "research/sdk-alpha1/evidence/20261110-codeql-resource-sampling/run_resource_controls.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "ae7334406a31a7d0f2687d987099694f6f47fb65"
+    },
+    "research/sdk-alpha1/evidence/20261110-native-distribution/run_native_control.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a471e42c80ba4be31c7b3a2c717919c5ac452075"
+    },
+    "research/sdk-alpha1/evidence/20261111-codeql-summary-resources/reproduce_evaluator_phases.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "2d3dd591e6a9216b8d1f87a73bab7dc7f7c07c9d"
+    },
+    "research/sdk-alpha1/evidence/20261116-release020-admission/capture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "377d3a78d7ffd138bf2dcc0ed96c21b85cb37579"
+    },
+    "research/sdk-alpha1/evidence/20261117-apple-sdk-signing/readback.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "d812aa5e37c9f1dd0d9f9723c08cca115a6784cb"
+    },
+    "research/sdk-alpha1/evidence/20261117-normative-freeze/capture_freeze.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6b736b92068631fc31eed3486fc62ec30ca5607d"
+    },
+    "research/sdk-alpha1/evidence/20261117-release020-internal-review/capture.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5d744ada038331aa3780d273e555804080546677"
+    },
+    "research/sdk-alpha1/evidence/20261117-release020-internal-review/index_review.py": {
+      "mode": "100644",
+      "type": "blob",
+      "blob": "0d0a018007c5731ba2cf7435a777e9b3eeaaa101"
+    }
+  },
+  "source_scan_receipt_sha256": "c7b50b2d5e310a084f18aa3b7d5cd17ad52eca9dbf4d4f04dd5ca91dde4237b1",
+  "original_full_scan_sarif_sha256": "78d0bef84e6f40a9d7393011d86caf929c7a7333e0337530e79cce7db4ad36cf",
+  "codeql_config_and_queries_unchanged": true,
+  "scan_reuse_scope": "Python source equivalence only; current hosted CI must validate the integrated Cargo.lock and non-Python lanes. No new full Python scan was performed."
+}

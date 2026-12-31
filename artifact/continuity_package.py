@@ -49,6 +49,7 @@ def source_inputs() -> dict:
         "artifact/continuity_c_abi.py", "artifact/test_continuity_c_abi.py",
         "artifact/continuity_process_failure.py", "artifact/continuity_process_crash.py",
         "artifact/test_continuity_process_failure.py", "artifact/test_continuity_process_crash.py",
+        "artifact/continuity_root_failure.py", "artifact/test_continuity_root_failure.py",
         "artifact/continuity_connection_public.py", "artifact/continuity_first_configuration.py", "artifact/continuity_configuration_policy.py",
         "artifact/continuity_configuration_credential.py",
         "artifact/continuity_configuration_policy_credential.py",
@@ -110,7 +111,7 @@ def validate_candidate(data: bytes, expected_files: set[str]) -> dict[str, bytes
             if name.startswith("q-periapt"):
                 sdk.require(name in sdk.CONSUMER_CRATES and dep["version"] == "=" + sdk.VERSION
                             and "path" not in dep, "candidate normalized SDK dependency differs")
-    sdk.require({"LICENSE", "LICENSE-APACHE", "LICENSE-MIT", "tests/owned_connection.rs", "tests/owned_connection/roster_renewal.rs", "tests/owned_connection/enrollment.rs", "tests/owned_connection/replacement.rs"} <= files.keys(),
+    sdk.require({"LICENSE", "LICENSE-APACHE", "LICENSE-MIT", "tests/owned_connection.rs", "tests/owned_connection/roster_renewal.rs", "tests/owned_connection/enrollment.rs", "tests/owned_connection/replacement.rs", "tests/process_wait.rs", "tests/owned_connection/process_wait.rs"} <= files.keys(),
                 "candidate archive is missing license or public consumer inputs")
     sdk.require(files["Cargo.toml.orig"] == sdk.snapshot(CANDIDATE / "Cargo.toml").data,
                 "candidate original manifest differs")
@@ -401,6 +402,25 @@ def admit_sdk_report(path: Path, expected_digest: str, current_workspace: str,
     return pinned, cohort
 
 
+def _create_evidence_directory(requested: Path) -> Path:
+    """Bind all installed consumers to the same fresh repository output."""
+    target = ROOT / "target"
+    selected = fresh_output_directory(requested, within=target, label="Continuity package evidence")
+    normalized = os.path.normpath(os.fspath(selected))
+    if normalized == os.fspath(target):
+        output = target
+    elif normalized.startswith(os.fspath(target) + os.sep):
+        output = Path(normalized)
+    else:
+        raise ValueError("Continuity evidence must remain under the repository target directory")
+    output.mkdir(parents=True, mode=0o700)
+    # The freshness check precedes creation. Recheck the created directory
+    # before passing it to the C, Swift, Kotlin and Android consumers.
+    if output.resolve(strict=True) != output or not output.is_dir():
+        raise ValueError("Continuity evidence directory changed during creation")
+    return output
+
+
 def qualify(args: argparse.Namespace) -> dict:
     profiles = profiles_contract.validate_profiles(
         profiles_contract.PROFILES if args.build_profile is None else (args.build_profile,))
@@ -436,8 +456,7 @@ def qualify(args: argparse.Namespace) -> dict:
     commit, dirty = sdk.inspect_package_source(ROOT, allow_dirty=False)
     sdk.require(not dirty, "candidate package qualification requires clean source")
     before = source_inputs()
-    output = fresh_output_directory(args.output, within=ROOT / "target", label="Continuity package evidence")
-    output.mkdir(parents=True, mode=0o700)
+    output = _create_evidence_directory(args.output)
     pinned, cohort = admit_sdk_report(
         args.report, args.report_sha256, before["rust_workspace_sha256"], commit, output,
         sdk_run_id=getattr(args, "sdk_run_id", None))

@@ -9,7 +9,8 @@ use p::connection_transport::{
 use q_periapt_continuity_identity_candidate as p;
 use q_periapt_host_store::{
     filesystem::{
-        open_private_database, publish_private_bytes, OwnedPrivateDirectory, PrivateDatabaseError,
+        open_private_database, open_private_file, publish_private_bytes, OwnedPrivateDirectory,
+        PrivateDatabaseError,
     },
     PolicyStore,
 };
@@ -21,7 +22,7 @@ use std::{
     io::{self, Read, Write},
     net::{SocketAddr, TcpListener, TcpStream},
     path::{Path, PathBuf},
-    process::{Child, Command, ExitStatus, Stdio},
+    process::{Command, Stdio},
     sync::Arc,
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
@@ -34,6 +35,10 @@ use platform::sync_directory;
 pub(crate) use platform::{create_private_directory, create_private_file, temporary_directory};
 // The foreign witness fixture needs the same native private-directory lifetime.
 pub(crate) type FixtureDirectory = platform::FixtureDirectory;
+
+#[path = "owned_connection/process_wait.rs"]
+pub(crate) mod process_wait;
+pub(crate) use process_wait::{wait, OwnedChild};
 
 #[path = "owned_connection/enrollment.rs"]
 pub(crate) mod enrollment;
@@ -86,7 +91,7 @@ fn publish_ready(path: &Path, name: &str, address: SocketAddr) -> io::Result<()>
         file.write_all(address.to_string().as_bytes())
     })
 }
-fn marker_publication_control(path: &Path) -> io::Result<()> {
+fn marker_publication_control(path: &Path) -> Result<()> {
     // A repeated observation must report a collision so restart readback can
     // compare the original bytes. A private-admission failure is not absence.
     let stored = "observation-store-control";
@@ -97,7 +102,7 @@ fn marker_publication_control(path: &Path) -> io::Result<()> {
             .kind(),
         io::ErrorKind::AlreadyExists
     );
-    assert_eq!(fs::read(path.join(stored))?, b"original");
+    assert_eq!(read(path, stored, b"original".len())?, b"original");
     let name = "marker-publication-control";
     publish_observation(path, name, |file| {
         // Pause at the actual writer boundary: a concurrent path reader must
@@ -117,14 +122,14 @@ fn marker_publication_control(path: &Path) -> io::Result<()> {
         );
         Ok(())
     })?;
-    assert_eq!(fs::read(path.join(name))?, b"1");
+    assert_eq!(read(path, name, 1)?, b"1");
     assert_eq!(
         publish_marker(path, name)
             .expect_err("marker was replaced")
             .kind(),
         io::ErrorKind::AlreadyExists
     );
-    assert_eq!(fs::read(path.join(name))?, b"1");
+    assert_eq!(read(path, name, 1)?, b"1");
     Ok(())
 }
 pub(crate) fn read(path: &Path, name: &str, maximum: usize) -> Result<Vec<u8>> {
@@ -135,6 +140,59 @@ pub(crate) fn read(path: &Path, name: &str, maximum: usize) -> Result<Vec<u8>> {
         .read_to_end(&mut bytes)?;
     if bytes.is_empty() || bytes.len() > maximum {
         return Err("invalid configured file size".into());
+    }
+    Ok(bytes)
+}
+// A live child's cloned stdio handles share its file offset. Use a separate
+// authenticated reader and verify that it names the same log before reading.
+// Until the first byte arrives the original empty handle is authoritative.
+fn read_live_log(path: &Path, name: &str, writer: &fs::File, maximum: usize) -> Result<Vec<u8>> {
+    let original = writer.metadata()?;
+    if original.len() == 0 {
+        return Ok(Vec::new());
+    }
+    let directory = OwnedPrivateDirectory::open(path)?;
+    let reader = directory.open_config_file(name, maximum)?;
+    #[cfg(unix)]
+    let same = {
+        use std::os::unix::fs::MetadataExt;
+        let opened = reader.metadata()?;
+        (original.dev(), original.ino()) == (opened.dev(), opened.ino())
+    };
+    #[cfg(windows)]
+    let same = {
+        use q_periapt_host_store::filesystem::private_file_identity;
+        private_file_identity(writer)? == private_file_identity(&reader)?
+    };
+    if !same {
+        return Err("live child log identity changed".into());
+    }
+    let mut bytes = Vec::new();
+    reader
+        .take(
+            u64::try_from(maximum)?
+                .checked_add(1)
+                .ok_or("live log bound overflow")?,
+        )
+        .read_to_end(&mut bytes)?;
+    if bytes.len() > maximum {
+        return Err("live child log exceeded bound".into());
+    }
+    Ok(bytes)
+}
+/// Read the original log handle only after its child has finished writing.
+/// Stdio clones share the file cursor; rewinding a live child's log is invalid.
+/// Empty output is valid, unlike the authenticated input records above.
+pub(crate) fn read_completed_log(file: &mut fs::File, maximum: usize) -> Result<Vec<u8>> {
+    use std::io::Seek;
+    let limit = u64::try_from(maximum)?
+        .checked_add(1)
+        .ok_or("completed child log bound overflow")?;
+    file.rewind()?;
+    let mut bytes = Vec::new();
+    file.take(limit).read_to_end(&mut bytes)?;
+    if bytes.len() > maximum {
+        return Err("completed child log exceeded bound".into());
     }
     Ok(bytes)
 }
@@ -565,13 +623,18 @@ fn setup_devices_for(
     if enrolled && (!operational || multi || roster_renewal) {
         return Err("enrollment reference requires its explicit initial-connection profile".into());
     }
-    let (dir, root) = if let Some(path) = std::env::var_os("QPERIAPT_PUBLIC_SERVICE_EVIDENCE") {
+    // Retirement exports only its public records. Its device state always
+    // stays under a fresh directory owned for the lifetime of this setup.
+    let evidence = if retirement {
+        None
+    } else {
+        std::env::var_os("QPERIAPT_PUBLIC_SERVICE_EVIDENCE")
+    };
+    let (dir, root) = if let Some(path) = evidence {
         let mut path = PathBuf::from(path);
-        if advertisement_seconds.is_some() || multi || roster_renewal || replacement || retirement {
+        if advertisement_seconds.is_some() || multi || roster_renewal || replacement {
             let mut name = path.file_name().ok_or("evidence filename")?.to_os_string();
-            name.push(if retirement {
-                "-device-retirement"
-            } else if replacement {
+            name.push(if replacement {
                 "-device-replacement"
             } else if roster_renewal {
                 "-roster-renewal"
@@ -1067,41 +1130,60 @@ impl Consumer for Application {
         Ok(())
     }
 }
-pub(crate) struct OwnedChild(pub(crate) Child);
-impl Drop for OwnedChild {
-    fn drop(&mut self) {
-        if matches!(self.0.try_wait(), Ok(Some(_))) {
-            return;
-        }
-        if let Err(e) = self.0.kill() {
-            eprintln!("owned peer termination failed: {e}");
-        }
-        if let Err(e) = self.0.wait() {
-            eprintln!("owned peer reap failed: {e}");
+pub(crate) fn peer_result<T, E: std::fmt::Debug>(
+    result: std::result::Result<T, E>,
+    child: &mut OwnedChild,
+    stage: &str,
+    started: Instant,
+    logs: &[PathBuf],
+) -> std::result::Result<T, E> {
+    if let Err(error) = &result {
+        eprintln!(
+            "PUBLIC_SERVICE_PEER_FAILURE stage={stage} elapsed_ms={} parent_error={error:?} peer_status={:?}",
+            started.elapsed().as_millis(),
+            child.0.try_wait()
+        );
+        for path in logs {
+            let captured = (|| -> io::Result<(Vec<u8>, bool)> {
+                let file = fs::File::open(path)?;
+                if !file.metadata()?.is_file() {
+                    return Err(io::Error::other("peer diagnostic is not a regular file"));
+                }
+                let mut bytes = Vec::new();
+                file.take(65537).read_to_end(&mut bytes)?;
+                let truncated = bytes.len() > 65536;
+                bytes.truncate(65536);
+                Ok((bytes, truncated))
+            })();
+            match captured {
+                Ok((bytes, truncated)) => eprintln!(
+                    "PUBLIC_SERVICE_PEER_LOG stage={stage} path={} truncated={truncated}: {}",
+                    path.display(),
+                    String::from_utf8_lossy(&bytes)
+                ),
+                Err(error) => eprintln!(
+                    "PUBLIC_SERVICE_PEER_LOG stage={stage} path={} read_error={error}",
+                    path.display()
+                ),
+            }
         }
     }
-}
-pub(crate) fn wait(child: &mut OwnedChild) -> Result<ExitStatus> {
-    let deadline = Instant::now() + Duration::from_secs(25);
-    loop {
-        if let Some(status) = child.0.try_wait()? {
-            return Ok(status);
-        }
-        if Instant::now() >= deadline {
-            return Err("peer process did not finish within deadline".into());
-        }
-        std::thread::sleep(Duration::from_millis(5));
-    }
+    // Diagnostics must retain the original transport error and its retry count.
+    // Child ownership and the existing process deadline remain unchanged.
+    result
 }
 fn child(path: &Path, attempt: u8, mode: &str) -> Result<OwnedChild> {
-    let log = create_private_file(&path.join(format!("peer-{attempt}.log")))?;
+    Ok(start_peer(path, attempt, mode)?.0)
+}
+fn start_peer(path: &Path, attempt: u8, mode: &str) -> Result<(OwnedChild, fs::File)> {
+    let log = open_private_file(&path.join(format!("peer-{attempt}.log")), true)?;
     // The same archive-shipped workload can be included as a consumer fixture
     // module. Derive the real harness name rather than running an empty filter.
     let process_test = module_path!().split_once("::").map_or_else(
         || "service_peer_process".to_owned(),
         |(_, module)| format!("{module}::service_peer_process"),
     );
-    Ok(OwnedChild(
+    let process = OwnedChild(
         Command::new(std::env::current_exe()?)
             .args(["--exact", &process_test, "--nocapture"])
             .env(
@@ -1112,24 +1194,32 @@ fn child(path: &Path, attempt: u8, mode: &str) -> Result<OwnedChild> {
             .env("QPERIAPT_PUBLIC_SERVICE_ATTEMPT", attempt.to_string())
             .env("QPERIAPT_PUBLIC_SERVICE_MODE", mode)
             .stdout(Stdio::from(log.try_clone()?))
-            .stderr(Stdio::from(log))
+            .stderr(Stdio::from(log.try_clone()?))
             .spawn()?,
-    ))
+    );
+    Ok((process, log))
 }
 pub(crate) fn spawn(path: &Path, attempt: u8, mode: &str) -> Result<(OwnedChild, SocketAddr)> {
-    let mut child = child(path, attempt, mode)?;
-    let marker = path.join(format!("ready-{attempt}"));
+    let (mut child, log) = start_peer(path, attempt, mode)?;
+    let name = format!("ready-{attempt}");
+    let marker = path.join(&name);
     let deadline = Instant::now() + Duration::from_secs(25);
     loop {
-        match fs::read_to_string(&marker) {
-            Ok(address) => return Ok((child, address.parse()?)),
-            Err(e) if e.kind() == io::ErrorKind::NotFound => {}
-            Err(e) => return Err(e.into()),
+        // Publication is atomic. Only absence allows another poll. A present
+        // marker must be a bounded, nonempty private file in this fixture.
+        if marker.try_exists()? {
+            let address = String::from_utf8(read(path, &name, 128)?)?;
+            return Ok((child, address.parse()?));
         }
         if child.0.try_wait()?.is_some() || Instant::now() >= deadline {
             return Err(format!(
                 "peer readiness failed (attempt={attempt}, mode={mode}): {}",
-                fs::read_to_string(path.join(format!("peer-{attempt}.log")))?
+                String::from_utf8_lossy(&read_live_log(
+                    path,
+                    &format!("peer-{attempt}.log"),
+                    &log,
+                    65_536
+                )?)
             )
             .into());
         }
@@ -1351,8 +1441,72 @@ pub(crate) fn send(
     )?)
 }
 
+// The negative control changes exactly one byte of an existing private record.
+// Missing, oversized or unexpected state must never be created or truncated.
+fn change_fixture_role(path: &Path, expected: u8, replacement: u8) -> Result<()> {
+    use std::io::Seek;
+    let mut file = open_private_file(&path.join("role"), false)?;
+    let mut role = [0];
+    file.read_exact(&mut role)?;
+    if role != [expected] || file.metadata()?.len() != 1 {
+        return Err("unexpected role before fixture transition".into());
+    }
+    file.rewind()?;
+    file.write_all(&[replacement])?;
+    file.sync_all()?;
+    Ok(())
+}
+
+fn live_log_polling_preserves_the_writer_and_requires_the_same_file() -> Result<()> {
+    use std::io::Seek;
+    let fixture = temporary_directory("continuity-live-log-")?;
+    let path = fixture.path().canonicalize()?;
+    let mut original = open_private_file(&path.join("live"), true)?;
+    let mut writer = original.try_clone()?;
+    assert!(read_live_log(&path, "live", &original, 8192)?.is_empty());
+    writer.write_all(b"listening:1\n")?;
+    assert_eq!(
+        read_live_log(&path, "live", &original, 8192)?,
+        b"listening:1\n"
+    );
+    assert_eq!(writer.stream_position()?, 12);
+    store(&path, "other", b"listening:1\n")?;
+    assert!(read_live_log(&path, "other", &original, 8192).is_err());
+    writer.write_all(&[b'x'; 8180])?;
+    let complete = read_live_log(&path, "live", &original, 8192)?;
+    assert!(complete.starts_with(b"listening:1\n"));
+    assert_eq!(complete.len(), 8192);
+    writer.write_all(b"x")?;
+    assert!(read_live_log(&path, "live", &original, 8192).is_err());
+    assert_eq!(writer.stream_position()?, 8193);
+    drop(writer);
+    assert!(read_completed_log(&mut original, 8192).is_err());
+    Ok(())
+}
+
+fn role_control_requires_an_existing_exact_single_byte() -> Result<()> {
+    let fixture = temporary_directory("continuity-role-")?;
+    let path = fixture.path().canonicalize()?;
+    assert!(change_fixture_role(&path, 1, 2).is_err());
+    store(&path, "role", &[1])?;
+    assert!(change_fixture_role(&path, 2, 1).is_err());
+    assert_eq!(read(&path, "role", 1)?, [1]);
+    change_fixture_role(&path, 1, 2)?;
+    assert_eq!(read(&path, "role", 1)?, [2]);
+    change_fixture_role(&path, 2, 1)?;
+    assert_eq!(read(&path, "role", 1)?, [1]);
+    let mut role = open_private_file(&path.join("role"), false)?;
+    role.write_all(&[1, 2])?;
+    drop(role);
+    assert!(change_fixture_role(&path, 1, 2).is_err());
+    assert_eq!(read(&path, "role", 2)?, [1, 2]);
+    Ok(())
+}
+
 #[test]
 fn owned_services_connect_restart_rekey_and_reconcile_unknown_delivery() -> Result<()> {
+    live_log_polling_preserves_the_writer_and_requires_the_same_file()?;
+    role_control_requires_an_existing_exact_single_byte()?;
     replacement::exercise()?;
     retirement::exercise(None)?;
     roster_renewal::public_roster_refresh_recovers_original_intent_over_signed_tcp()?;
@@ -1360,7 +1514,7 @@ fn owned_services_connect_restart_rekey_and_reconcile_unknown_delivery() -> Resu
     marker_publication_control(&s.initiator)?;
     enrollment::missing_record_control(&s.initiator)?;
     eprintln!("PUBLIC_SERVICE_STAGE enrollment_complete");
-    fs::write(s.initiator.join("role"), [2])?;
+    change_fixture_role(&s.initiator, 1, 2)?;
     let wrong_role = match Peer::open(&s.initiator) {
         Ok(_) => return Err("peer device metadata granted the local installation".into()),
         Err(error) => error,
@@ -1369,7 +1523,7 @@ fn owned_services_connect_restart_rekey_and_reconcile_unknown_delivery() -> Resu
         wrong_role.downcast_ref::<p::DurableError>(),
         Some(p::DurableError::Conflict)
     ));
-    fs::write(s.initiator.join("role"), [1])?;
+    change_fixture_role(&s.initiator, 2, 1)?;
     let mut client = Peer::open(&s.initiator)?;
     let endpoint = ConnectionEndpoint::client(&client.context, client.credentials(), tls_limits())?;
     let (mut server, address) = spawn(&s.responder, 0, "bootstrap")?;

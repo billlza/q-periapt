@@ -1,0 +1,4 @@
+name: Q-Periapt release Python qualification
+queries:
+  - uses: security-extended
+threat-models: [local]

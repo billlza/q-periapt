@@ -46,6 +46,33 @@ def fixture(root, language="C"):
 
 
 class FirstAccountTests(unittest.TestCase):
+    def test_route_interleaving_preserves_each_expiry_and_renewal(self):
+        for mode, make, verify in (
+            ("independent", ordinary_fixture, configuration.verify_execution),
+            ("managed", fixture, account.verify_execution),
+        ):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                raw = make(root)
+                expected = verify(raw, root, language="C")
+                lines = raw.splitlines(keepends=True)
+                slots = [i for i, line in enumerate(lines)
+                         if line.startswith((b"MANAGED_", b"INDEPENDENT_"))]
+                self.assertEqual(len(slots), 24 if mode == "independent" else 16)
+                # Finish each phase in reverse route order, preserving the
+                # expiry, renewal and delivery sequence for each owner.
+                groups = (slots[:8], slots[8:]) if mode == "independent" else (slots,)
+                for group in groups:
+                    routes = [group[i:i+4] for i in range(0, len(group), 4)]
+                    phases = [lines[i] for phase in zip(*reversed(routes)) for i in phase]
+                    for i, value in zip(group, phases):
+                        lines[i] = value
+                self.assertEqual(verify(b"".join(lines), root, language="C"), expected)
+                first, second = slots[0], slots[len(groups[0]) // 4]
+                lines[first], lines[second] = lines[second], lines[first]
+                with self.assertRaises(ValueError):
+                    verify(b"".join(lines), root, language="C")
+
     def test_matrix_and_execution_are_required(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

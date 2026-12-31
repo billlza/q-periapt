@@ -1,0 +1,352 @@
+[
+  {
+    "record": 1,
+    "category": "socket_syscall_denied_android",
+    "test": "ERROR: test_activation_failures_close_fd_and_keep_durable_recovery_state (test_android_bounded_command.AndroidBoundedCommandTests.test_activation_failures_close_fd_and_keep_durable_recovery_state) (boundary='listen')"
+  },
+  {
+    "record": 2,
+    "category": "socket_syscall_denied_android",
+    "test": "ERROR: test_activation_failures_close_fd_and_keep_durable_recovery_state (test_android_bounded_command.AndroidBoundedCommandTests.test_activation_failures_close_fd_and_keep_durable_recovery_state) (boundary='ready-before')"
+  },
+  {
+    "record": 3,
+    "category": "socket_syscall_denied_android",
+    "test": "ERROR: test_activation_failures_close_fd_and_keep_durable_recovery_state (test_android_bounded_command.AndroidBoundedCommandTests.test_activation_failures_close_fd_and_keep_durable_recovery_state) (boundary='ready-after')"
+  },
+  {
+    "record": 4,
+    "category": "socket_syscall_denied_android",
+    "test": "ERROR: test_activation_failures_close_fd_and_keep_durable_recovery_state (test_android_bounded_command.AndroidBoundedCommandTests.test_activation_failures_close_fd_and_keep_durable_recovery_state) (boundary='exec')"
+  },
+  {
+    "record": 5,
+    "category": "socket_syscall_denied_android",
+    "test": "ERROR: test_client_wait_rebinds_exact_concurrent_activation_ready_receipt (test_android_bounded_command.AndroidBoundedCommandTests.test_client_wait_rebinds_exact_concurrent_activation_ready_receipt)"
+  },
+  {
+    "record": 6,
+    "category": "socket_syscall_denied_android",
+    "test": "ERROR: test_live_private_adb_socket_without_snapshot_fails_closed (test_android_bounded_command.AndroidBoundedCommandTests.test_live_private_adb_socket_without_snapshot_fails_closed)"
+  },
+  {
+    "record": 7,
+    "category": "socket_syscall_denied_android",
+    "test": "ERROR: test_sealed_socket_directory_allows_connect_but_blocks_replacement (test_android_bounded_command.AndroidBoundedCommandTests.test_sealed_socket_directory_allows_connect_but_blocks_replacement)"
+  },
+  {
+    "record": 8,
+    "category": "socket_syscall_denied_android",
+    "test": "ERROR: test_sigkill_activation_windows_recover_offline_and_idempotently (test_android_bounded_command.AndroidBoundedCommandTests.test_sigkill_activation_windows_recover_offline_and_idempotently) (boundary='bound')"
+  },
+  {
+    "record": 9,
+    "category": "socket_syscall_denied_android",
+    "test": "ERROR: test_sigkill_activation_windows_recover_offline_and_idempotently (test_android_bounded_command.AndroidBoundedCommandTests.test_sigkill_activation_windows_recover_offline_and_idempotently) (boundary='listening')"
+  },
+  {
+    "record": 10,
+    "category": "socket_syscall_denied_android",
+    "test": "ERROR: test_sigkill_activation_windows_recover_offline_and_idempotently (test_android_bounded_command.AndroidBoundedCommandTests.test_sigkill_activation_windows_recover_offline_and_idempotently) (boundary='ready')"
+  },
+  {
+    "record": 11,
+    "category": "socket_syscall_denied_android",
+    "test": "ERROR: test_private_adb_socket_requires_owned_directory_and_exact_socket_leaf (test_android_device_proof.AndroidAdbIdentityTests.test_private_adb_socket_requires_owned_directory_and_exact_socket_leaf)"
+  },
+  {
+    "record": 12,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_alpha2_historical_expectation_uses_the_same_adapter (test_apple_release_verification.AppleReleaseVerificationTests.test_alpha2_historical_expectation_uses_the_same_adapter)"
+  },
+  {
+    "record": 13,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_download_telemetry_drift_does_not_break_immutable_view (test_apple_release_verification.AppleReleaseVerificationTests.test_download_telemetry_drift_does_not_break_immutable_view)"
+  },
+  {
+    "record": 14,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_fixed_bootstrap_observations_replace_ambient_gh_and_git (test_apple_release_verification.AppleReleaseVerificationTests.test_fixed_bootstrap_observations_replace_ambient_gh_and_git)"
+  },
+  {
+    "record": 15,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_publication_projection_directly_satisfies_pure_contract (test_apple_release_verification.AppleReleaseVerificationTests.test_publication_projection_directly_satisfies_pure_contract)"
+  },
+  {
+    "record": 16,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_stable_completion_collects_one_private_safe_transaction (test_apple_release_verification.AppleReleaseVerificationTests.test_stable_completion_collects_one_private_safe_transaction)"
+  },
+  {
+    "record": 17,
+    "category": "socket_syscall_denied_gpg_agent",
+    "test": "ERROR: test_all_mirrors_unavailable_is_failure (test_ci_apt.AptMirrorAcquisitionTests.test_all_mirrors_unavailable_is_failure)"
+  },
+  {
+    "record": 18,
+    "category": "socket_syscall_denied_gpg_agent",
+    "test": "ERROR: test_expired_signed_release_is_failure (test_ci_apt.AptMirrorAcquisitionTests.test_expired_signed_release_is_failure)"
+  },
+  {
+    "record": 19,
+    "category": "socket_syscall_denied_gpg_agent",
+    "test": "ERROR: test_invalid_signature_is_failure (test_ci_apt.AptMirrorAcquisitionTests.test_invalid_signature_is_failure)"
+  },
+  {
+    "record": 20,
+    "category": "socket_syscall_denied_gpg_agent",
+    "test": "ERROR: test_package_hash_mismatch_is_failure (test_ci_apt.AptMirrorAcquisitionTests.test_package_hash_mismatch_is_failure)"
+  },
+  {
+    "record": 21,
+    "category": "socket_syscall_denied_gpg_agent",
+    "test": "ERROR: test_unavailable_primary_fetches_verified_package_from_secondary (test_ci_apt.AptMirrorAcquisitionTests.test_unavailable_primary_fetches_verified_package_from_secondary)"
+  },
+  {
+    "record": 22,
+    "category": "retained_fixture_missing_from_initial_sparse_checkout",
+    "test": "ERROR: setUpClass (test_continuity_android_recovery.AndroidRecoveryTests)"
+  },
+  {
+    "record": 23,
+    "category": "retained_fixture_missing_from_initial_sparse_checkout",
+    "test": "ERROR: setUpClass (test_continuity_recovery_profiles.KeyScopedRecoveryProfileTests)"
+  },
+  {
+    "record": 24,
+    "category": "retained_fixture_missing_from_initial_sparse_checkout",
+    "test": "ERROR: test_older_or_swapped_witnesses_cannot_substitute_for_shared_owner_execution (test_continuity_recovery_shared_storage.SharedStorageRecoveryProfileTests.test_older_or_swapped_witnesses_cannot_substitute_for_shared_owner_execution)"
+  },
+  {
+    "record": 25,
+    "category": "retained_fixture_missing_from_initial_sparse_checkout",
+    "test": "ERROR: test_same_named_theorems_do_not_make_another_model_certificate_acceptable (test_continuity_recovery_shared_storage.SharedStorageRecoveryProfileTests.test_same_named_theorems_do_not_make_another_model_certificate_acceptable)"
+  },
+  {
+    "record": 26,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_direct_environment_stays_exact_and_explicit_proxy_adds_one_key (test_github_release_observation.GitHubReleaseObservationTests.test_direct_environment_stays_exact_and_explicit_proxy_adds_one_key)"
+  },
+  {
+    "record": 27,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_github_cli_execution_error_scrubs_credential_from_stderr_tail (test_github_release_observation.GitHubReleaseObservationTests.test_github_cli_execution_error_scrubs_credential_from_stderr_tail)"
+  },
+  {
+    "record": 28,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_github_cli_execution_failures_are_typed_without_message_parsing (test_github_release_observation.GitHubReleaseObservationTests.test_github_cli_execution_failures_are_typed_without_message_parsing)"
+  },
+  {
+    "record": 29,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_github_cli_state_and_cache_are_disposable_not_passwd_home (test_github_release_observation.GitHubReleaseObservationTests.test_github_cli_state_and_cache_are_disposable_not_passwd_home)"
+  },
+  {
+    "record": 30,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_mutation_uses_only_exact_silent_api_argv_and_consumes_pinned_fd (test_github_release_observation.GitHubReleaseObservationTests.test_mutation_uses_only_exact_silent_api_argv_and_consumes_pinned_fd)"
+  },
+  {
+    "record": 31,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_proxy_mutations_are_single_attempt_and_credentials_stay_scrubbed (test_github_release_observation.GitHubReleaseObservationTests.test_proxy_mutations_are_single_attempt_and_credentials_stay_scrubbed) (method='POST')"
+  },
+  {
+    "record": 32,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_published_sample_crosslinks_latest_endpoint_and_complete_assets (test_github_release_observation.GitHubReleaseObservationTests.test_published_sample_crosslinks_latest_endpoint_and_complete_assets)"
+  },
+  {
+    "record": 33,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_shared_github_cli_policy_pins_environment_capture_and_sink (test_github_release_observation.GitHubReleaseObservationTests.test_shared_github_cli_policy_pins_environment_capture_and_sink)"
+  },
+  {
+    "record": 34,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_signal_or_reap_failure_plus_input_drift_preserves_safe_metadata (test_github_release_observation.GitHubReleaseObservationTests.test_signal_or_reap_failure_plus_input_drift_preserves_safe_metadata) (primary='SystemExit')"
+  },
+  {
+    "record": 35,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_signal_or_reap_failure_plus_input_drift_preserves_safe_metadata (test_github_release_observation.GitHubReleaseObservationTests.test_signal_or_reap_failure_plus_input_drift_preserves_safe_metadata) (primary='BoundedProcessError')"
+  },
+  {
+    "record": 36,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_single_mutable_transaction_sample_uses_complete_fixed_command_sequence (test_github_release_observation.GitHubReleaseObservationTests.test_single_mutable_transaction_sample_uses_complete_fixed_command_sequence)"
+  },
+  {
+    "record": 37,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_stable_tag_protection_observer_uses_two_fixed_api_samples (test_github_release_observation.GitHubReleaseObservationTests.test_stable_tag_protection_observer_uses_two_fixed_api_samples)"
+  },
+  {
+    "record": 38,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_stable_tag_state_observer_uses_two_fixed_api_samples (test_github_release_observation.GitHubReleaseObservationTests.test_stable_tag_state_observer_uses_two_fixed_api_samples)"
+  },
+  {
+    "record": 39,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_success_with_partial_input_or_stdout_is_local_integrity_failure (test_github_release_observation.GitHubReleaseObservationTests.test_success_with_partial_input_or_stdout_is_local_integrity_failure)"
+  },
+  {
+    "record": 40,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_collect_proxy_applies_to_all_github_children_and_keeps_deep_verifier_offline (test_platform_stable_publication.PlatformV015PublicationTests.test_collect_proxy_applies_to_all_github_children_and_keeps_deep_verifier_offline) (route='direct-route')"
+  },
+  {
+    "record": 41,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_collect_proxy_applies_to_all_github_children_and_keeps_deep_verifier_offline (test_platform_stable_publication.PlatformV015PublicationTests.test_collect_proxy_applies_to_all_github_children_and_keeps_deep_verifier_offline) (route='proxy-route')"
+  },
+  {
+    "record": 42,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_final_raw_inventory_rejects_byte_drift (test_platform_stable_publication.PlatformV015PublicationTests.test_final_raw_inventory_rejects_byte_drift)"
+  },
+  {
+    "record": 43,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_retryable_remote_failure_is_not_retried (test_platform_stable_publication.PlatformV015PublicationTests.test_retryable_remote_failure_is_not_retried)"
+  },
+  {
+    "record": 44,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "ERROR: test_verified_transaction_uses_exact_bounded_commands_and_private_bytes (test_platform_stable_publication.PlatformV015PublicationTests.test_verified_transaction_uses_exact_bounded_commands_and_private_bytes)"
+  },
+  {
+    "record": 45,
+    "category": "socket_syscall_denied_android",
+    "test": "FAIL: test_activation_failures_close_fd_and_keep_durable_recovery_state (test_android_bounded_command.AndroidBoundedCommandTests.test_activation_failures_close_fd_and_keep_durable_recovery_state) (boundary='bind')"
+  },
+  {
+    "record": 46,
+    "category": "socket_syscall_denied_android",
+    "test": "FAIL: test_activation_never_replaces_existing_endpoint (test_android_bounded_command.AndroidBoundedCommandTests.test_activation_never_replaces_existing_endpoint)"
+  },
+  {
+    "record": 47,
+    "category": "socket_syscall_denied_android",
+    "test": "FAIL: test_activation_post_ready_replacement_never_execs_or_removes_replacement (test_android_bounded_command.AndroidBoundedCommandTests.test_activation_post_ready_replacement_never_execs_or_removes_replacement) (replacement_kind='receipt')"
+  },
+  {
+    "record": 48,
+    "category": "socket_syscall_denied_android",
+    "test": "FAIL: test_activation_post_ready_replacement_never_execs_or_removes_replacement (test_android_bounded_command.AndroidBoundedCommandTests.test_activation_post_ready_replacement_never_execs_or_removes_replacement) (replacement_kind='socket')"
+  },
+  {
+    "record": 49,
+    "category": "socket_syscall_denied_android",
+    "test": "FAIL: test_activation_post_ready_replacement_never_execs_or_removes_replacement (test_android_bounded_command.AndroidBoundedCommandTests.test_activation_post_ready_replacement_never_execs_or_removes_replacement) (replacement_kind='directory')"
+  },
+  {
+    "record": 50,
+    "category": "socket_syscall_denied_android",
+    "test": "FAIL: test_emulator_server_disables_automatic_scanning (test_android_bounded_command.AndroidBoundedCommandTests.test_emulator_server_disables_automatic_scanning)"
+  },
+  {
+    "record": 51,
+    "category": "socket_syscall_denied_android",
+    "test": "FAIL: test_private_listener_survives_real_exec_and_all_references_close_on_exit (test_android_bounded_command.AndroidBoundedCommandTests.test_private_listener_survives_real_exec_and_all_references_close_on_exit)"
+  },
+  {
+    "record": 52,
+    "category": "socket_syscall_denied_android",
+    "test": "FAIL: test_server_exec_durably_advances_receipt_before_fd_close_and_exec (test_android_bounded_command.AndroidBoundedCommandTests.test_server_exec_durably_advances_receipt_before_fd_close_and_exec)"
+  },
+  {
+    "record": 53,
+    "category": "socket_syscall_denied_android",
+    "test": "FAIL: test_server_exec_uses_only_capability_owned_identity (test_android_bounded_command.AndroidBoundedCommandTests.test_server_exec_uses_only_capability_owned_identity)"
+  },
+  {
+    "record": 54,
+    "category": "socket_syscall_denied_android",
+    "test": "FAIL: test_sigkill_activation_windows_recover_offline_and_idempotently (test_android_bounded_command.AndroidBoundedCommandTests.test_sigkill_activation_windows_recover_offline_and_idempotently) (boundary='intent')"
+  },
+  {
+    "record": 55,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "FAIL: test_release_view_identity_assets_and_types_fail_closed (test_apple_release_verification.AppleReleaseVerificationTests.test_release_view_identity_assets_and_types_fail_closed) (name='asset-order-swap')"
+  },
+  {
+    "record": 56,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "FAIL: test_security_relevant_release_view_and_local_tag_drift_fail_closed (test_apple_release_verification.AppleReleaseVerificationTests.test_security_relevant_release_view_and_local_tag_drift_fail_closed)"
+  },
+  {
+    "record": 57,
+    "category": "generated_repository_python_cache",
+    "test": "FAIL: test_sigterm_and_sighup_library_cleanup_owned_process_group (test_bounded_process.BoundedProcessTests.test_sigterm_and_sighup_library_cleanup_owned_process_group)"
+  },
+  {
+    "record": 58,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "FAIL: test_github_cli_blanket_failures_chain_the_original_exception (test_github_release_observation.GitHubReleaseObservationTests.test_github_cli_blanket_failures_chain_the_original_exception)"
+  },
+  {
+    "record": 59,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "FAIL: test_github_cli_rejects_configuration_written_during_command (test_github_release_observation.GitHubReleaseObservationTests.test_github_cli_rejects_configuration_written_during_command)"
+  },
+  {
+    "record": 60,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "FAIL: test_proxy_mutations_are_single_attempt_and_credentials_stay_scrubbed (test_github_release_observation.GitHubReleaseObservationTests.test_proxy_mutations_are_single_attempt_and_credentials_stay_scrubbed)"
+  },
+  {
+    "record": 61,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "FAIL: test_stable_tag_recovery_observer_rejects_state_drift (test_github_release_observation.GitHubReleaseObservationTests.test_stable_tag_recovery_observer_rejects_state_drift)"
+  },
+  {
+    "record": 62,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "FAIL: test_stable_tag_state_observer_rejects_second_sample_tree_drift (test_github_release_observation.GitHubReleaseObservationTests.test_stable_tag_state_observer_rejects_second_sample_tree_drift)"
+  },
+  {
+    "record": 63,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "FAIL: test_candidate_change_during_gh_verification_fails_closed (test_platform_candidate_verifier.PlatformCandidateVerifierTests.test_candidate_change_during_gh_verification_fails_closed)"
+  },
+  {
+    "record": 64,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "FAIL: test_rerun_attempt_two_is_projected_without_weakening_identity (test_platform_candidate_verifier.PlatformCandidateVerifierTests.test_rerun_attempt_two_is_projected_without_weakening_identity)"
+  },
+  {
+    "record": 65,
+    "category": "shellcheck_not_installed",
+    "test": "FAIL: test_stable_tag_transaction_faults_cannot_reach_mutation (test_platform_candidate_verifier.PlatformCandidateVerifierTests.test_stable_tag_transaction_faults_cannot_reach_mutation)"
+  },
+  {
+    "record": 66,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "FAIL: test_valid_candidate_executes_exact_attestation_verifications (test_platform_candidate_verifier.PlatformCandidateVerifierTests.test_valid_candidate_executes_exact_attestation_verifications)"
+  },
+  {
+    "record": 67,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "FAIL: test_android_tool_drift_during_deep_verification_fails_closed (test_platform_stable_publication.PlatformV015PublicationTests.test_android_tool_drift_during_deep_verification_fails_closed)"
+  },
+  {
+    "record": 68,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "FAIL: test_pinned_raw_directory_swap_during_deep_fails_closed (test_platform_stable_publication.PlatformV015PublicationTests.test_pinned_raw_directory_swap_during_deep_fails_closed)"
+  },
+  {
+    "record": 69,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "FAIL: test_raw_swap_at_commit_window_leaves_receipt_root_unchanged (test_platform_stable_publication.PlatformV015PublicationTests.test_raw_swap_at_commit_window_leaves_receipt_root_unchanged)"
+  },
+  {
+    "record": 70,
+    "category": "fixed_tmp_root_not_root_owned",
+    "test": "FAIL: test_bounded_signal_input_drift_reaches_coordinator_boundary (test_stable_github_publication.StableGitHubPublicationTests.test_bounded_signal_input_drift_reaches_coordinator_boundary)"
+  }
+]

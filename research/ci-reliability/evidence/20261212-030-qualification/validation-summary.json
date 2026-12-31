@@ -1,0 +1,84 @@
+{
+  "artifacts": {
+    "ba3-preflight.json": {
+      "bytes": 2120,
+      "sha256": "76f53d5646ee2693283e483d1625f1bbb2bd8657e52b68f978c19f2d39dcdbba"
+    },
+    "ba3-source.bundle": {
+      "bytes": 3781521,
+      "sha256": "8430dcfe11c8e90888d4b222246a16e1e6bd3ac1ee7dad934a0eaec172bc3944"
+    },
+    "ba3-test-selection.json": {
+      "bytes": 72220,
+      "sha256": "972615658555028e3c90c30921175645f03c89aba0fd89658beadc756e4f89d3"
+    },
+    "combined-tests.json": {
+      "bytes": 146024,
+      "sha256": "9dbcc39378e3300a0d890cc64cc77057a60710d55e64bc729378b38b79525c6a"
+    },
+    "combined-tests.log": {
+      "bytes": 108560,
+      "sha256": "42b7a4d60fc972e207bfb0ed0b3705746a78b15f46ac19c2c6633e661964a2c7"
+    },
+    "combined-tests.log.gz": {
+      "bytes": 16191,
+      "sha256": "331b1e6133d96392663e66869cceb27950480b8e007e453be171a14be6c61334"
+    },
+    "enumeration.log": {
+      "bytes": 3075,
+      "sha256": "ebaec6af9418af870b24930662806d427bd49bce16703677cb5cb0314f4a1984"
+    },
+    "run-combined-validation.py": {
+      "bytes": 7887,
+      "sha256": "4e67736f4bca1e3e238acd3497d99bac20d1001f1c603295a9493cb0a00936f5"
+    },
+    "source-preflight.json": {
+      "bytes": 2384,
+      "sha256": "33b5faa3bf502610ab7a76b6d91574d8dc19c9388b336c6cb4a8e717887fecc2"
+    },
+    "source.bundle": {
+      "bytes": 3792228,
+      "sha256": "999690fa4e79c18663d2d26c2944c20482251af0c643a389c034db59c89064a6"
+    },
+    "test-selection.json": {
+      "bytes": 72220,
+      "sha256": "9be5df296b3fbdea25f90158a3cc63547fbacfc47e53d2b7eba1c999893d1c5c"
+    }
+  },
+  "ba3_full_suite_executed": false,
+  "ba3_status": "Materialized and enumerated only; known macOS llvm-tools admission mismatch corrected before the sole full execution.",
+  "count_difference_from_main": -6,
+  "duplicate_selections_removed": 6,
+  "elapsed_seconds": 30.45984779499986,
+  "errors": 0,
+  "expected_failures": 0,
+  "failures": 0,
+  "fixed_test_count_assertion": false,
+  "group_counts_before_deduplication": {
+    "android_sdk_and_agp_adjacent_modules": 72,
+    "codeql_and_six_workflow_contracts": 498,
+    "instrumentation_retention_contracts": 5,
+    "rust_retry_and_existing_adjacent_contracts": 20
+  },
+  "previous_main_test_count": 595,
+  "ql_compile_reuse_basis": "The four .ql queries plus qlpack.yml and codeql-pack.lock.yml are byte-identical to qualified main bfd43d15f2a8b1983661aa3f3616a713ad7166c2; source-preflight.json retains their individual SHA-256.",
+  "ql_recompiled": false,
+  "schema": 1,
+  "single_full_suite_execution": true,
+  "skipped": 0,
+  "source_census": {
+    "archived": 68,
+    "current": 1199,
+    "tracked": 1267
+  },
+  "source_commit": "6dfaad4cb748cba84347fb21b25f761a15bd3196",
+  "source_identity_preserved_after_tests": true,
+  "source_status_after": "",
+  "source_tree": "2de31a957e47d0d21a610ad139176ab581257ec7",
+  "success": true,
+  "tests_run": 589,
+  "unexpected_successes": 0,
+  "warnings_options": [
+    "error"
+  ]
+}

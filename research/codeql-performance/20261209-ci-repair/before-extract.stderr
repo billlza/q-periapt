@@ -1,0 +1,11 @@
+Initializing database at /workspace/scratch/bf9b7973c493/codeql-fix-228/db-before.
+Running build command: []
+Running command in /workspace/scratch/bf9b7973c493/codeql-fix-228/repro-before: [/workspace/scratch/bf9b7973c493/codeql-fix-228/codeql-runtime/codeql/rust/tools/autobuild.sh]
+Finalizing database at /workspace/scratch/bf9b7973c493/codeql-fix-228/db-before.
+Running TRAP import for CodeQL database at /workspace/scratch/bf9b7973c493/codeql-fix-228/db-before...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 47.05 MiB; string pool: 11.03 MiB).
+TRAP import complete (9.5s).
+Finished zipping source archive (9.43 MiB).
+Successfully created database at /workspace/scratch/bf9b7973c493/codeql-fix-228/db-before.

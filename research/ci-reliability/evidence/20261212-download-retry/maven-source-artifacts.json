@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "classifier_commit": "b87d2278e65f4a61b4a5975ff796ff0f90c6cf28",
+  "records": [
+    {
+      "pr": 229,
+      "run_id": 49009028101,
+      "job_id": 150752276425,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/49009028101/job/150752276425",
+      "artifact_id": 16634451022,
+      "archive_bytes": 6455241,
+      "archive_sha256": "3c8fcc0d19fb960f875190ba3239ae19d0e06d42cbef9a194a230c34024214d6",
+      "classifier_admitted": true,
+      "streams": {
+        "stdout": {
+          "member": "sdk-android-package/full.stdout",
+          "file": "maven-failures/16634451022.stdout.gz",
+          "bytes": 281,
+          "sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+          "storage": {
+            "compression": "gzip",
+            "mtime": 0,
+            "bytes": 209,
+            "sha256": "f5346a419682d6a3de981e0df645d087665fcbaab4583cadff3770755444c96f"
+          }
+        },
+        "stderr": {
+          "member": "sdk-android-package/full.stderr",
+          "file": "maven-failures/16634451022.stderr",
+          "bytes": 14467,
+          "sha256": "67b4fc6652009af83b250c9c59e553b291c4bfdaec6d7f0730b92e1a1cf77501"
+        }
+      }
+    },
+    {
+      "pr": 230,
+      "run_id": 49012258573,
+      "job_id": 150764360605,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/49012258573/job/150764360605",
+      "artifact_id": 16637098958,
+      "archive_bytes": 6455007,
+      "archive_sha256": "91ee2a83e06bd7f14c6a7746749a762bbbdec1ae7d497410551f827a6e0e2bea",
+      "classifier_admitted": true,
+      "streams": {
+        "stdout": {
+          "member": "sdk-android-package/full.stdout",
+          "file": "maven-failures/16637098958.stdout.gz",
+          "bytes": 281,
+          "sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+          "storage": {
+            "compression": "gzip",
+            "mtime": 0,
+            "bytes": 209,
+            "sha256": "f5346a419682d6a3de981e0df645d087665fcbaab4583cadff3770755444c96f"
+          }
+        },
+        "stderr": {
+          "member": "sdk-android-package/full.stderr",
+          "file": "maven-failures/16637098958.stderr",
+          "bytes": 14685,
+          "sha256": "3ffe11850fbf2dc11a10edd17ff4c3aa8a301f729d09a17dfa50979d233d1c15"
+        }
+      }
+    },
+    {
+      "pr": 230,
+      "run_id": 49012258573,
+      "job_id": 150764360668,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/49012258573/job/150764360668",
+      "artifact_id": 16638320335,
+      "archive_bytes": 6455007,
+      "archive_sha256": "c1cd27a0c450be9dfa39ae07b29efec795c4eea07a6f08426b8d6ccf93d995cb",
+      "classifier_admitted": true,
+      "streams": {
+        "stdout": {
+          "member": "sdk-android-package/full.stdout",
+          "file": "maven-failures/16638320335.stdout.gz",
+          "bytes": 281,
+          "sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+          "storage": {
+            "compression": "gzip",
+            "mtime": 0,
+            "bytes": 209,
+            "sha256": "f5346a419682d6a3de981e0df645d087665fcbaab4583cadff3770755444c96f"
+          }
+        },
+        "stderr": {
+          "member": "sdk-android-package/full.stderr",
+          "file": "maven-failures/16638320335.stderr",
+          "bytes": 14667,
+          "sha256": "0d4c5087120d3150f8ef4a0ecbf48d045ff430882c1ec4bcfee69dc207e7432c"
+        }
+      }
+    },
+    {
+      "pr": 228,
+      "run_id": 49012690763,
+      "job_id": 150775715138,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/49012690763/job/150775715138",
+      "artifact_id": 16637294985,
+      "archive_bytes": 6455627,
+      "archive_sha256": "55b4c60482e39cca38e7e23c7eb97abb0bb1e02401d73c87039920f7b2d2de69",
+      "classifier_admitted": true,
+      "streams": {
+        "stdout": {
+          "member": "sdk-android-package/full.stdout",
+          "file": "maven-failures/16637294985.stdout.gz",
+          "bytes": 281,
+          "sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+          "storage": {
+            "compression": "gzip",
+            "mtime": 0,
+            "bytes": 209,
+            "sha256": "f5346a419682d6a3de981e0df645d087665fcbaab4583cadff3770755444c96f"
+          }
+        },
+        "stderr": {
+          "member": "sdk-android-package/full.stderr",
+          "file": "maven-failures/16637294985.stderr",
+          "bytes": 14898,
+          "sha256": "ad515a1d8200c7fdc77676ef94fc4d83cd8e1f3028c26da276d2e6ad6c550a96"
+        }
+      }
+    }
+  ]
+}

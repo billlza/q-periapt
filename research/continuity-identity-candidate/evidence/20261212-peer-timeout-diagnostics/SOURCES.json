@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "date": "2026-12-12",
+  "implementation_commit": "17015aa96dda4b633d0485ebff8bc4de111f5a20",
+  "implementation_tree": "164b6cf1264a79f29362f7dcaedbe7bdb7935721",
+  "baseline_commit": "a0f4d3bccd960288c9c43040a3e429fe04bb6415",
+  "windows_failures": [
+    {
+      "pull_request": 220,
+      "run_id": 49007549948,
+      "job_id": 150742615250,
+      "artifact_id": 16633195910,
+      "artifact_bytes": 19440493,
+      "artifact_sha256": "ae42d0a14980b04275f36dfae93b3856b8a6a08739f367a342b4ac885c9201d4",
+      "recorded_source_head": "bf96695c7cb9f3d2e9d45e72c781cba66c980750",
+      "retained_members": [
+        {
+          "member": "release-owned-runtime.json",
+          "retained_file": "pr220-release-owned-runtime.json",
+          "bytes": 219,
+          "sha256": "d82d00000458bedf35804efa869bfe62f4723242a48e3a51385e6a215aa71d4e"
+        },
+        {
+          "member": "release-owned-runtime.stdout",
+          "retained_file": "pr220-release-owned-runtime.stdout.gz",
+          "bytes": 424,
+          "sha256": "efc30bf386c7b4502e868a8a97182829249cfbe47e5f91d74c92630bec7ad2d9",
+          "encoding": "gzip",
+          "retained_bytes": 242,
+          "retained_sha256": "e1f1fe05a47f55300d86a30e12e6c53f6d378b4e79cc6d89d50fabf4d07be1df"
+        },
+        {
+          "member": "release-owned-runtime.stderr",
+          "retained_file": "pr220-release-owned-runtime.stderr.gz",
+          "bytes": 775,
+          "sha256": "c16702c1a120cc42737db2f7403473bc14e4fa8f527d011bb5d3bb27a4d69c69",
+          "encoding": "gzip",
+          "retained_bytes": 486,
+          "retained_sha256": "5f498f69ef94b753e903ef2c6bc645f3bdeea0be4c38dffd1dfb14e08d58fd73"
+        }
+      ]
+    },
+    {
+      "pull_request": 229,
+      "run_id": 49009028076,
+      "job_id": 150757344444,
+      "artifact_id": 16636141584,
+      "artifact_bytes": 5031247,
+      "artifact_sha256": "4b4ef6f37bc0a1745c37689fe19436a5213f4396b626139a9baa0ba87c6de669",
+      "recorded_source_head": "ba49751f6c99eb2143836a8587f26c75c442065e",
+      "retained_members": [
+        {
+          "member": "debug-owner-runtime.json",
+          "retained_file": "pr229-debug-owner-runtime.json",
+          "bytes": 197,
+          "sha256": "688b0f3c2ba0a1fa1c75acc5ff4045a7a53752bb8492477bb2242450286d893b"
+        },
+        {
+          "member": "debug-owner-runtime.stdout",
+          "retained_file": "pr229-debug-owner-runtime.stdout.gz",
+          "bytes": 1385,
+          "sha256": "86ca69bc990dd049ecb1519fe72544ef7abafc188800034121d54edc7019ec80",
+          "encoding": "gzip",
+          "retained_bytes": 475,
+          "retained_sha256": "05c11dec059fe9311b17a50c610c66fe446a9158ef1705388f504bf98e13b9f7"
+        },
+        {
+          "member": "debug-owner-runtime.stderr",
+          "retained_file": "pr229-debug-owner-runtime.stderr.gz",
+          "bytes": 5146,
+          "sha256": "9357ec5f4fee311e4d4879c009ec65fb595eecdb21b0061a4297e19badb9e6ce",
+          "encoding": "gzip",
+          "retained_bytes": 2210,
+          "retained_sha256": "13e5e3215f1ec8e1cbf63a0fd1e6e8a9dc75275b5844e849a3d7b9a70cb69024"
+        }
+      ]
+    }
+  ]
+}

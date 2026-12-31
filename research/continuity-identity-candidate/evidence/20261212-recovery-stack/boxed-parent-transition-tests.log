@@ -1,0 +1,10 @@
+
+running 6 tests
+test enrollment::account_root::tests::transition::account_root_parent_transition_expired_target_reaches_a_real_current_successor_owner ... ok
+test enrollment::account_root::tests::transition::account_root_parent_transition_recovers_child_backups_before_and_after_the_original_fence ... ok
+test enrollment::account_root::tests::transition::account_root_parent_transition_rejects_wrong_local_head_before_committing_new_parent_intent ... ok
+test enrollment::account_root::tests::transition::account_root_parent_transition_retains_multiple_closures_across_old_child_backups ... ok
+test enrollment::account_root::tests::transition::account_root_parent_transition_sync_failures_reconcile_original_approval_without_traffic ... ok
+test enrollment::account_root::tests::transition::process::account_root_parent_transition_process_loss_at_parent_and_child_commits_preserves_order ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 1465 filtered out; finished in 18.46s

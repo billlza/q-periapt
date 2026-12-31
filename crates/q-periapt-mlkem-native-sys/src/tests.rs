@@ -16,24 +16,130 @@ fn all_zero(bytes: &[u8]) -> bool {
 
 #[test]
 fn implementation_identity_is_exact() {
-    assert!(matches!(
-        IMPLEMENTATION_ID,
-        "mlkem-native-2.1.0/portable-c"
-            | "mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar"
-            | "mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a"
-            | "mlkem-native-2.1.0/x86_64-avx2+portable-dispatch"
-    ));
-    #[cfg(not(qpn_mlkem_x86_dispatch))]
-    assert_eq!(active_implementation_id(), IMPLEMENTATION_ID);
-    #[cfg(qpn_mlkem_x86_dispatch)]
     assert_eq!(
-        active_implementation_id(),
-        if raw::avx2_available() {
-            "mlkem-native-2.1.0/x86_64-native-arith+fips202-avx2"
-        } else {
-            "mlkem-native-2.1.0/portable-c"
-        }
+        IMPLEMENTATION_ID == "mlkem-native-2.1.0/portable-c+qp-768-one-shot",
+        cfg!(all(
+            feature = "portable-one-shot",
+            any(
+                all(target_arch = "x86_64", target_env = "gnu"),
+                all(target_arch = "aarch64", target_env = "musl")
+            ),
+            target_endian = "little",
+            target_os = "linux",
+            target_vendor = "unknown",
+            target_pointer_width = "64",
+            not(qpn_mlkem_x86_dispatch)
+        ))
     );
+    let arm_candidate = cfg!(all(
+        feature = "aarch64-one-shot",
+        target_arch = "aarch64",
+        any(
+            all(
+                target_os = "linux",
+                target_env = "gnu",
+                target_vendor = "unknown"
+            ),
+            all(target_os = "macos", target_vendor = "apple")
+        )
+    ));
+    assert_eq!(
+        IMPLEMENTATION_ID.starts_with("mlkem-native-2.1.0/aarch64-")
+            && IMPLEMENTATION_ID.ends_with("+qp-768-one-shot"),
+        arm_candidate
+    );
+    #[cfg(not(qpn_mlkem_x86_dispatch))]
+    {
+        let supported = [
+            "mlkem-native-2.1.0/portable-c",
+            "mlkem-native-2.1.0/portable-c+qp-768-one-shot",
+            "mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar",
+            "mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a",
+            "mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a+qp-768-one-shot",
+            "mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar+qp-768-one-shot",
+        ];
+        assert!(supported.contains(&IMPLEMENTATION_ID));
+        assert_eq!(active_implementation_id(), IMPLEMENTATION_ID);
+    }
+    #[cfg(qpn_mlkem_x86_dispatch)]
+    {
+        #[cfg(feature = "linux-x86_64-avx512")]
+        {
+            assert_eq!(
+                IMPLEMENTATION_ID,
+                "mlkem-native-2.1.0/x86_64-chained+avx2+portable-dispatch"
+            );
+            if raw::chained_available() {
+                assert!(raw::avx2_available());
+                assert_eq!(
+                    active_implementation_id(),
+                    "mlkem-native-2.1.0/x86_64-chained-avx512"
+                );
+                return;
+            }
+        }
+        #[cfg(not(feature = "linux-x86_64-avx512"))]
+        assert_eq!(
+            IMPLEMENTATION_ID,
+            "mlkem-native-2.1.0/x86_64-avx2+portable-dispatch"
+        );
+        assert_eq!(
+            active_implementation_id(),
+            if raw::avx2_available() {
+                "mlkem-native-2.1.0/x86_64-native-arith+fips202-avx2"
+            } else {
+                "mlkem-native-2.1.0/portable-c"
+            }
+        );
+    }
+}
+
+#[cfg(any(feature = "portable-one-shot", feature = "aarch64-one-shot"))]
+#[test]
+fn every_public_coefficient_checks_the_modulus() -> Result<(), Error> {
+    for pos in 0..768 {
+        let start = 3 * (pos / 2);
+        for value in [0_u32, 3328, 3329, 4095] {
+            let mut pk = [0_u8; 1184];
+            let encoded = (value << (12 * (pos % 2))).to_le_bytes();
+            invariant(pk.get_mut(start..start + 3))?.copy_from_slice(invariant(encoded.get(..3))?);
+            let (mut ct, mut ss) = ([0xa5; 1088], [0xa5; 32]);
+            let result = MlKem768::encapsulate_derand(&pk, &[1; 32], &mut ct, &mut ss);
+            if value < 3329 {
+                result?;
+                let prepared = PreparedPublicKey768::new(&pk)?;
+                let (mut other_ct, mut other_ss) = ([0; 1088], [0; 32]);
+                prepared.encapsulate_derand(&[1; 32], &mut other_ct, &mut other_ss)?;
+                assert!(ct == other_ct && ss == other_ss);
+            } else {
+                assert_eq!(result, Err(Error::InvalidPublicKey));
+                assert!(all_zero(&ct) && all_zero(&ss));
+            }
+        }
+    }
+    Ok(())
+}
+
+#[cfg(any(feature = "portable-one-shot", feature = "aarch64-one-shot"))]
+#[test]
+fn fresh_and_expanded_recipients_match() -> Result<(), Error> {
+    let mut pk = [0u8; 1184];
+    let mut sk = [0u8; 2400];
+    for i in 0..=u8::MAX {
+        MlKem768::keypair_derand(&[i; 64], &mut pk, &mut sk)?;
+        let peer = PreparedPublicKey768::new(&pk)?;
+        assert_eq!(peer.implementation_id(), active_implementation_id());
+        let coins = [i.wrapping_add(1); 32];
+        let (mut ct, mut ss) = ([0u8; 1088], [0u8; 32]);
+        let (mut expanded_ct, mut expanded_ss) = ([0u8; 1088], [0u8; 32]);
+        MlKem768::encapsulate_derand(&pk, &coins, &mut ct, &mut ss)?;
+        peer.encapsulate_derand(&coins, &mut expanded_ct, &mut expanded_ss)?;
+        assert!(ct == expanded_ct && ss == expanded_ss);
+        let mut received = [0u8; 32];
+        MlKem768::decapsulate(&sk, &ct, &mut received)?;
+        assert!(received == ss);
+    }
+    Ok(())
 }
 
 macro_rules! parameter_set_test {

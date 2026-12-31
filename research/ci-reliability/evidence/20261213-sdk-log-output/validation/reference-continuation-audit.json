@@ -1,0 +1,420 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-13T01:41:52.630Z",
+  "repository": "billlza/q-periapt",
+  "head_commit": "846f915399df78ad7a2772a8542a70ae064911fa",
+  "run_id": 49026197162,
+  "job_id": 150799159762,
+  "job_url": "https://github.com/billlza/q-periapt/actions/runs/49026197162/job/150799159762",
+  "read_only": true,
+  "job": {
+    "id": 150799159762,
+    "run_id": 49026197162,
+    "workflow_name": "Continuity reference account",
+    "head_branch": "research/forward-ntt-sse2",
+    "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/49026197162",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOTD-aVc8AAAAjHFSR0g",
+    "head_sha": "846f915399df78ad7a2772a8542a70ae064911fa",
+    "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/150799159762",
+    "html_url": "https://github.com/billlza/q-periapt/actions/runs/49026197162/job/150799159762",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "created_at": "2026-12-12T21:05:36Z",
+    "started_at": "2026-12-12T21:34:04Z",
+    "completed_at": "2026-12-12T22:39:04Z",
+    "name": "root-continuation / root (ubuntu-24.04, x86_64)",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-12T21:34:07Z",
+        "completed_at": "2026-12-12T21:34:11Z"
+      },
+      {
+        "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-12T21:34:11Z",
+        "completed_at": "2026-12-12T21:38:35Z"
+      },
+      {
+        "name": "Run dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-12T21:38:35Z",
+        "completed_at": "2026-12-12T21:39:23Z"
+      },
+      {
+        "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-12T21:39:23Z",
+        "completed_at": "2026-12-12T21:39:59Z"
+      },
+      {
+        "name": "Prepare native OpenSSL on Linux",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-12T21:39:59Z",
+        "completed_at": "2026-12-12T21:40:50Z"
+      },
+      {
+        "name": "Select native OpenSSL on Apple Silicon",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 6,
+        "started_at": "2026-12-12T21:40:50Z",
+        "completed_at": "2026-12-12T21:40:50Z"
+      },
+      {
+        "name": "Verify the source and supported host",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-12T21:40:50Z",
+        "completed_at": "2026-12-12T21:40:50Z"
+      },
+      {
+        "name": "Build and consume verified root lifecycle inputs",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "number": 8,
+        "started_at": "2026-12-12T21:40:50Z",
+        "completed_at": "2026-12-12T22:34:17Z"
+      },
+      {
+        "name": "Retain root lifecycle build and regression results",
+        "status": "in_progress",
+        "conclusion": null,
+        "number": 9,
+        "started_at": "2026-12-12T22:34:17Z",
+        "completed_at": null
+      },
+      {
+        "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "status": "pending",
+        "conclusion": null,
+        "number": 17,
+        "started_at": null,
+        "completed_at": null
+      },
+      {
+        "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "status": "pending",
+        "conclusion": null,
+        "number": 18,
+        "started_at": null,
+        "completed_at": null
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/150799159762",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "runner_id": 1000114821,
+    "runner_name": "GitHub Actions 1000114821",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "artifact_snapshot": {
+    "total_count": 4,
+    "artifacts": [
+      {
+        "id": 16641340083,
+        "node_id": "MDg6QXJ0aWZhY3QxNjY0MTM0MDA4Mw==",
+        "name": "reference-root-unactivated-ubuntu-24.04",
+        "size_in_bytes": 181840389,
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16641340083",
+        "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16641340083/zip",
+        "expired": false,
+        "digest": "sha256:617e17f37e4923458be845b1ff47a66c85766fbb9646d0c2a6c3148f94011054",
+        "created_at": "2026-12-12T21:48:06Z",
+        "updated_at": "2026-12-12T21:48:06Z",
+        "expires_at": "2027-03-12T21:05:35Z",
+        "workflow_run": {
+          "id": 49026197162,
+          "repository_id": 1279236693,
+          "head_repository_id": 1279236693,
+          "head_branch": "research/forward-ntt-sse2",
+          "head_sha": "846f915399df78ad7a2772a8542a70ae064911fa"
+        }
+      },
+      {
+        "id": 16641031661,
+        "node_id": "MDg6QXJ0aWZhY3QxNjY0MTAzMTY2MQ==",
+        "name": "reference-account-ubuntu-24.04-validation",
+        "size_in_bytes": 46835,
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16641031661",
+        "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16641031661/zip",
+        "expired": false,
+        "digest": "sha256:877b718d29aa70c5254c3de8b60c743dba71dd7c346a1fe8b358402b3fa0662b",
+        "created_at": "2026-12-12T21:57:13Z",
+        "updated_at": "2026-12-12T21:57:13Z",
+        "expires_at": "2027-03-12T21:05:35Z",
+        "workflow_run": {
+          "id": 49026197162,
+          "repository_id": 1279236693,
+          "head_repository_id": 1279236693,
+          "head_branch": "research/forward-ntt-sse2",
+          "head_sha": "846f915399df78ad7a2772a8542a70ae064911fa"
+        }
+      },
+      {
+        "id": 16640584433,
+        "node_id": "MDg6QXJ0aWZhY3QxNjY0MDU4NDQzMw==",
+        "name": "reference-account-ubuntu-24.04-exchange",
+        "size_in_bytes": 352232073,
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16640584433",
+        "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16640584433/zip",
+        "expired": false,
+        "digest": "sha256:30650238a5599af53445296e212f143220eaed44ffdc711a1a08fe2fc9ed56ac",
+        "created_at": "2026-12-12T21:56:11Z",
+        "updated_at": "2026-12-12T21:56:11Z",
+        "expires_at": "2027-03-12T21:05:35Z",
+        "workflow_run": {
+          "id": 49026197162,
+          "repository_id": 1279236693,
+          "head_repository_id": 1279236693,
+          "head_branch": "research/forward-ntt-sse2",
+          "head_sha": "846f915399df78ad7a2772a8542a70ae064911fa"
+        }
+      },
+      {
+        "id": 16640517734,
+        "node_id": "MDg6QXJ0aWZhY3QxNjY0MDUxNzczNA==",
+        "name": "reference-root-winner-ubuntu-24.04",
+        "size_in_bytes": 337515199,
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16640517734",
+        "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16640517734/zip",
+        "expired": false,
+        "digest": "sha256:e28149cdeee0501a8b602ae44b6e03c0f99a07dc4ded38eab764bd3621d9f0c0",
+        "created_at": "2026-12-12T21:49:16Z",
+        "updated_at": "2026-12-12T21:49:16Z",
+        "expires_at": "2027-03-12T21:05:35Z",
+        "workflow_run": {
+          "id": 49026197162,
+          "repository_id": 1279236693,
+          "head_repository_id": 1279236693,
+          "head_branch": "research/forward-ntt-sse2",
+          "head_sha": "846f915399df78ad7a2772a8542a70ae064911fa"
+        }
+      }
+    ]
+  },
+  "log_fetch_error": {
+    "error": "GitHub API error 404: \ufeff<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:07b9d264-b01e-00ee-24a2-8a8a2b000000\nTime:2026-12-13T01:37:54.5537569Z</Message></Error>",
+    "error_code": "NOT_FOUND",
+    "error_data": {
+      "error_str": "GitHub API error 404: \ufeff<?xml version=\"1.0\" encoding=\"utf-8\"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.\nRequestId:07b9d264-b01e-00ee-24a2-8a8a2b000000\nTime:2026-12-13T01:37:54.5537569Z</Message></Error>"
+    }
+  },
+  "check_run": {
+    "id": 150799159762,
+    "name": "root-continuation / root (ubuntu-24.04, x86_64)",
+    "node_id": "CR_kwDOTD-aVc8AAAAjHFSR0g",
+    "head_sha": "846f915399df78ad7a2772a8542a70ae064911fa",
+    "external_id": "28e047d8-fb14-5f34-9e96-a471c0ff63ae",
+    "url": "https://api.github.com/repos/billlza/q-periapt/check-runs/150799159762",
+    "html_url": "https://github.com/billlza/q-periapt/actions/runs/49026197162/job/150799159762",
+    "details_url": "https://github.com/billlza/q-periapt/actions/runs/49026197162/job/150799159762",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "started_at": "2026-12-12T21:34:04Z",
+    "completed_at": "2026-12-12T22:39:04Z",
+    "output": {
+      "title": null,
+      "summary": null,
+      "text": null,
+      "annotations_count": 1,
+      "annotations_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/150799159762/annotations"
+    },
+    "check_suite": {
+      "id": 132538638523
+    },
+    "app": {
+      "id": 15368,
+      "client_id": "Iv1.05c79e9ad1f6bdfa",
+      "slug": "github-actions",
+      "node_id": "MDM6QXBwMTUzNjg=",
+      "owner": {
+        "login": "github",
+        "id": 9919,
+        "node_id": "MDEyOk9yZ2FuaXphdGlvbjk5MTk=",
+        "avatar_url": "https://avatars.githubusercontent.com/u/9919?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/github",
+        "html_url": "https://github.com/github",
+        "followers_url": "https://api.github.com/users/github/followers",
+        "following_url": "https://api.github.com/users/github/following{/other_user}",
+        "gists_url": "https://api.github.com/users/github/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/github/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/github/subscriptions",
+        "organizations_url": "https://api.github.com/users/github/orgs",
+        "repos_url": "https://api.github.com/users/github/repos",
+        "events_url": "https://api.github.com/users/github/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/github/received_events",
+        "type": "Organization",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "name": "GitHub Actions",
+      "description": "Automate your workflow from idea to production",
+      "external_url": "https://help.github.com/en/actions",
+      "html_url": "https://github.com/apps/github-actions",
+      "created_at": "2018-07-30T09:30:17Z",
+      "updated_at": "2026-06-18T16:17:48Z",
+      "permissions": {
+        "actions": "write",
+        "administration": "read",
+        "artifact_metadata": "write",
+        "attestations": "write",
+        "checks": "write",
+        "code_quality": "write",
+        "contents": "write",
+        "copilot_requests": "write",
+        "deployments": "write",
+        "discussions": "write",
+        "drives": "write",
+        "issues": "write",
+        "merge_queues": "write",
+        "metadata": "read",
+        "models": "read",
+        "packages": "write",
+        "pages": "write",
+        "pull_requests": "write",
+        "repository_hooks": "write",
+        "repository_projects": "write",
+        "security_events": "write",
+        "statuses": "write",
+        "vulnerability_alerts": "read"
+      },
+      "events": [
+        "branch_protection_rule",
+        "check_run",
+        "check_suite",
+        "create",
+        "delete",
+        "deployment",
+        "deployment_status",
+        "discussion",
+        "discussion_comment",
+        "fork",
+        "gollum",
+        "issues",
+        "issue_comment",
+        "label",
+        "merge_group",
+        "milestone",
+        "page_build",
+        "public",
+        "pull_request",
+        "pull_request_review",
+        "pull_request_review_comment",
+        "push",
+        "registry_package",
+        "release",
+        "repository",
+        "repository_dispatch",
+        "status",
+        "watch",
+        "workflow_dispatch",
+        "workflow_run"
+      ]
+    },
+    "pull_requests": [
+      {
+        "url": "https://api.github.com/repos/billlza/q-periapt/pulls/221",
+        "id": 5679251359,
+        "number": 221,
+        "head": {
+          "ref": "research/forward-ntt-sse2",
+          "sha": "846f915399df78ad7a2772a8542a70ae064911fa",
+          "repo": {
+            "id": 1279236693,
+            "url": "https://api.github.com/repos/billlza/q-periapt",
+            "name": "q-periapt"
+          }
+        },
+        "base": {
+          "ref": "main",
+          "sha": "a0f4d3bccd960288c9c43040a3e429fe04bb6415",
+          "repo": {
+            "id": 1279236693,
+            "url": "https://api.github.com/repos/billlza/q-periapt",
+            "name": "q-periapt"
+          }
+        }
+      }
+    ]
+  },
+  "annotation_access": {
+    "status": "unavailable",
+    "reason": "The managed GitHub fetch tool rejects individual check-run and annotations endpoints as unsupported; the approved commit check-run collection reports one annotation but contains no annotation text."
+  },
+  "timing_facts": {
+    "job_elapsed_seconds": 3900,
+    "configured_job_budget_seconds": 3600,
+    "setup_before_build_seconds": 406,
+    "build_and_cohort_step_elapsed_seconds": 3207,
+    "upload_started_after_job_start_seconds": 3613,
+    "upload_to_job_end_seconds": 287
+  },
+  "source_findings": [
+    "One workflow step performs wheel/provider setup, installation verification, native tests/build, optional isolated instrumented build, and the entire selected lifecycle cohort.",
+    "The ordinary native cargo test and cargo build share one CARGO_TARGET_DIR. The isolated instrumented build occurs once per continuation job and is separately bounded to 900 seconds.",
+    "The continuation dispatcher runs 52 invocations: 12 original lifecycle scenarios and 40 publication-boundary cases. No scenario contains a cargo build invocation.",
+    "Winner and unactivated cohorts dispatch 12 and 8 invocations; their successful durations do not establish the expected duration of the larger continuation cohort.",
+    "Per-phase and per-case stdout/stderr are redirected to the fixed artifact directory; preservation is attempted only by the final always() upload step.",
+    "The whole workflow has a 60-minute job limit, with no earlier global child deadline reserving upload time. The final upload started after 60 minutes and did not complete before the job ended.",
+    "No native assertion failure, panic, compilation failure, download failure, or exact stalled scenario can be identified from the available job metadata."
+  ],
+  "conclusion": {
+    "supported": "The job exhausted its observable execution window and failed to preserve a retrievable phase artifact; metadata is consistent with the configured job limit followed by cancellation cleanup.",
+    "not_established": "The concrete cause of the long build/cohort step is unknown because both job log and continuation artifact are unavailable.",
+    "no_fix_claim": "No source patch or runtime optimization is justified by the available evidence. A future change could improve phase checkpoint retention, but that would address observability, not establish a duration root-cause fix."
+  },
+  "actions": {
+    "source_changes": false,
+    "remote_writes": false,
+    "reruns": false,
+    "timeout_changes": false,
+    "gate_relaxations": false
+  },
+  "reviewed_source": {
+    ".github/workflows/reference-root.yml": {
+      "bytes": 5930,
+      "sha256": "7d0b9678bc4ada2f5bb7d4ec8f2dec04aa8c7b346a52542025cebcf08bd3593f"
+    },
+    "artifact/continuity_root_scenarios.sh": {
+      "bytes": 3842,
+      "sha256": "93adeee1a617066f17e8cfa090b6e17e1d55230186b3e89143b40e5318cb04e6"
+    },
+    "artifact/continuity_native_approval_instrument.py": {
+      "bytes": 6262,
+      "sha256": "e58ce98ca54a038ec8c0d946f85129c0768224ca68e954531ac8d252864740bb"
+    },
+    "artifact/continuity_native_approval_fault.py": {
+      "bytes": 10508,
+      "sha256": "e3603e25cfbfe2f4fc52cc47f685e3a44c7c177c35abef92dce07bf1d5200bc0"
+    },
+    "research/continuity-openssl-peer/run.py": {
+      "bytes": 16842,
+      "sha256": "7d1a013b8166bb80e0974a6fb9ff3e545aacfa95306ae6c3544664eb74bda64f"
+    },
+    "research/continuity-openssl-peer/enrollment_session_checks.py": {
+      "bytes": 37166,
+      "sha256": "79e033d50726896ef75f6c93ca632a4a0cd052f35ac2e7a1d740f7345ec255ae"
+    },
+    "artifact/test_reference_root_workflow.py": {
+      "bytes": 8411,
+      "sha256": "b71a05dece023d487d28c226e34447d588d3ddea73f0dd9abc8c08963086e5a2"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+test_instrumentation_write_captures_and_bounds_stderr (test_android_bounded_command.AndroidBoundedCommandTests.test_instrumentation_write_captures_and_bounds_stderr) ... ok
+test_operation_table_has_only_fixed_modes_and_outputs (test_android_bounded_command.AndroidBoundedCommandTests.test_operation_table_has_only_fixed_modes_and_outputs) ... ok
+test_capture_run_and_write_dispatch_preserve_fixed_limits (test_android_bounded_command.AndroidBoundedCommandTests.test_capture_run_and_write_dispatch_preserve_fixed_limits) ... ok
+test_diagnostic_write_keeps_failure_without_changing_status_or_bounds (test_bounded_process.BoundedProcessTests.test_diagnostic_write_keeps_failure_without_changing_status_or_bounds) ... ok
+test_ci_android_runtime_matrix_consumes_same_run_aar_fail_closed (test_proof_to_byte_release.BoundVerifierWiringTests.test_ci_android_runtime_matrix_consumes_same_run_aar_fail_closed) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.129s
+
+OK

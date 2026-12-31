@@ -1,0 +1,52 @@
+use std::{fs, io::{Read, Seek, SeekFrom, Write}, os::unix::fs::DirBuilderExt, process::{Command, Stdio}};
+use q_periapt_host_store::filesystem::open_private_file;
+type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
+pub(crate) fn read_completed_log(file: &mut fs::File, maximum: usize) -> Result<Vec<u8>> {
+    use std::io::Seek;
+    let limit = u64::try_from(maximum)?
+        .checked_add(1)
+        .ok_or("completed child log bound overflow")?;
+    file.rewind()?;
+    let mut bytes = Vec::new();
+    file.take(limit).read_to_end(&mut bytes)?;
+    if bytes.len() > maximum {
+        return Err("completed child log exceeded bound".into());
+    }
+    Ok(bytes)
+}
+fn main() -> Result<()> {
+    let root = std::path::Path::new(env!("QPC_CAPTURE_VALIDATION_ROOT"));
+    fs::DirBuilder::new().mode(0o700).create(root)?;
+    let mut stdout = open_private_file(&root.join("stdout"), true)?;
+    let mut stderr = open_private_file(&root.join("stderr"), true)?;
+    assert_eq!(read_completed_log(&mut stderr, 0)?, b"");
+    let status = Command::new("/usr/bin/printf")
+        .arg("retained-child-output\n")
+        .stdout(Stdio::from(stdout.try_clone()?))
+        .stderr(Stdio::from(stderr.try_clone()?))
+        .status()?;
+    assert!(status.success());
+    assert!(read_completed_log(&mut stderr, 8192)?.is_empty());
+    fs::rename(root.join("stdout"), root.join("original-output"))?;
+    let mut replacement = open_private_file(&root.join("stdout"), true)?;
+    replacement.write_all(b"later-file")?;
+    assert_eq!(read_completed_log(&mut stdout, 8192)?, b"retained-child-output\n");
+    assert_eq!(read_completed_log(&mut replacement, 8192)?, b"later-file");
+    let mut bounded = open_private_file(&root.join("bounded"), true)?;
+    bounded.write_all(&vec![b'x'; 8192])?;
+    assert_eq!(read_completed_log(&mut bounded, 8192)?.len(), 8192);
+    bounded.seek(SeekFrom::End(0))?;
+    bounded.write_all(b"y")?;
+    assert_eq!(read_completed_log(&mut bounded, 8192).expect_err("oversize output was accepted").to_string(), "completed child log exceeded bound");
+    assert_eq!(bounded.metadata()?.len(), 8193);
+    #[cfg(target_pointer_width = "64")]
+    {
+        let cursor = bounded.stream_position()?;
+        assert_eq!(read_completed_log(&mut bounded, usize::MAX).expect_err("unrepresentable limit was accepted").to_string(), "completed child log bound overflow");
+        assert_eq!(bounded.stream_position()?, cursor);
+    }
+    drop(bounded); drop(replacement); drop(stderr); drop(stdout);
+    fs::remove_dir_all(root)?;
+    println!("CAPTURED_LOG_CONTRACT_OK child_exit=true original_handle=true empty=true exact_8192=true reject_8193=true original_bytes_retained=true reject_unrepresentable_limit=true cursor_unchanged_on_invalid_limit=true");
+    Ok(())
+}

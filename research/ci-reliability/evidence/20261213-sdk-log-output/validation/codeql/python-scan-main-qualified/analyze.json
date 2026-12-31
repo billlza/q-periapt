@@ -1,0 +1,23 @@
+{
+  "source_commit": "5e94a6dad1c54a77d5c330cda75e95db3b91d046",
+  "source_tree": "2e1512150b39c793b2ca7e89836bc0eaa8fa5317",
+  "command": [
+    "/workspace/scratch/1b265faa3518/codeql-python-2276/codeql/codeql",
+    "database",
+    "analyze",
+    "/workspace/scratch/1b265faa3518/codeql-current-audit/python-scan-main-qualified/database",
+    "codeql/python-queries@1.9.2:codeql-suites/python-security-extended.qls",
+    "--format=sarifv2.1.0",
+    "--output=/workspace/scratch/1b265faa3518/codeql-current-audit/python-scan-main-qualified/results.sarif",
+    "--threads=4",
+    "--ram=8000",
+    "--threat-model=local",
+    "--warnings=error",
+    "--sarif-category=/language:python",
+    "--sarif-group-rules-by-pack"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 62.88521597900035,
+  "stdout_sha256": "d3edf47eabae385b887bc9a9f30e0251f43e3f58a322361131b88e3d105b3377",
+  "stderr_sha256": "875a3b685d53ee12690a08534130fd1705c7276eeced8f1fd7d4099acc1d8b7c"
+}

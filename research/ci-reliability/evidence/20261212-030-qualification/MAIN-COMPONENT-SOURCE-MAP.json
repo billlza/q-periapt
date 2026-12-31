@@ -1,0 +1,64 @@
+{
+  "windows_source": {
+    "local_commit": "17015aa96dda4b633d0485ebff8bc4de111f5a20",
+    "tree": "164b6cf1264a79f29362f7dcaedbe7bdb7935721",
+    "public_commit": "d4477122b06d67cb193053725ba9953b47b5a3e2",
+    "parent": "a0f4d3bccd960288c9c43040a3e429fe04bb6415",
+    "additional_parents": []
+  },
+  "rust_retry_source": {
+    "local_commit": "c4eee8231d7e83bae500e8af845de15a2eb22822",
+    "tree": "503593d35fe4ccc0459167468f414649bef4e214",
+    "public_commit": "3726b8f78aa3a112896e02f8df44885bf5ca5ba8",
+    "parent": "a0f4d3bccd960288c9c43040a3e429fe04bb6415",
+    "additional_parents": []
+  },
+  "android_retry_source": {
+    "local_commit": "b87d2278e65f4a61b4a5975ff796ff0f90c6cf28",
+    "tree": "85b23c090689d01d912680373835a2658510b369",
+    "public_commit": "757d0d1e18aa0964ca7a6ab3010f0bef86d6be33",
+    "parent": "3726b8f78aa3a112896e02f8df44885bf5ca5ba8",
+    "additional_parents": []
+  },
+  "instrumentation_source": {
+    "local_commit": "74a55f02a0370dbe1312325d4fa5131b23c3b6b6",
+    "tree": "0d8e93b94c423cefbdec4c4709d3857d3f64c456",
+    "public_commit": "979d7f5ffd97ffd89cc95f54ac3c62e04bb2486b",
+    "parent": "757d0d1e18aa0964ca7a6ab3010f0bef86d6be33",
+    "additional_parents": []
+  },
+  "download_evidence": {
+    "local_commit": "c2e6781942e4a7145638ffdf0b888f5eaa3501ec",
+    "tree": "6bdf1fde1528e2f8572a81fa51f9b9f11c407ed9",
+    "public_commit": "20070a623e5e1448c030f4d88ea2db1a41ec76d3",
+    "parent": "979d7f5ffd97ffd89cc95f54ac3c62e04bb2486b",
+    "additional_parents": []
+  },
+  "gzip_source": {
+    "local_commit": "5458845c496717b12fac1fbc98818a5ca0991233",
+    "tree": "a7c99e89e8ca871b9cd3e8cd477b850190697d84",
+    "public_commit": "9af3544854417a54cfd66ce98edf4e86fc02af66",
+    "parent": "20070a623e5e1448c030f4d88ea2db1a41ec76d3",
+    "additional_parents": []
+  },
+  "combined_source": {
+    "local_commit": "bfd43d15f2a8b1983661aa3f3616a713ad7166c2",
+    "tree": "7f25f4b43bcaa858f1a25260a1100adacb0e5143",
+    "public_commit": "550bbc8e2c0c2fe8ea6f4e09a60e7cce6fef2c65",
+    "parent": "ffe625f84c854b961503a2a32c8409aa9d1befc6",
+    "additional_parents": [
+      "afff2e65029001ebef0e976660c038f4379ceac5",
+      "44ef5318ea034d1465a86dc4a0bf4d86050c9ed1",
+      "fec468e2b6c7cecfe78ac7949abd556f0229d8c4",
+      "d4477122b06d67cb193053725ba9953b47b5a3e2",
+      "9af3544854417a54cfd66ce98edf4e86fc02af66"
+    ]
+  },
+  "codeql_type_source": {
+    "local_commit": "9c3bac769ce0cc514f62e0b66168988e18cb8d91",
+    "tree": "6895b33c0225e05119f8733cb1caaf03438079dc",
+    "public_commit": "ffe625f84c854b961503a2a32c8409aa9d1befc6",
+    "parent": "c3e87feea1259578be37e404bcf81af32d86a341",
+    "additional_parents": []
+  }
+}

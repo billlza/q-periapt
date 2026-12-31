@@ -39,6 +39,24 @@ class GitProvenanceTests(unittest.TestCase):
         self.assertFalse(inspection.dirty, inspection.reasons)
         self.assertEqual(inspection.commit, self.commit)
 
+    def test_streamed_blob_matches_git_for_empty_and_multichunk_files(self) -> None:
+        for algorithm in ("sha1", "sha256"):
+            with self.subTest(algorithm=algorithm), tempfile.TemporaryDirectory() as directory:
+                root = pathlib.Path(directory).resolve()
+                self._git(root, "init", "-q", f"--object-format={algorithm}")
+                path = root / "input"
+                for data in (b"", b"a" * (1024 * 1024) + b"tail"):
+                    path.write_bytes(data)
+                    expected = git_provenance.run_git_text(root, ["hash-object", "--", "input"])
+                    actual = git_provenance._tracked_blob_id(path, "input", algorithm)
+                    self.assertEqual(actual, expected)
+
+    @unittest.skipIf(os.name == "nt", "POSIX executable bits")
+    def test_mode_change_is_detected_even_when_blob_bytes_match(self) -> None:
+        self.tracked.chmod(0o755)
+        inspection = git_provenance.inspect_worktree(self.root)
+        self.assertEqual(inspection.reasons, ("tracked executable mode differs from HEAD: tracked.txt",))
+
     def test_caller_git_environment_cannot_redirect_repository(self) -> None:
         with tempfile.TemporaryDirectory() as other_temporary:
             other = pathlib.Path(other_temporary).resolve()

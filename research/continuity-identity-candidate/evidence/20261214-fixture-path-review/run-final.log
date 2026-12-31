@@ -1,0 +1,126 @@
+   Compiling subtle v2.6.1
+   Compiling libc v0.2.191
+   Compiling cfg-if v1.0.5
+   Compiling zeroize v1.9.2
+   Compiling typenum v1.20.1
+   Compiling rand_core v0.10.1
+   Compiling cmov v0.5.4
+   Compiling const-oid v0.10.3
+   Compiling ctutils v0.4.8
+   Compiling cpufeatures v0.3.1
+   Compiling num-traits v0.2.19
+   Compiling serde_core v1.0.230
+   Compiling hybrid-array v0.4.15
+   Compiling getrandom v0.4.3
+   Compiling jobserver v0.1.35
+   Compiling generic-array v0.14.7
+   Compiling crypto-common v0.2.2
+   Compiling cc v1.12.0
+   Compiling block-buffer v0.12.1
+   Compiling digest v0.11.3
+   Compiling cpubits v0.1.1
+   Compiling crypto-bigint v0.7.11
+   Compiling hmac v0.13.0
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling cmake v0.1.58
+   Compiling inout v0.2.6
+   Compiling ff v0.14.0
+   Compiling sponge-cursor v0.1.0
+   Compiling keccak v0.2.2
+   Compiling q-periapt-core v0.2.1 (/workspace/scratch/0247e5508a37/codeql-max-round2/fixes/crates/q-periapt-core)
+   Compiling digest v0.10.7
+   Compiling der v0.8.3
+   Compiling winnow v1.0.5
+   Compiling keccak v0.1.6
+   Compiling sha3 v0.10.9
+   Compiling toml_parser v1.1.7+spec-1.1.0
+   Compiling curve25519-dalek v5.1.0
+   Compiling q-periapt-sig v0.2.1 (/workspace/scratch/0247e5508a37/codeql-max-round2/fixes/crates/q-periapt-sig)
+   Compiling sha3 v0.12.0
+   Compiling group v0.14.0
+   Compiling cipher v0.5.2
+   Compiling toml_datetime v1.1.3+spec-1.1.0
+   Compiling serde_spanned v1.1.3
+   Compiling universal-hash v0.6.1
+   Compiling getrandom v0.2.17
+   Compiling rand_core v0.6.4
+   Compiling toml_writer v1.2.0+spec-1.1.0
+   Compiling untrusted v0.9.0
+   Compiling base16ct v1.0.0
+   Compiling sec1 v0.8.1
+   Compiling toml v1.2.3+spec-1.1.0
+   Compiling fips204 v0.5.0
+   Compiling poly1305 v0.9.1
+   Compiling aws-lc-sys v0.47.0
+   Compiling ring v0.17.14
+   Compiling q-periapt-mlkem-native-sys v0.2.1 (/workspace/scratch/0247e5508a37/codeql-max-round2/fixes/crates/q-periapt-mlkem-native-sys)
+   Compiling chacha20 v0.10.2
+   Compiling x25519-dalek v3.0.0
+   Compiling serde v1.0.230
+   Compiling shake v0.1.0
+   Compiling aead v0.6.1
+   Compiling sha2 v0.11.3
+   Compiling rustls-pki-types v1.16.0
+   Compiling q-periapt-backends v0.2.1 (/workspace/scratch/0247e5508a37/codeql-max-round2/fixes/crates/q-periapt-backends)
+   Compiling chacha20poly1305 v0.11.0
+   Compiling q-periapt-policy v0.2.1 (/workspace/scratch/0247e5508a37/codeql-max-round2/fixes/crates/q-periapt-policy)
+   Compiling elliptic-curve v0.14.3
+   Compiling primefield v0.14.0
+   Compiling q-periapt-kem v0.2.1 (/workspace/scratch/0247e5508a37/codeql-max-round2/fixes/crates/q-periapt-kem)
+   Compiling hkdf v0.13.0
+   Compiling once_cell v1.21.4
+   Compiling linux-raw-sys v0.12.1
+   Compiling bitflags v2.13.2
+   Compiling rustix v1.1.6
+   Compiling q-periapt-sdk v0.2.1 (/workspace/scratch/0247e5508a37/codeql-max-round2/fixes/crates/q-periapt-sdk)
+   Compiling wnaf v0.14.1
+   Compiling spki v0.8.1
+   Compiling rfc6979 v0.6.0
+   Compiling signature v3.0.0
+   Compiling deranged v0.5.9
+   Compiling num-conv v0.2.2
+   Compiling log v0.4.35
+   Compiling powerfmt v0.2.1
+   Compiling time-core v0.1.9
+   Compiling ecdsa v0.17.1
+   Compiling time v0.3.55
+   Compiling primeorder v0.14.0
+   Compiling redb v4.6.0
+   Compiling base64 v0.23.1
+   Compiling pem v4.0.0
+   Compiling p256 v0.14.0
+   Compiling yasna v0.6.0
+   Compiling mio v1.2.5
+   Compiling fastrand v2.5.0
+   Compiling q-periapt-host-store v0.2.1 (/workspace/scratch/0247e5508a37/codeql-max-round2/fixes/crates/q-periapt-host-store)
+   Compiling tempfile v3.27.0
+   Compiling rcgen v0.14.10
+   Compiling socket2 v0.6.5
+   Compiling aws-lc-rs v1.19.0
+   Compiling rustls v0.23.46
+   Compiling rustls-webpki v0.103.17
+   Compiling q-periapt-rustls v0.2.1 (/workspace/scratch/0247e5508a37/codeql-max-round2/fixes/crates/q-periapt-rustls)
+   Compiling q-periapt-continuity v0.2.1 (/workspace/scratch/0247e5508a37/codeql-max-round2/fixes/research/continuity-identity-candidate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 54.42s
+     Running tests/owned_connection.rs (/workspace/scratch/0247e5508a37/codeql-max-round2/target-exact/debug/deps/owned_connection-1917974e85afbccc)
+
+running 3 tests
+test service_peer_process ... ok
+PUBLIC_SESSION_REOPEN original_context=true exact_outbox=true unknown_commit_reconciled=true app_readbacks=2 independent_processes=true injected_protocol_clock=true enrollment_roster_refresh=true
+test reopen::public_session_reopen_after_expiry_reconciles_unknown_commit_over_real_tls ... ok
+PUBLIC_DEVICE_REPLACEMENT local_only=true enrolled_generation_2=true distinct_owner=true original_unknown_delivery=true cleanup_process_exit=true fresh_session=true retired_generation_refused=true
+PUBLIC_RETIREMENT_STAGE setup_complete
+PUBLIC_RETIREMENT_STAGE old_effect_committed
+PUBLIC_RETIREMENT_STAGE replacement_active
+PUBLIC_DEVICE_RETIREMENT required_witness=true complete_report=true recovery_processes=8 fresh_generation_tls=true
+PUBLIC_SERVICE_STAGE enrollment_complete
+PUBLIC_SERVICE_STAGE bootstrap_complete
+PUBLIC_SERVICE_STAGE unknown_delivery_reconciled
+PUBLIC_SERVICE_STAGE restart_complete network_rekeys=1
+PUBLIC_SERVICE_STAGE reverse_delivery_and_cancellation_complete
+OWNED_SERVICE_PUBLIC_REFERENCE processes=true local_private_signers=true persistent_sdk_policy=true unknown_commit_reconciled=true independent_readbacks=3 bidirectional=true network_rekeys=1 exclusive_leases_checked=10 pre_cancel_refused=true durable_revocation=true
+test owned_services_connect_restart_rekey_and_reconcile_unknown_delivery ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.94s
+

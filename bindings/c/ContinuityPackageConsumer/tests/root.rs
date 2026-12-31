@@ -5,6 +5,9 @@
 mod alternatives;
 #[path = "../packages/q-periapt-continuity-0.2.1/tests/owned_connection.rs"]
 mod fixture;
+#[cfg(unix)]
+#[path = "common/process_observation.rs"]
+mod process_observation;
 #[path = "root/fixture.rs"]
 mod setup;
 #[path = "root/traffic.rs"]
@@ -40,6 +43,10 @@ fn cut_marker(text: &str) -> String {
 fn stage(client: &Path, case: &setup::Case, mode: &str, kill: bool) -> Result<u32> {
     let log = case.public.parent().ok_or("parent")?;
     let output = |name: &str| fixture::create_private_file(&log.join(name));
+    #[cfg(unix)]
+    let observation = process_observation::Observation::start(client, mode).ok();
+    let stdout = output(&format!("{mode}.stdout"))?;
+    let stderr = output(&format!("{mode}.stderr"))?;
     let mut child = fixture::OwnedChild(
         Command::new(client)
             .arg(case.command_mode(mode))
@@ -48,16 +55,33 @@ fn stage(client: &Path, case: &setup::Case, mode: &str, kill: bool) -> Result<u3
             .arg(&case.target.path)
             .arg(&case.registry_path)
             .arg(case.witness.configured.address.to_string())
-            .stdout(Stdio::from(output(&format!("{mode}.stdout"))?))
-            .stderr(Stdio::from(output(&format!("{mode}.stderr"))?))
+            .stdout(Stdio::from(stdout.try_clone()?))
+            .stderr(Stdio::from(stderr.try_clone()?))
             .spawn()?,
     );
     let pid = child.0.id();
+    let failed = |status| {
+        #[cfg(unix)]
+        {
+            let ended = std::time::SystemTime::now();
+            let sizes = stdout
+                .metadata()
+                .and_then(|out| stderr.metadata().map(|err| (out.len(), err.len())));
+            if let (Some(observation), Ok((out, err))) = (&observation, sizes) {
+                if let Some(line) = observation.failure_line(pid, ended, status, out, err) {
+                    eprintln!("{line}");
+                }
+            }
+        }
+        #[cfg(not(unix))]
+        let _ = status;
+    };
     if kill {
         let marker = case.public.join(format!("cut-{mode}"));
         let deadline = Instant::now() + Duration::from_secs(15);
         while !marker.exists() || !case.cut_ready(mode, &log.join(format!("{mode}.stdout")))? {
             if let Some(status) = child.0.try_wait()? {
+                failed(status);
                 return Err(format!(
                     "{mode} exited before cut: {status}; {}",
                     fs::read_to_string(log.join(format!("{mode}.stderr")))?
@@ -75,6 +99,10 @@ fn stage(client: &Path, case: &setup::Case, mode: &str, kill: bool) -> Result<u3
         );
         child.0.kill()?;
         let status = fixture::wait(&mut child)?;
+        #[cfg(unix)]
+        if status.signal() != Some(9) {
+            failed(status);
+        }
         require_forced_exit(status);
         assert_eq!(
             fs::read(log.join(format!("{mode}.stdout")))?,
@@ -83,6 +111,7 @@ fn stage(client: &Path, case: &setup::Case, mode: &str, kill: bool) -> Result<u3
     } else {
         let status = fixture::wait(&mut child)?;
         if !status.success() {
+            failed(status);
             return Err(format!(
                 "{mode}: {status}; {}",
                 fs::read_to_string(log.join(format!("{mode}.stderr")))?

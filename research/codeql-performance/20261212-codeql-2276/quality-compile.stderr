@@ -1,0 +1,8 @@
+Compiling query plan for /workspace/scratch/1b265faa3518/q-periapt-codeql-2276/artifact/codeql-rust-quality/UnresolvedMacros.ql.
+Done [1/4 comp 38.5s] /workspace/scratch/1b265faa3518/q-periapt-codeql-2276/artifact/codeql-rust-quality/UnresolvedMacros.ql.
+Compiling query plan for /workspace/scratch/1b265faa3518/q-periapt-codeql-2276/artifact/codeql-rust-quality/MacroCalls.ql.
+Done [2/4 comp 24.9s] /workspace/scratch/1b265faa3518/q-periapt-codeql-2276/artifact/codeql-rust-quality/MacroCalls.ql.
+Compiling query plan for /workspace/scratch/1b265faa3518/q-periapt-codeql-2276/artifact/codeql-rust-quality/Metrics.ql.
+Done [3/4 comp 49s] /workspace/scratch/1b265faa3518/q-periapt-codeql-2276/artifact/codeql-rust-quality/Metrics.ql.
+Compiling query plan for /workspace/scratch/1b265faa3518/q-periapt-codeql-2276/artifact/codeql-rust-quality/ExtractedPaths.ql.
+Done [4/4 comp 24.2s] /workspace/scratch/1b265faa3518/q-periapt-codeql-2276/artifact/codeql-rust-quality/ExtractedPaths.ql.

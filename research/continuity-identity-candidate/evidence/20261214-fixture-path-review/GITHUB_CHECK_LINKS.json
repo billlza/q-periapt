@@ -1,0 +1,115 @@
+{
+  "repository": "billlza/q-periapt",
+  "pull_request": 228,
+  "head": "95b6b870017c982462bb3e949cae7274c4adf258",
+  "check_run": 152017166826,
+  "source_url": "https://github.com/billlza/q-periapt/pull/228/checks?check_run_id=152017166826",
+  "method": "Read-only rendered DOM extraction from authenticated GitHub check page",
+  "alerts": [
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/3553",
+      "location": "检查 research/continuity-identity-candidate/tests/owned_connection.rs 文件第 105 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/986",
+      "location": "检查 research/continuity-identity-candidate/tests/owned_connection.rs 文件第 111 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/987",
+      "location": "检查 research/continuity-identity-candidate/tests/owned_connection.rs 文件第 118 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/988",
+      "location": "检查 research/continuity-identity-candidate/tests/owned_connection.rs 文件第 125 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/989",
+      "location": "检查 research/continuity-identity-candidate/tests/owned_connection.rs 文件第 132 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/894",
+      "location": "检查 research/continuity-identity-candidate/tests/owned_connection.rs 文件第 1161 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/893",
+      "location": "检查 research/continuity-identity-candidate/tests/owned_connection.rs 文件第 1169 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/895",
+      "location": "检查 research/continuity-identity-candidate/tests/owned_connection.rs 文件第 1400 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/896",
+      "location": "检查 research/continuity-identity-candidate/tests/owned_connection.rs 文件第 1409 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/1102",
+      "location": "检查 research/continuity-identity-candidate/tests/owned_connection/enrollment.rs 文件第 96 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/1111",
+      "location": "检查 research/continuity-identity-candidate/tests/owned_connection/enrollment.rs 文件第 96 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/1094",
+      "location": "检查 research/continuity-identity-candidate/tests/owned_connection/enrollment.rs 文件第 98 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/1103",
+      "location": "检查 research/continuity-identity-candidate/tests/owned_connection/enrollment.rs 文件第 99 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/1112",
+      "location": "检查 research/continuity-identity-candidate/tests/owned_connection/enrollment.rs 文件第 99 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/2216",
+      "location": "检查 research/continuity-identity-candidate/tests/owned_connection/replacement.rs 文件第 271 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/2217",
+      "location": "检查 research/continuity-identity-candidate/tests/owned_connection/replacement.rs 文件第 346 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/2225",
+      "location": "检查 research/continuity-identity-candidate/tests/owned_connection/retirement.rs 文件第 14 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/2085",
+      "location": "检查 research/continuity-identity-candidate/tests/owned_connection/retirement.rs 文件第 570 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/2086",
+      "location": "检查 research/continuity-identity-candidate/tests/owned_connection/retirement.rs 文件第 774 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/3516",
+      "location": "检查 research/continuity-reference-app/src/test_support/directories.rs 文件第 53 行是否存在错误",
+      "text": "显示更多详情"
+    },
+    {
+      "alert": "/billlza/q-periapt/security/code-scanning/3515",
+      "location": "检查 research/continuity-reference-app/src/test_support/library.rs 文件第 13 行是否存在错误",
+      "text": "显示更多详情"
+    }
+  ]
+}

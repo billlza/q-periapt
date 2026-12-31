@@ -20,6 +20,7 @@ import continuity_package as package
 from continuity_package_archive import MAX_PACKAGE, archive, unpack
 import rust_sdk_profile as sdk
 import continuity_profiles as profiles_contract
+import continuity_process_failure as process_failure
 from evidence_io import consume_regular_snapshot, parse_strict_json_bytes
 import third_party_licenses as licenses
 
@@ -170,7 +171,8 @@ def qualify_swift(outside: Path, output: Path, native: dict, environment: dict, 
            if not key.startswith(("DYLD_", "LD_", "QPERIAPT_", "QPC_TEST_", "SWIFT_"))}
     try:
         def run(argv, label, cwd=outside, *, runtime=None):
-            return sdk.command(argv, output / ("swift-" + label), cwd, environment=env if runtime is None else runtime)
+            return process_failure.command(argv, output / ("swift-" + label), cwd,
+                                           environment=env if runtime is None else runtime)
         swift, identity = compiler_command(run(["/usr/bin/xcrun", "--find", "swift"], "tool-path").decode())
         result["compiler"] = dict(identity, version=run([str(swift), "--version"], "tool-version").decode())
         source = {}

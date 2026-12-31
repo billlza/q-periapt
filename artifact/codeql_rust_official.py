@@ -12,8 +12,9 @@ from codeql_summary_plan import require, write_exclusive
 
 
 MANIFEST = Path(__file__).with_suffix(".json")
-MANIFEST_SHA256 = "b3d7ac6d9af40a5eac40cac6f1ab8c59e77349f71e9e3612386f7546c7de6a5e"
+MANIFEST_SHA256 = "7d9375675149e0aeeaace061877eb4a73608b5404fc949996b4e2d2036e1bfd2"
 QUERY_MANIFEST = Path(__file__).with_name("codeql_rust_queries.json")
+QUERY_COUNT = 40
 MAX_PACK_FILES = 2500
 MAX_PACK_BYTES = 64 * 1024**2
 MAX_FILE_BYTES = 16 * 1024**2
@@ -71,7 +72,7 @@ def validate(pack: Path) -> dict:
     queries = parse_strict_json_bytes(manifest.data, label="official root query manifest")
     require(queries["codeql_version"] == identity["codeql_version"]
             and queries["query_pack"] == identity["query_pack"]
-            and len(queries["queries"]) == identity["query_count"] == 39
+            and len(queries["queries"]) == identity["query_count"] == QUERY_COUNT
             and queries["queries"].get("queries/summary/SummaryStats.ql") == identity["query_source_sha256"],
             "official full query census differs")
     compiled = {}

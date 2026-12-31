@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "artifact_id": 16634586820,
+  "ci_run_id": 49012690868,
+  "workflow_head": "c558e7e3466716343b345cf7cbf71b4d0a1caba1",
+  "actual_checkout": "c2386bb14d5bbf6a9ce93eb945b1029dc9816994",
+  "exact_tree": "b49789547636823cf7de60c6f8b0a5be33cfa2a4",
+  "reported_cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "calls_per_kem_batch": 512,
+  "paired_kem_batches": 31,
+  "native_features": {
+    "avx2": 1,
+    "bmi2": 1,
+    "popcnt": 1,
+    "ssse3": 1,
+    "sse4.1": 1,
+    "avx512f": 1,
+    "avx512vl": 1,
+    "avx512dq": 1,
+    "native_admitted": 1
+  },
+  "acvp_cases_each": 180,
+  "shake_cases_each": {
+    "upstream-avx2": 154,
+    "upstream-arith-keccak-avx512": 154,
+    "upstream-avx512-x4": 154,
+    "upstream-avx512-x1-x4": 154,
+    "research-transpose": 154,
+    "research-inplace": 154,
+    "research-transpose-inplace": 154
+  },
+  "four_state_checks": {
+    "upstream-arith-keccak-avx512": 1634,
+    "research-transpose": 1634,
+    "research-inplace": 1634,
+    "research-transpose-inplace": 1634,
+    "upstream-avx512-x4": 1634,
+    "upstream-avx512-x1-x4": 1634
+  },
+  "mlkem_768_results": {
+    "768-keyGen": {
+      "upstream-avx2": {
+        "paired_median_reference_over_scheduled": 1.2017857902078986,
+        "scheduled_wins": 31
+      },
+      "upstream-arith-keccak-avx512": {
+        "paired_median_reference_over_scheduled": 1.08373737274317,
+        "scheduled_wins": 29
+      },
+      "upstream-avx512-x4": {
+        "paired_median_reference_over_scheduled": 0.990686451232714,
+        "scheduled_wins": 11
+      },
+      "upstream-avx512-x1-x4": {
+        "paired_median_reference_over_scheduled": 0.8834954084193742,
+        "scheduled_wins": 0
+      },
+      "research-transpose": {
+        "paired_median_reference_over_scheduled": 1.0139882377701799,
+        "scheduled_wins": 22
+      },
+      "research-inplace": {
+        "paired_median_reference_over_scheduled": 1.0961428764478263,
+        "scheduled_wins": 30
+      }
+    },
+    "768-encap": {
+      "upstream-avx2": {
+        "paired_median_reference_over_scheduled": 1.1466011759799917,
+        "scheduled_wins": 31
+      },
+      "upstream-arith-keccak-avx512": {
+        "paired_median_reference_over_scheduled": 1.0686827664213663,
+        "scheduled_wins": 31
+      },
+      "upstream-avx512-x4": {
+        "paired_median_reference_over_scheduled": 0.9717446406480429,
+        "scheduled_wins": 0
+      },
+      "upstream-avx512-x1-x4": {
+        "paired_median_reference_over_scheduled": 0.8487379788655702,
+        "scheduled_wins": 0
+      },
+      "research-transpose": {
+        "paired_median_reference_over_scheduled": 1.0139904149063539,
+        "scheduled_wins": 28
+      },
+      "research-inplace": {
+        "paired_median_reference_over_scheduled": 1.0679440514783551,
+        "scheduled_wins": 31
+      }
+    },
+    "768-decap": {
+      "upstream-avx2": {
+        "paired_median_reference_over_scheduled": 1.141809085299869,
+        "scheduled_wins": 30
+      },
+      "upstream-arith-keccak-avx512": {
+        "paired_median_reference_over_scheduled": 1.054370701456064,
+        "scheduled_wins": 30
+      },
+      "upstream-avx512-x4": {
+        "paired_median_reference_over_scheduled": 1.0248969305005593,
+        "scheduled_wins": 31
+      },
+      "upstream-avx512-x1-x4": {
+        "paired_median_reference_over_scheduled": 0.8697836652830038,
+        "scheduled_wins": 0
+      },
+      "research-transpose": {
+        "paired_median_reference_over_scheduled": 1.00946959464892,
+        "scheduled_wins": 23
+      },
+      "research-inplace": {
+        "paired_median_reference_over_scheduled": 1.0642075822552322,
+        "scheduled_wins": 31
+      }
+    }
+  },
+  "permutation_comparisons": {
+    "upstream-avx2": {
+      "median_baseline_over_scheduled": 1.8662437144097874,
+      "scheduled_wins": 31
+    },
+    "upstream-arith-keccak-avx512": {
+      "median_baseline_over_scheduled": 1.3777184640999673,
+      "scheduled_wins": 31
+    },
+    "upstream-avx512-x4": {
+      "median_baseline_over_scheduled": 0.9519182011247632,
+      "scheduled_wins": 4
+    },
+    "upstream-avx512-x1-x4": {
+      "median_baseline_over_scheduled": 0.9530785326189252,
+      "scheduled_wins": 4
+    },
+    "research-transpose": {
+      "median_baseline_over_scheduled": 1.1130841072265738,
+      "scheduled_wins": 29
+    },
+    "research-inplace": {
+      "median_baseline_over_scheduled": 1.3853113667579922,
+      "scheduled_wins": 30
+    }
+  },
+  "scope": "One hosted Intel runner observation, separate from the two prior AMD repetitions. Paired medians independently recomputed from retained raw batches; no confidence intervals calculated here."
+}

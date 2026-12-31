@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "metric": "GitHub Actions retained compressed artifact size_in_bytes; all artifacts listed for each successful CodeQL run, including the native macOS database transfer",
+  "before": {
+    "run_id": 47995874775,
+    "head_sha": "0b05cc1c9dd7ac76f28a5fb3b83f4842d1fd05a1",
+    "artifacts": [
+      {
+        "id": 16144805759,
+        "name": "codeql-rust-query-logs-macos-1",
+        "bytes": 15529781,
+        "digest": "sha256:d400db4318480f77a80f2a8a942983f08fbfc392a208bc65f468ef31f9b71875"
+      },
+      {
+        "id": 16144203920,
+        "name": "codeql-rust-diagnostics-macos-1",
+        "bytes": 440939939,
+        "digest": "sha256:52df170844d4810d2a20385b62d1d33666a5ff3b06c56f2d556b1f7ae8801fb0"
+      },
+      {
+        "id": 16144124839,
+        "name": "codeql-rust-paired-quality-1",
+        "bytes": 944,
+        "digest": "sha256:71c24aa12bf8175bb94d7b5795bd7ef5f4f0a1331a8ae692f692b16b7287dd6b"
+      },
+      {
+        "id": 16143939685,
+        "name": "codeql-rust-profile-macos-1",
+        "bytes": 1031384,
+        "digest": "sha256:5eac3b42a0573da0595c2ec260d49a04a2b64967b6a3adf804b3b353291cc028"
+      },
+      {
+        "id": 16143535392,
+        "name": "codeql-rust-origin-diagnostics-macos-1",
+        "bytes": 389641,
+        "digest": "sha256:ca8bd73ebaf3194709624091f85ed11edcbfd8ad54f325ca8610a05451373f02"
+      },
+      {
+        "id": 16143097845,
+        "name": "codeql-rust-macos-transfer-1",
+        "bytes": 169430977,
+        "digest": "sha256:e9322a5a98913be330d5ae0f64b3a00457f81367dc334e642c6c086fce8880a6"
+      },
+      {
+        "id": 16142921280,
+        "name": "codeql-results-swift-47995874775-1",
+        "bytes": 22775,
+        "digest": "sha256:9a62f91cb6054d2238e20c265cf6e038b8f7df2b1c9d7827118d3acf318b7e26"
+      },
+      {
+        "id": 16142744292,
+        "name": "codeql-rust-origin-macos-1",
+        "bytes": 228596,
+        "digest": "sha256:4f9465c92b79455fa0a9d5833ade9398d0ddead12ce2eb71dc695cc874f7db15"
+      },
+      {
+        "id": 16141474617,
+        "name": "codeql-swift-diagnostics-manual-swift-macos-latest",
+        "bytes": 15949969,
+        "digest": "sha256:00277aba26bf8fd6ab487b434bbcc5eb445795c47d97fdcd44b67a70a06e1b71"
+      },
+      {
+        "id": 16141206637,
+        "name": "codeql-rust-profile-windows-1",
+        "bytes": 937797,
+        "digest": "sha256:58c559b29348627e2c35d8b0ea91805deb68ea8034817501112fadc98c232344"
+      },
+      {
+        "id": 16140911385,
+        "name": "codeql-rust-diagnostics-windows-1",
+        "bytes": 674688325,
+        "digest": "sha256:b1e1bd0a4cf997eef7da573b4171b116e823c6ff6b1a5c20a5b0ee2b613c2c9a"
+      },
+      {
+        "id": 16140821496,
+        "name": "codeql-rust-query-logs-native-1",
+        "bytes": 15656087,
+        "digest": "sha256:a1bab59e4a0123eee52147f1674dcbf9d12246e28d366e8bdea47b4fe81a2a6f"
+      },
+      {
+        "id": 16140501952,
+        "name": "codeql-rust-query-logs-windows-1",
+        "bytes": 14165550,
+        "digest": "sha256:dcfd8aa027f26a218bbbd965da041f97e5514f41cc91701bc2c72b09d027e6bb"
+      },
+      {
+        "id": 16140337810,
+        "name": "codeql-rust-diagnostics-native-1",
+        "bytes": 587804496,
+        "digest": "sha256:c67782ebbeab800f5878d49be167ad1dc529e08939be19912ceb45503a419f7a"
+      },
+      {
+        "id": 16139998781,
+        "name": "codeql-rust-profile-native-1",
+        "bytes": 1024256,
+        "digest": "sha256:2815d29bedbfb6e183910d7f94bb1f0983bdb74d1fa932625d6a2a94a5421e8b"
+      },
+      {
+        "id": 16139964583,
+        "name": "codeql-rust-query-logs-wasm-1",
+        "bytes": 13629089,
+        "digest": "sha256:ae8006e40b0215a7c2e5f2c08ee2b2c551d582766f94c931311095753fa45e88"
+      },
+      {
+        "id": 16139718345,
+        "name": "codeql-rust-profile-wasm-1",
+        "bytes": 886326,
+        "digest": "sha256:7528aade1a4809e35005fd2b464c7798f701adc176b6cb7eb24c530eba9eb41e"
+      },
+      {
+        "id": 16139460534,
+        "name": "codeql-results-actions-47995874775-1",
+        "bytes": 17851,
+        "digest": "sha256:b53268024baa934acee4a1b5776a4bc55f2679ad4095c7de56f47d0fa759587e"
+      },
+      {
+        "id": 16139444265,
+        "name": "codeql-rust-diagnostics-wasm-1",
+        "bytes": 572043473,
+        "digest": "sha256:d186ae3197b4f428a095c261707dd2814b0fa76db38d784892a6f35e72fdc5a7"
+      },
+      {
+        "id": 16138997086,
+        "name": "codeql-results-python-47995874775-1",
+        "bytes": 314224,
+        "digest": "sha256:0d403562f924890bd2cd4efc1bf8198826bd5e44a6a7870c39ae2dc2b8eac24a"
+      },
+      {
+        "id": 16138983458,
+        "name": "codeql-results-c-cpp-47995874775-1",
+        "bytes": 68815,
+        "digest": "sha256:4ffb9431b707d3d32e8cefc262233a84ab5beca2bd584b47ab261f0c454c3217"
+      },
+      {
+        "id": 16138729734,
+        "name": "codeql-results-java-kotlin-47995874775-1",
+        "bytes": 109870,
+        "digest": "sha256:d076b06e8a693e374318a447c0792ec1df6cb49969c3497d25822da19311a81e"
+      }
+    ],
+    "total_bytes": 2524870165
+  },
+  "after": {
+    "run_id": 48201285096,
+    "head_sha": "e9abe39d4c7db30f49e8df2d07086aeebccc2d1e",
+    "artifacts": [
+      {
+        "id": 16239946594,
+        "name": "codeql-rust-paired-quality-1",
+        "bytes": 948,
+        "digest": "sha256:3ccb1b986c653ea1d596c083ae2196d5559e42c0d342ba88760747229356615c"
+      },
+      {
+        "id": 16239450332,
+        "name": "codeql-rust-profile-native-1",
+        "bytes": 1023466,
+        "digest": "sha256:2f7b73e8cffdc7a6e6ab41e7ef6d06fa209d8f5289628e309e72bdfa8ce2f369"
+      },
+      {
+        "id": 16239370321,
+        "name": "codeql-rust-query-logs-native-1",
+        "bytes": 15624493,
+        "digest": "sha256:fe6fe21c49dba15e2017378bc62c8b88df1ebde136d4f3b44d1ff0b356d1faec"
+      },
+      {
+        "id": 16239327687,
+        "name": "codeql-rust-profile-macos-1",
+        "bytes": 1031972,
+        "digest": "sha256:1ac9548793c1a59b4ca59d8251a873841db2c69d34a2ce4daadbb2b2e6404f8e"
+      },
+      {
+        "id": 16239150558,
+        "name": "codeql-rust-consumers-native-1",
+        "bytes": 245503,
+        "digest": "sha256:baae343e44d496097e98cecb3d74892649fb07f32ddb54c72c55ad616b98edb9"
+      },
+      {
+        "id": 16238710171,
+        "name": "codeql-rust-consumers-wasm-1",
+        "bytes": 245414,
+        "digest": "sha256:9585ffc8e7bcf30030043aedb39e23064422e916edff05ff21ed7e69daccbd98"
+      },
+      {
+        "id": 16238527489,
+        "name": "codeql-rust-origin-diagnostics-macos-1",
+        "bytes": 391109,
+        "digest": "sha256:ebbe1c2ee6ab524ebcc6995ea36ff04f1c15aaddc485aa47b64fa3e6a84472c9"
+      },
+      {
+        "id": 16238467515,
+        "name": "codeql-rust-origin-macos-1",
+        "bytes": 228640,
+        "digest": "sha256:32a597eedc5f3b18a6976e779d8949b434ca41347220e320b747fb9175985cc4"
+      },
+      {
+        "id": 16238387557,
+        "name": "codeql-rust-macos-transfer-1",
+        "bytes": 166848897,
+        "digest": "sha256:eb976f777fe0830f2590bbcf7e8b9adc8d4f4ef082f1e98baf5f6e6513a92341"
+      },
+      {
+        "id": 16238326068,
+        "name": "codeql-rust-query-logs-wasm-1",
+        "bytes": 13714792,
+        "digest": "sha256:cfa97aac46dbe1f4fe260a621c5fbdbefa3ab777bc17851df773306f09cadd43"
+      },
+      {
+        "id": 16238246332,
+        "name": "codeql-rust-profile-wasm-1",
+        "bytes": 886561,
+        "digest": "sha256:947ab8cf6ba81a9f2f61475e2efcbc9d2f0998a234729bdc535c203ae1bee873"
+      },
+      {
+        "id": 16238160798,
+        "name": "codeql-results-swift-48201285096-1",
+        "bytes": 22782,
+        "digest": "sha256:1da8c32348a72b88a7b3c0c95cce27012a7a716fee804b803cc4fcd8afa6f78c"
+      },
+      {
+        "id": 16238080478,
+        "name": "codeql-rust-profile-windows-1",
+        "bytes": 936585,
+        "digest": "sha256:c156676fae29604523eafc5dd72b6c99f578c3eff4d6686e8cabdeaec33674a8"
+      },
+      {
+        "id": 16238029153,
+        "name": "codeql-rust-query-logs-macos-1",
+        "bytes": 15528739,
+        "digest": "sha256:37e09beffe126d8d8892075304515e7704ac2edb44090fc6747d870643c7614b"
+      },
+      {
+        "id": 16237505929,
+        "name": "codeql-results-java-kotlin-48201285096-1",
+        "bytes": 109829,
+        "digest": "sha256:a9ce3b9eda8f08fc85aa279c6dbc9ed465abcc3bcc34fd8144b020409f101c65"
+      },
+      {
+        "id": 16236984039,
+        "name": "codeql-swift-diagnostics-manual-swift-macos-latest",
+        "bytes": 16134368,
+        "digest": "sha256:a7b459d8512463789167fcb4cf22f42dd1a98bf98c32aa26705ac3bdf0da99ec"
+      },
+      {
+        "id": 16236471947,
+        "name": "codeql-results-c-cpp-48201285096-1",
+        "bytes": 68830,
+        "digest": "sha256:e62f6408fc80ae6c5b4b6b805f4d8c5459422f8a7ad58ace25f38eb2f46edc90"
+      },
+      {
+        "id": 16236351990,
+        "name": "codeql-results-actions-48201285096-1",
+        "bytes": 17850,
+        "digest": "sha256:f355ce6dda893c2952c400933ac6041e4351b67ce05d12dad58fc513586ad4e1"
+      },
+      {
+        "id": 16236292781,
+        "name": "codeql-results-python-48201285096-1",
+        "bytes": 304353,
+        "digest": "sha256:9296b00c7849324d8856aa12ff8461c47f4d551ab8907bdebd7898ee40187477"
+      },
+      {
+        "id": 16236224895,
+        "name": "codeql-rust-consumers-windows-1",
+        "bytes": 245496,
+        "digest": "sha256:99b62833a34f0a503dc73562878c1baf0122e3e5d2c0a4cd14efa4e4c6f74c68"
+      },
+      {
+        "id": 16236169760,
+        "name": "codeql-rust-query-logs-windows-1",
+        "bytes": 14115625,
+        "digest": "sha256:ca95106663c3b5f2b9a914ecfe4b283af147188c1a092133d6fa62e564ef3c20"
+      }
+    ],
+    "total_bytes": 247726252
+  },
+  "reduction_fraction": 0.9018855482416459,
+  "source_policy_commit": "71f16c44fdb36a63131b92c93c297a7eb6a37a66",
+  "scope": "Observed artifact-storage reduction between two successful source revisions. This is not network-byte accounting, a runtime comparison, or a same-source matched benchmark."
+}

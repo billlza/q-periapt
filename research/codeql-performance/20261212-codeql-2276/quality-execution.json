@@ -1,0 +1,70 @@
+[
+  {
+    "command": [
+      "/workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/codeql",
+      "query",
+      "run",
+      "artifact/codeql-rust-quality/ExtractedPaths.ql",
+      "--database=/workspace/scratch/1b265faa3518/codeql-2276-inputs/smoke/database",
+      "--output=/workspace/scratch/1b265faa3518/codeql-2276-inputs/smoke/ExtractedPaths.bqrs",
+      "--threads=2",
+      "--ram=4000",
+      "--warnings=error",
+      "--common-caches=/workspace/scratch/1b265faa3518/codeql-2276-inputs/quality-cache"
+    ],
+    "elapsed_seconds": 5.1554114890000164,
+    "query": "ExtractedPaths",
+    "returncode": 0
+  },
+  {
+    "command": [
+      "/workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/codeql",
+      "query",
+      "run",
+      "artifact/codeql-rust-quality/Metrics.ql",
+      "--database=/workspace/scratch/1b265faa3518/codeql-2276-inputs/smoke/database",
+      "--output=/workspace/scratch/1b265faa3518/codeql-2276-inputs/smoke/Metrics.bqrs",
+      "--threads=2",
+      "--ram=4000",
+      "--warnings=error",
+      "--common-caches=/workspace/scratch/1b265faa3518/codeql-2276-inputs/quality-cache"
+    ],
+    "elapsed_seconds": 17.796295199999804,
+    "query": "Metrics",
+    "returncode": 0
+  },
+  {
+    "command": [
+      "/workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/codeql",
+      "query",
+      "run",
+      "artifact/codeql-rust-quality/MacroCalls.ql",
+      "--database=/workspace/scratch/1b265faa3518/codeql-2276-inputs/smoke/database",
+      "--output=/workspace/scratch/1b265faa3518/codeql-2276-inputs/smoke/MacroCalls.bqrs",
+      "--threads=2",
+      "--ram=4000",
+      "--warnings=error",
+      "--common-caches=/workspace/scratch/1b265faa3518/codeql-2276-inputs/quality-cache"
+    ],
+    "elapsed_seconds": 6.427149840999846,
+    "query": "MacroCalls",
+    "returncode": 0
+  },
+  {
+    "command": [
+      "/workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/codeql",
+      "query",
+      "run",
+      "artifact/codeql-rust-quality/UnresolvedMacros.ql",
+      "--database=/workspace/scratch/1b265faa3518/codeql-2276-inputs/smoke/database",
+      "--output=/workspace/scratch/1b265faa3518/codeql-2276-inputs/smoke/UnresolvedMacros.bqrs",
+      "--threads=2",
+      "--ram=4000",
+      "--warnings=error",
+      "--common-caches=/workspace/scratch/1b265faa3518/codeql-2276-inputs/quality-cache"
+    ],
+    "elapsed_seconds": 5.7516242579999926,
+    "query": "UnresolvedMacros",
+    "returncode": 0
+  }
+]

@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_affinity": [
+    6
+  ],
+  "input": {
+    "bytes": 45157454,
+    "sha256": "169a21fc410d4f240b9b00339c8d3519f5f1454bb175f55faf3f1dec07fd70d4"
+  },
+  "runs": [
+    {
+      "mode": "baseline",
+      "git_blob_sha1": "fdb6c1ac22f426f4eabd36cacac207d1fffd955f",
+      "wall_seconds": 0.3093247560000236,
+      "initial_max_rss_kib": 16512,
+      "max_rss_kib": 104888,
+      "traced_python_peak_bytes": 90321173,
+      "module_sha256": "8bb64d7f43d1ffa00a39b31a174e8667d4d2cfb1f8c42a019a32627f6a065f3f",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/bf9b7973c493/q-periapt/research/codeql-performance/20261209/measure_provenance_memory.py",
+        "--input",
+        "/workspace/scratch/bf9b7973c493/codeql-audit-source/quality-baseline-db/rust/src.zip",
+        "--artifacts",
+        "/workspace/scratch/bf9b7973c493/q-periapt/artifact",
+        "--baseline-module",
+        "/workspace/scratch/bf9b7973c493/codeql-audit-source/git_provenance_before.py",
+        "--worker",
+        "baseline"
+      ]
+    },
+    {
+      "mode": "streaming",
+      "git_blob_sha1": "fdb6c1ac22f426f4eabd36cacac207d1fffd955f",
+      "wall_seconds": 0.05821270500018727,
+      "initial_max_rss_kib": 16512,
+      "max_rss_kib": 18616,
+      "traced_python_peak_bytes": 2098474,
+      "module_sha256": "9c4ecff1e720737df782ec4c18b9882a6f7d5361ec2eeb20e4f0a34eb8e2cbe8",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "/workspace/scratch/bf9b7973c493/q-periapt/research/codeql-performance/20261209/measure_provenance_memory.py",
+        "--input",
+        "/workspace/scratch/bf9b7973c493/codeql-audit-source/quality-baseline-db/rust/src.zip",
+        "--artifacts",
+        "/workspace/scratch/bf9b7973c493/q-periapt/artifact",
+        "--baseline-module",
+        "/workspace/scratch/bf9b7973c493/codeql-audit-source/git_provenance_before.py",
+        "--worker",
+        "streaming"
+      ]
+    }
+  ],
+  "same_git_blob": true,
+  "git_blob_sha1": "fdb6c1ac22f426f4eabd36cacac207d1fffd955f",
+  "matches_git": true,
+  "baseline_source_commit": "9708dab50abc86657f44e474d4f2c4e18a4b1101",
+  "candidate_port_source_commit": "71f16c44fdb36a63131b92c93c297a7eb6a37a66",
+  "scope": "Peak RSS of a fresh Python process hashing one retained source ZIP. This is not the complete CodeQL job or evaluator peak RSS.",
+  "input_origin": {
+    "workflow_run": 48201285096,
+    "artifact_id": 16238387557,
+    "artifact_sha256": "eb976f777fe0830f2590bbcf7e8b9adc8d4f4ef082f1e98baf5f6e6513a92341",
+    "artifact_bytes": 166848897,
+    "artifact_member": "database.zip",
+    "database_member": "rust/src.zip",
+    "source_commit": "b09bb60cb8a36f5df3513ee14c62c61a481ebc2d",
+    "head_commit": "e9abe39d4c7db30f49e8df2d07086aeebccc2d1e"
+  },
+  "validation": {
+    "test_git_provenance_and_evidence_io": {
+      "tests": 67,
+      "exit_code": 0
+    },
+    "test_codeql_workflow_contract_and_rust_publication": {
+      "tests": 46,
+      "exit_code": 0
+    },
+    "combined_final": {
+      "command": "taskset -c 6 sh artifact/python-run.sh -m unittest test_codeql_workflow_contract test_codeql_rust_publication test_git_provenance test_evidence_io",
+      "tests": 113,
+      "exit_code": 0
+    }
+  },
+  "measurement_script_sha256": "436d6d7d76b85101653b953a35d5bcc307edb16ab47ca9b8675d0428e6951ea0",
+  "rss_reduction_fraction": 0.8225154450461445,
+  "earlier_observation": {
+    "schema": 1,
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_affinity": [
+      6
+    ],
+    "input": {
+      "bytes": 45157454,
+      "sha256": "169a21fc410d4f240b9b00339c8d3519f5f1454bb175f55faf3f1dec07fd70d4"
+    },
+    "runs": [
+      {
+        "mode": "baseline",
+        "git_blob_sha1": "fdb6c1ac22f426f4eabd36cacac207d1fffd955f",
+        "wall_seconds": 0.2718518279998534,
+        "initial_max_rss_kib": 16640,
+        "max_rss_kib": 104896,
+        "traced_python_peak_bytes": 90321173,
+        "module_sha256": "8bb64d7f43d1ffa00a39b31a174e8667d4d2cfb1f8c42a019a32627f6a065f3f",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-B",
+          "/workspace/scratch/bf9b7973c493/codeql-audit-source/provenance_memory.py",
+          "--input",
+          "/workspace/scratch/bf9b7973c493/codeql-audit-source/quality-baseline-db/rust/src.zip",
+          "--artifacts",
+          "/workspace/scratch/bf9b7973c493/q-periapt/artifact",
+          "--baseline-module",
+          "/workspace/scratch/bf9b7973c493/codeql-audit-source/git_provenance_before.py",
+          "--worker",
+          "baseline"
+        ]
+      },
+      {
+        "mode": "streaming",
+        "git_blob_sha1": "fdb6c1ac22f426f4eabd36cacac207d1fffd955f",
+        "wall_seconds": 0.05630725599985453,
+        "initial_max_rss_kib": 16640,
+        "max_rss_kib": 18624,
+        "traced_python_peak_bytes": 2098474,
+        "module_sha256": "9c4ecff1e720737df782ec4c18b9882a6f7d5361ec2eeb20e4f0a34eb8e2cbe8",
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-B",
+          "/workspace/scratch/bf9b7973c493/codeql-audit-source/provenance_memory.py",
+          "--input",
+          "/workspace/scratch/bf9b7973c493/codeql-audit-source/quality-baseline-db/rust/src.zip",
+          "--artifacts",
+          "/workspace/scratch/bf9b7973c493/q-periapt/artifact",
+          "--baseline-module",
+          "/workspace/scratch/bf9b7973c493/codeql-audit-source/git_provenance_before.py",
+          "--worker",
+          "streaming"
+        ]
+      }
+    ],
+    "same_git_blob": true,
+    "git_blob_sha1": "fdb6c1ac22f426f4eabd36cacac207d1fffd955f",
+    "matches_git": true,
+    "baseline_source_commit": "9708dab50abc86657f44e474d4f2c4e18a4b1101",
+    "candidate_port_source_commit": "71f16c44fdb36a63131b92c93c297a7eb6a37a66",
+    "measurement_script_sha256": "5c756bfa6935c26595f20c210dd8831070b3529df2d1c0c33d5fdcc85158bdfb",
+    "scope": "Peak RSS of a fresh Python process hashing one retained source ZIP. This is not the complete CodeQL job or evaluator peak RSS.",
+    "input_origin": {
+      "workflow_run": 48201285096,
+      "artifact_id": 16238387557,
+      "artifact_sha256": "eb976f777fe0830f2590bbcf7e8b9adc8d4f4ef082f1e98baf5f6e6513a92341",
+      "artifact_bytes": 166848897,
+      "artifact_member": "database.zip",
+      "database_member": "rust/src.zip",
+      "source_commit": "b09bb60cb8a36f5df3513ee14c62c61a481ebc2d",
+      "head_commit": "e9abe39d4c7db30f49e8df2d07086aeebccc2d1e"
+    },
+    "validation": {
+      "test_git_provenance_and_evidence_io": {
+        "tests": 67,
+        "exit_code": 0
+      },
+      "test_codeql_workflow_contract_and_rust_publication": {
+        "tests": 46,
+        "exit_code": 0
+      }
+    },
+    "rss_reduction_fraction": 0.8224527150701647
+  },
+  "repeat_reason": "Rerun after replacing the final comparison assertion with an explicit RuntimeError. The earlier observation retains its own measurement script identity."
+}

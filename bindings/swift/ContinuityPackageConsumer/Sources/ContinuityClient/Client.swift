@@ -104,17 +104,35 @@ func waitMarker(_ path: String) throws {
             exit(1)
         }
     }
+    private static func successorArguments(_ args: [String]) throws -> [String] {
+        guard args.first == "--retirement-successor" else { return args }
+        let message = args.count == 4 && args[2] == "message"
+        try require(message || (args.count == 3 && args[2] == "bootstrap"),
+                    "retirement successor arguments")
+        let root = FileManager.default.currentDirectoryPath
+        try require(root.hasPrefix("/") && root.hasSuffix("/replacement"), "retirement directory")
+        var result = ["--witness", args[1], "--enrollment-parent", root, "2"]
+        if message { result += ["--session", args[3]] }
+        return result + ["serve", root, args[2]]
+    }
     static func run(_ arguments: [String]) async throws {
         try verifyLoadedLibrary()
         if let first = arguments.first, first.hasPrefix("root:") {
             try rootCommand([String(first.dropFirst(5))] + arguments.dropFirst())
             return
         }
+        if arguments.first == "--retirement-stage" {
+            try require(arguments.count == 2, "retirement stage arguments")
+            let root = FileManager.default.currentDirectoryPath
+            try require(root.hasPrefix("/") && root.hasSuffix("/responder"), "retirement directory")
+            try retirementCommand(["retired", root, arguments[1]])
+            return
+        }
         if arguments.first == "retired" {
             try retirementCommand(arguments)
             return
         }
-        var args = arguments
+        var args = try successorArguments(arguments)
         var witness: WitnessCarrier = .local
         var existing: SessionID?
         var enrollmentParent: EnrollmentParentSelection?

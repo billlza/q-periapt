@@ -1,0 +1,4362 @@
+{
+  "source_identity": {
+    "base_commit": "dd28449a48000f06914c5caa2b7a22741b7cf1ae",
+    "input_sha256": {
+      "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge.c": "8984b98849b7a11212ce41c93ea1ff83103bc5eece07195e4b1da7ce401f2120",
+      "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge.h": "57a8e7bf360c39facc355ab072d8d301ef6c41a5f328a54bfded46785e8d7745",
+      "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_asm.S": "c658b40e52fa3aebeef74c1c5dd4f56fa3d71d6f52721df9d47d6c1e13d50b7a",
+      "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_native.c": "88c9210692994677e8ab077c1a56c9bd8354897085eeec56e25743f46d8781b5",
+      "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_portable.c": "6d51c2083fc58fededd279edab804ef9300da0ffe3a4be14178c68aa85e7e623",
+      "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_x86_64.c": "fad6b11a5ec7714de5d5080516cdd148aaf51fd5b0ea4af2d30a8ccc70becca5",
+      "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_x86_64_asm.S": "9883dd7537158f994edd05a53f5dc8f826f0b5694015d7ee6672d5ae40e7cebc",
+      "crates/q-periapt-mlkem-native-sys/src/mlkem_config.h": "fdb7d118a0a9e679fa240dc5549d4078c385a240bb228f7f51ff17713e76345b",
+      "crates/q-periapt-mlkem-native-sys/src/mlkem_fips202_aarch64.h": "6057160bbae3ba7ce63794ac3708e6b6ce16cd018e9d3852f1e7b4f5f50dfad8",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/mlkem_native.c": "82b19210ff7f9cf6695657df4522f7fc572e45ac170e2069b344aebf70186d8e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/mlkem_native.h": "ca7e346422c9d85449363dcbfdd1adceedc1c40c02a2e6f73f7905ab72f1e5b9",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/mlkem_native_asm.S": "e7710c8d5d49845ada51f008c6661cc01f5124dbae0fdd92649881b2dbcd51a0",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/mlkem_native_config.h": "c58ca21f293201aec00b0ebf8efe71a3e7298d3da5ac2348cc1434129d1b1a64",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/capability.h": "cabc222ff52aa933ccca3b5ade3c55c411ce322007a24ac4b8f91ec15eda5439",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/cbmc.h": "180bf239c5d7b84fa451727546d4fbc9595008382cfc86d4ae5791e0e5a6b910",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/common.h": "2c3fe77c826d4f9d6f418fa8b8f87cdd9986d6add52d804e1933959f9c48a2ea",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/compress.c": "d75f3216a6396dde694bf82027aed608720970946313b76161246dfcfb5ce013",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/compress.h": "fada0be5cda45ff3f973a6681dc57a626a85684f37956d857a60228cfab3b9ca",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/context.h": "e6788b29f4883f57752fd8327a80dfc978eb21ad72a0055cbbaaa7b433637edf",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/debug.c": "79425c117947834e60eb6d561a0959d71331e2ac4bdfa9dbd7604c06b0e3c629",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/debug.h": "d1fab329b439fc6dd9c4234f3fe053e74b000d416e0f4e4464542813667f3750",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/fips202.c": "4a968575629b5963533ab8652ca4b3e1eba4cdfe109db23c2d7750a21df7ad6f",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/fips202.h": "ef3581bffe8af71ead2f330e02a33be67a09856134ca05033e5cdccdabb0e109",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/fips202x4.c": "34603da83f1bf49cdcae1539c56b9961c43f80d2d13c46e1b08e4425f370ee51",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/fips202x4.h": "c2ea19ba9b5826fc1169e89f323fc7893fa03bbdec6abb12158f15f986cb88eb",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/keccakf1600.c": "28c5fc96f692635fae5a93689051695ceb37ef98fb9a90eea744fd9c04335dab",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/keccakf1600.h": "387c56c7b4f3a3be5fcc86d1db886c5b6de9b76b44a86b82391e179bb706a2c2",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/auto.h": "4a2ba8783f784da22a5bfb3d177b4db885061d3661de93613f0f2eb32853c429",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/fips202_native_aarch64.h": "76f1cd9df93bd940b50f1e8863a72ee58c261be7dd37ae3d696134cde0af6035",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/keccak_f1600_x1_scalar_aarch64_asm.S": "08b8a3d3641b0fddf13d311bb5499047525f79637249699ecc0385c59c689bcb",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/keccak_f1600_x1_v84a_aarch64_asm.S": "c60e00d2fc636d53fa02e1ab049cba522d0bab64f80a9f909ab23232d75f6614",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/keccak_f1600_x2_v84a_aarch64_asm.S": "c01c32bde3cbe1dfc8e426e22abe433038e8bd836d9c802195d99fff5dcff17a",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/keccak_f1600_x4_v8a_scalar_hybrid_aarch64_asm.S": "510cdc8773d280ec0b8339b15aad288656e85b57747fbb833fcddce47b211f8f",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/keccak_f1600_x4_v8a_v84a_scalar_hybrid_aarch64_asm.S": "faa96c4a2a3ea93ee3e34a4899136ddb8ef0c1dc01743e73e8cd77e6e0217877",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/keccakf1600_round_constants.c": "e5ddd2b144d4006bc515a7259dc85be96f2029bcff1ab8802e8aa683767adeb9",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/x1_scalar.h": "ee8a6d7b4cc2a4a2f1689046b62c93544eb47ff38c778d241758d3cc93ff7fb1",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/x1_v84a.h": "c76cf7696c9a4d71ad2644698c6c765ccaa00a61796ce31d52259709b39309e8",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/x2_v84a.h": "8929527bca6c792e597c728d8c64e5d32c83296a7cdc3c2e38a6eba9117b8f2a",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/x4_v8a_scalar.h": "f0312e005f0d5cd86d20ac3d2aa32c01821ca393a259e6e8237a30c794a9a54e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/x4_v8a_v84a_scalar.h": "b92b43ff80e8ad8cea89c4cfbf0a2aa823719dbbad86498a002da54fd618add5",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/api.h": "aae13759c11d342a2431f8b03f4d3026fb3e4b07357dc9589be60ddc222e5fac",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/mve.h": "2526d12b163b907e25ae0f043a6bfd0077dfe37191bb82612dbc8339726bceb3",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/src/fips202_native_armv81m.h": "ca26af0242b3909d82a41581384bf8bd660f5fe84b09a80e4b94addb735f054c",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/src/keccak_f1600_x4_mve.S": "8f4d36e09d9b3b7c125b61ae47f65025c44701a7f1ba9389f3582275241d84d6",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/src/keccak_f1600_x4_mve.c": "cc2f5a32ae2c5256088e17e04f89529ca3985baa6813ef4d2f0a971d8698a666",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/src/keccak_f1600_x4_state_extract_bytes_mve.S": "097d1d30e6e34fd660557bf5de3663243530efdf13e53b02ac36f87f7ccec973",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/src/keccak_f1600_x4_state_xor_bytes_mve.S": "53082d76147b94fc7fd61e25c1e61301a8067b44f89de1733bf0a513fe75059c",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/src/keccakf1600_round_constants.c": "a01c0948612bf393e6ba1e1db603474d929245be4a273a7b874b491f0e23e22b",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/auto.h": "61635e316529b3a0d3d2fdb146925eb37f57a09d241daf234fca73e529355d3e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/auto.h": "92e7849a71de906252146b43df8eefd2cd5be0d717df47d11acc090107686a55",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/keccak_f1600_x1_avx512.h": "ac8f85101c5c2d56f6e91e9cb6e4b88f5a3d5a968dbcfb64005d4c91b0efdcae",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/keccak_f1600_x4_avx2.h": "d574048906d70e3cb0c8921dd48bbe18cd384fd8ca476174e1eccf0fd18ba4a7",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/keccak_f1600_x4_avx512.h": "dde86f1a158e1b33571bd268b5a5440c4fd48560cde1e92e9663450ea0dabc87",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/src/fips202_native_x86_64.h": "16ba57687e57f2e2ee80566bf1c285b1bb0cb664153db4ecba1a44c34e202abf",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/src/keccak_f1600_x1_avx512_asm.S": "f16ab76dd74f3dad0a3b458818d72285305fbc3a47b72fe827666e9380170882",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/src/keccak_f1600_x4_avx2_asm.S": "042e6ad7d3e23fd16a94512d632cda18534c629208592346e23f1be7a3cd5b64",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/src/keccak_f1600_x4_avx512_asm.S": "d5183066f18a602578eaab327ff24999d16353c3db7106b01852ffac55ca74ed",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/src/keccakf1600_constants.c": "4e66cd6d7a0ced81f9f43699232f8e1f16a2a3104fea9bd660e3381a879f5b94",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/indcpa.c": "070dfc3b25d168229e0071bb7f3a0487cf5c54ed4841c3bf6bf38ededdc3eefa",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/indcpa.h": "ac6f47c959fdc97aa1882bca5f78ecfcee595ff21769f937866f2c1d1bf29109",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/kem.c": "3c803005468e55f4892b2238155b07646c5c43c5f49fb1c264255eb0f438d238",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/kem.h": "2a5e62dfa5832bf8bea323e23e83ed5f64bb94b7a250d6795d7ceb1c1bf8c322",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/meta.h": "0450be99712b6addb005007099c43317efb2e50c86af9e68c5f40b8524f953c8",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/aarch64_zetas.c": "539342d2158c33cb852b80a2dca9323c76b78e1bfce4512461d07eb41dce83a8",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/arith_native_aarch64.h": "673f27e6f9b9a94dc8383230287356d699e7ccff0b1e532159286bdc4427f7d2",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/compress_d5_table.c": "c05b362ba925283f3737343497bdea63af0282b13064acdee2c2a418d5a97794",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/decompress_d10_table.c": "8cf11ec9e501f837d5bd2c5c84638ce5917cc196f40f08ef2e6f1f130b107ace",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/decompress_d11_table.c": "6815f6f497a558ceaee7a76b0e6e6dbc7e69cebecaf07bf2b2f625ae69eb778e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/decompress_d4_table.c": "97ec45642dd186c1de35d95c5b32014110c65019c3f1de230faf69c173002e94",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/decompress_d5_table.c": "3e9b85f0cdc94da61b8759008c0652ebbb3539b736a54b43c0ef015e62d27dcb",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_intt_aarch64_asm.S": "937ea72407b2d577f9894a206bdf77539e002fab8c75bf463e9fb4143205710a",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_ntt_aarch64_asm.S": "ed9e59c0183ec9719606b4964ebe27b0cbdbccc43bfbc61a7496b935e25b0a7e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_compress_d10_aarch64_asm.S": "e78840070888c990d1e684bbb0906be0914e56a0873bc694e79cd8641c152e5c",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_compress_d11_aarch64_asm.S": "bb1ffc6a3eb5814407565a74f46aa59d34ae5c452a916e90d01d130c203a394d",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_compress_d4_aarch64_asm.S": "f738024119b33e1734948f44dc57d5a0a6e728d1e01d69ba5cbbf749351f86b3",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_compress_d5_aarch64_asm.S": "e4a510827150f95a90c89c3c80cccd8d9a3090e1a91e22f23620da8ecd788e1e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_decompress_d10_aarch64_asm.S": "370773d958bf040541d5f02be367e4e6bddc28ec9d011743e14f5759d28ee2a5",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_decompress_d11_aarch64_asm.S": "697b58a5667d77f2abe0ccc2ff729f69913b02755550c219c10e7b20243da19a",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_decompress_d4_aarch64_asm.S": "5d2edf714156c408bc731ffea1d32597f1108fa10db3cbe39d5637480b5a1cf6",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_decompress_d5_aarch64_asm.S": "9e7f5a11b56e301bb762df09617be601555e46acba6fcd76c345dbddc6cba319",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_frombytes_aarch64_asm.S": "1f169ba9b3fa765a5c289001baea0590c924bbb5d154b2d091d2b90b812f11e5",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_mulcache_compute_aarch64_asm.S": "5d601667cdf30e50644ea2e4fbfd4e12a2d8f861b472a3159e364053aa887d7e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_reduce_aarch64_asm.S": "966ce727073052bdad8f2756df93d6b5086e32622b8f6c87d8e57ba6f44b7d5c",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_tobytes_aarch64_asm.S": "32917f1860ced44084a9ccc32900ef15cd77b5d6536f2c76751487b2a345f1d3",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_tomont_aarch64_asm.S": "3d57fd69ec15859c4395e4142db07706bdc050f1b82f30ac644628df45c0527d",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k2_aarch64_asm.S": "359fb504426df1a10cd8db72eb798736842b09cedb0a9dc4c9b68728587e5747",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k3_aarch64_asm.S": "63809039452ec843d4d06f8b785f7148a8ee5c13b54ebe7a379d2833f44d8b80",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k4_aarch64_asm.S": "2b76d11a416a8043c414905d4aa470d42cf606cc37edbef8731fb652072d781a",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_rej_uniform_aarch64_asm.S": "6a05d2cbc0790c0824f7fd4cb4b7c25a30f799a64553925a29c6b4d0d885fded",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/rej_uniform_table.c": "0f4e7024475acf7cc84adc8c013356fd650e312b9ea8855da32fa1531f4af7f7",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/api.h": "9df7a96b91dd3bae826e0c14e003b82e6317e8b389916e003214bef3b454f4c7",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/meta.h": "7b744b5383d9a44d097f6129b7512bf9d6c90c0fb8bcd04d17cc892de4828c4a",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/meta.h": "8234bf791b3753228ae4164f1870a92c3efd58e9558d20d05bb6ba2e5c0fd052",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/arith_native_ppc64le.h": "b94d43b490221dacf65e96a132350e3f6edfcd759411dbad78967c0344e8f8e3",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/consts.c": "596f705bd3f3389e8d56a370b26d1fd40450b16864a711fa3ea0c033728ad50d",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/consts.h": "6da9424313bb9fbb1c0f366df9c058e6464023732c09185be5f829791b6cf12e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/mlkem_intt_ppc_asm.S": "8112f99ab7d91e23fcc06e219c2e688f12025e5cdf480a28222911a494e73a28",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/mlkem_ntt_ppc_asm.S": "43636938304c4fc782ecc615782324326d32b5faa0299215a2ff48f79697b6f2",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/mlkem_poly_tomont_ppc_asm.S": "2fe98b3eef95883cc9e248d213f5b9bc3182368cc62faed786549718d4f6c08b",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/mlkem_reduce_ppc_asm.S": "43f22fdb5587bea7db703489a1afd4985f227c2fdcde878ad9f748455cc6c37f",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/meta.h": "d644fbf0dc4361005be16f1cfeb41fb97e2cbf24dd9b449e45569897901fe54e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/arith_native_riscv64.h": "4ca2e31574725008a9753ebc35ed1ba2702eb55c6028923a6a33a0beb84a738d",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/rv64v_debug.c": "f217662fae7bc0b6639ab79237469d078dde794ed1c97c1eb1601bff7a191e7c",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/rv64v_debug.h": "a29c72e56ab022a44003ee3f3b618cbd223ad4ade40815cc2f897eefbbd3f593",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/rv64v_izetas.inc": "d29ca53fe5a70fcc2dcb3227bff3d92c37e0c35f14f995635026effc7f612422",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/rv64v_poly.c": "1773281af5e6f0b033be17a4dbc298ce1a2e643339718c61e03780b9cc6e0622",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/rv64v_zetas.inc": "34ceb2ecb5cdc4f03b830029a31b06ba44efa6bc0e8e615d45277765c57388e4",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/rv64v_zetas_basemul.inc": "093d13133e258b9c362e2db0fea19b1d201877a9e1e7e014174a693d9862f5df",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/meta.h": "6372d96c52745fe35ce3dddb9803c13c7d0930a41b4de1beebde9eae4b6334c7",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/arith_native_x86_64.h": "ef1d20d619a9a5a5c38c96dbb53016d42d2d53c906b1184b2a21999c63bf07a7",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/compress_consts.c": "d6cf85fb275e35f5bb84f1d17ea3fcd216741160f84a0963deaf2b82ffbba641",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/compress_consts.h": "b801a347a9eaa4f3e75ee162374d83ef8fac5e405361cf8379625ab718c811e4",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/consts.c": "92b37dd2361425c2816f624a982b64bbb4b4a7563f02604470c7541a83acf435",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/consts.h": "f0046a67ebd4195f6180b179c0fe329c1bbfddc37203825a5ebf0dffa7991e15",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_intt_avx2_asm.S": "26e0115805c0ec5d7fb0ac3fa54a57723956f0fe7b4eb28fb842f08f7df038c9",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_ntt_avx2_asm.S": "15792b0f45b52880e8a7d9f2c3d7e9e20dd1df46b8c6977d7db0657ddfafb05b",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_nttfrombytes_avx2_asm.S": "8b23017d4e6fc8d84407ea2d54c10018311daf7e8899686cb74d12a3b74b3836",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_ntttobytes_avx2_asm.S": "9aef928578926850197dcfb990993eadf54d5ed971a1d15a482da5fc05f97bcb",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_nttunpack_avx2_asm.S": "3b74029cb49e32e9d58e6265868f2545712facfd4a06cddac9f3ed0459d6d803",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_compress_d10_avx2_asm.S": "37b505c16048520c5b3459eabcabbbeb2a9a3ad883a7fec148309033650503e2",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_compress_d11_avx2_asm.S": "4b9bd7cfd332df4f43e5ce52849f9ed982c2fe541d4cef779c09a2dff1e2a1bb",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_compress_d4_avx2_asm.S": "fde29d1950d916e485f398fa3a4682505f013bc60274e05991e7a90175386d81",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_compress_d5_avx2_asm.S": "ad44141b6aee6d8d9aba66f97e53bfeb271e0da03e2692e1aed0a7b37ff0888d",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_decompress_d10_avx2_asm.S": "9ada3438e3eb515d2e2916bb962e4ebec0d5712f1e07ad8cda0f106b522fa3bc",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_decompress_d11_avx2_asm.S": "1994006e3588f8e31b04583d15d139e9b6584751a46e4416eef7e38e0791455b",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_decompress_d4_avx2_asm.S": "77799d88abce8bbc0aa1555b228524ba845fe69d527d9b1b995ddfc27e145e40",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_decompress_d5_avx2_asm.S": "0b10e30f42f7ae441b956d7a59f57daf0a876e844fb4af4067561a468bf64a37",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_mulcache_compute_avx2_asm.S": "95176eebeec7abf60302758c9e3d112245b12f8bf8e163215b5afdb1f7a2d7d1",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k2_avx2_asm.S": "7ea353706705e5bc6ee3ab0f99a1d7eebcc175617fd87da4959b79c8a7f01b13",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k3_avx2_asm.S": "ff8fb86b23c2e4e653b975d371be87abedf70d8a9cee36219d4f5b4ff0273071",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k4_avx2_asm.S": "e8208ceca3e049cdd2e2c02e0112871c31033cab382474124f7b8576193523c3",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_reduce_avx2_asm.S": "ac1dc2a1738213475d270df1a602b2899aa153fcda8fdd0ba43f9c97713e1e76",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_rej_uniform_avx2_asm.S": "cb4ce3b030b48323232d06b301b1464074a235aa2a7be1037c56592e0a175ac3",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_tomont_avx2_asm.S": "22281632c15d65bbef6cb5aef4f378c13bf2833ed43b5a52374b6ff999f27efc",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/rej_uniform_table.c": "be662d58c00fdfc8dfa14bdaf580f7af0c21ffb3211eba5e6a89654ab34afa22",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/params.h": "450fe3e0e50496921920473ae4321660f178c23d51f1453f3c537ee63c4158cb",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/poly.c": "f0e0643a2c3743181b7927a9d47af0930ce7870a9d79671f64e6089fe028982e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/poly.h": "86224c6d1e7ec5a4c0dcd829ae90c0cb43b4855d84dd719973d47e71b8e962d4",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/poly_k.c": "5658b2be341bc2755cb81fc984587092156c864241e2d7c26448b635ac0e1ca5",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/poly_k.h": "9f083dd7d3c0e34d3b3389749b2a5339809021b799f7c5c98071024de0f1a68e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/randombytes.h": "137eb6e5854b8e58c2caec6eea86530c8e7495706f6f5b3e007e25a9875e164f",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/sampling.c": "9263037c401d0cc4130a6f0dba76299d170b498c330f5d5c32b5ae5921bacd5f",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/sampling.h": "d25df90afc96a02a794dcb737236b2cb42cbd2db411ccaf274cf5ea3bf5e3c87",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/symmetric.h": "168d0ec3bf50bd45cb0a103d7984e9ccf52f78697718b7e85efdf1beda7abc95",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/sys.h": "1e5fcbfc8e7b778ae7247f0e954ef68f8a04a3a5a93f21e2ed431d423f3b22db",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/verify.c": "f8f89f1b8c8e5811ce134c0d90fb7828027336afeed231dc3ccb7ee6b73b9335",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/verify.h": "b11810adac3ded928115f9f78b6784bdacc3827e29809631262b9a8c4d4f9d1a",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/zetas.inc": "303d1abccc4757d49a5c8df5f88080fefef617b7360056db5311bd94354096d4",
+      "research/mlkem-forward-ntt/config.h": "5eb67b8f65b9c2ac3af64f7c3e3c90fd4bb59ad949236e908585340f2c070285",
+      "research/mlkem-forward-ntt/fixture.c": "0f446224efe93b701cf19ba7c5c76125e259d973e710e360e359edd00ddf6b51",
+      "research/mlkem-forward-ntt/keccak_avx512.h": "fb8eb80d13817bb5d41aeee11f40f37deca517b036bf6850705024752163b450",
+      "research/mlkem-forward-ntt/keccak_sse2.h": "a486f66fd2816881a5ad2955a459e304924d26846eb00e57adafe925e79dec64",
+      "research/mlkem-forward-ntt/montgomery_twiddles.h": "598e7efd823eaae3a20abe7fb60b8642cd6c8df038ff31fb820283477c3cb1a1",
+      "research/mlkem-forward-ntt/profile.h": "52ab2ae47ee9eb796f63c9173f05af2551025a3623e9d41bd77be01bf2b9fc84",
+      "research/mlkem-forward-ntt/twiddles.h": "8e0d3ffeac4edc053a49089b83685c27bbab66f856e7734af483e2dee2383cb9",
+      "research/mlkem-forward-ntt/verify.py": "3c21e5196c5dbe24f4b8be62f9cab72e54e23d849be6703300844715258309a6"
+    },
+    "input_manifest_sha256": "8049e785f015ed229a2aaf4c899041c8b74828cdffcb36570d9a489ef45100c0"
+  },
+  "comparison_input_sha256": {
+    "research/mlkem-backend-comparison/compare.py": "1326ec1fbe7fc9d2c4cdb1c6ef993f51f6d19e9070bf6f52350e34e580b50b7d",
+    "research/mlkem-backend-comparison/upstream_config.h": "df5cf2a7c0c86cbabbe50f7b0a65dcc7ca743695969baa4e01cbb6d111c372e6",
+    "research/mlkem-backend-comparison/upstream_fips512.h": "f2fdcd5e0c750f35dc8684cc57fd321dabf535fd84b84c7f2c98e733ea59257e"
+  },
+  "generated_fixture_sha256": {
+    "upstream-avx512-x4": "34a6cce27f81f4c570bce3a8bfd86ebf8c197945f84f4510c14e6407d23bdc6c",
+    "upstream-avx512-x1-x4": "34a6cce27f81f4c570bce3a8bfd86ebf8c197945f84f4510c14e6407d23bdc6c",
+    "research-scheduled-upstream-x1": "34a6cce27f81f4c570bce3a8bfd86ebf8c197945f84f4510c14e6407d23bdc6c"
+  },
+  "unchanged_upstream_x4_assembly_sha256": "d5183066f18a602578eaab327ff24999d16353c3db7106b01852ffac55ca74ed",
+  "unchanged_upstream_x1_assembly_sha256": "f16ab76dd74f3dad0a3b458818d72285305fbc3a47b72fe827666e9380170882",
+  "backend_order": [
+    "upstream-avx2",
+    "upstream-arith-keccak-avx512",
+    "upstream-avx512-x4",
+    "upstream-avx512-x1-x4",
+    "research-transpose",
+    "research-inplace",
+    "research-transpose-inplace",
+    "research-scheduled-upstream-x1"
+  ],
+  "c_flags": [
+    "-std=c99",
+    "-O3",
+    "-march=x86-64",
+    "-msse2",
+    "-fPIC",
+    "-shared",
+    "-pedantic-errors",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wconversion",
+    "-Wsign-conversion",
+    "-Wshadow",
+    "-Wmissing-prototypes",
+    "-Wstrict-prototypes"
+  ],
+  "candidate_function_isa": "avx512f,avx512vl",
+  "upstream_permutation_isa": "avx512f,avx512vl,avx512dq",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "cpu_affinity": [
+    8
+  ],
+  "reported_cpu": "AMD EPYC 9V74 80-Core Processor",
+  "library_sha256": {
+    "upstream-avx2": "48a8ecd39c6196eb98072ba489309c4f08e010e6b9aba578bb44b9f35103dcb4",
+    "upstream-arith-keccak-avx512": "80f3335b872cf148f29e0492704537db2805bd559e5819adac1dae73d69a21fb",
+    "upstream-avx512-x4": "a1debd5f454e49a619c6ebc3467504518f2c2b6e71f6387b84e1001f912ddde5",
+    "upstream-avx512-x1-x4": "f782b756dfe39c37f5cd30a8cbd2c5a2820bfce565cc2ecad902977dc482fe7a",
+    "research-transpose": "1f29adfd771df5b6e93216202316dab1e1743552620c651ec1c95e9ee6a1171d",
+    "research-inplace": "889243d7b9acd1b5cc50b9da683140d0c414031fe54601a333b1bec42b9d2d68",
+    "research-transpose-inplace": "56e08f9d3f1a460926ebc7608cd2090b73918fac75ba3417d4f15dd42c97281d",
+    "research-scheduled-upstream-x1": "e3d44c3ce3fed7a9f9889ff09b1fdf96175a75fb2c113d5d9828ebd7bdb4b871"
+  },
+  "schedule_build_defines": {
+    "research-transpose": [
+      "-DQPN_TEST_KECCAK_TRANSPOSE"
+    ],
+    "research-inplace": [
+      "-DQPN_TEST_KECCAK_INPLACE"
+    ],
+    "research-transpose-inplace": [
+      "-DQPN_TEST_KECCAK_TRANSPOSE",
+      "-DQPN_TEST_KECCAK_INPLACE"
+    ]
+  },
+  "shake_boundary_cases_per_backend": {
+    "upstream-avx2": 154,
+    "upstream-arith-keccak-avx512": 154,
+    "upstream-avx512-x4": 154,
+    "upstream-avx512-x1-x4": 154,
+    "research-transpose": 154,
+    "research-inplace": 154,
+    "research-transpose-inplace": 154,
+    "research-scheduled-upstream-x1": 154
+  },
+  "upstream_keccak_four_state_cases": {
+    "upstream-avx512-x4": 1634,
+    "upstream-avx512-x1-x4": 1634
+  },
+  "acvp_cases_per_backend": 180,
+  "vector_sha256": {
+    "512": "20634cf6052956dd5a60dcbd3e624a5b85ce53c70de73d14716165d14afc96d7",
+    "768": "5a2e60c889762c0c9bc549217469e470ec451767c126d04c2300159aa7cc1b8d",
+    "1024": "d0286b8e7d1b3a9fa80820c37644ccb23b0b6cc9f113bbd6abb87257a0f76aad"
+  },
+  "mixed_build_defines": [
+    "QPN_TEST_UPSTREAM_AVX2",
+    "QPN_COMPARE_UPSTREAM_X1",
+    "QPN_COMPARE_RESEARCH_X4",
+    "QPN_TEST_KECCAK_TRANSPOSE",
+    "QPN_TEST_KECCAK_INPLACE"
+  ],
+  "research_keccak_four_state_cases": {
+    "upstream-arith-keccak-avx512": 1634,
+    "research-transpose": 1634,
+    "research-inplace": 1634,
+    "research-transpose-inplace": 1634,
+    "research-scheduled-upstream-x1": 1634
+  },
+  "benchmark": {
+    "pairs": 31,
+    "calls_per_batch": 512,
+    "operations": {
+      "512-keyGen": {
+        "unit": "ns/call",
+        "batches_in_backend_order": [
+          [
+            8663.11328125,
+            7259.244140625,
+            10132.837890625,
+            6286.65625,
+            6279.94921875,
+            6905.8515625,
+            6573.369140625,
+            6174.421875
+          ],
+          [
+            7481.5859375,
+            7318.5703125,
+            6569.30078125,
+            6600.24609375,
+            7586.330078125,
+            7978.529296875,
+            6875.103515625,
+            5979.09375
+          ],
+          [
+            7912.962890625,
+            7108.787109375,
+            7685.458984375,
+            6096.416015625,
+            8340.390625,
+            9372.458984375,
+            7854.361328125,
+            6711.38671875
+          ],
+          [
+            6889.75390625,
+            6566.2890625,
+            7537.603515625,
+            7936.1015625,
+            6507.314453125,
+            6543.3828125,
+            6048.630859375,
+            5933.1875
+          ],
+          [
+            7008.345703125,
+            7154.990234375,
+            8185.376953125,
+            6970.986328125,
+            6881.63671875,
+            6917.158203125,
+            8325.505859375,
+            6555.43359375
+          ],
+          [
+            8087.302734375,
+            6476.666015625,
+            6764.744140625,
+            6308.78125,
+            8413.544921875,
+            6744.755859375,
+            7481.564453125,
+            6412.78125
+          ],
+          [
+            7416.234375,
+            6772.921875,
+            6679.365234375,
+            7932.58203125,
+            7113.05078125,
+            7126.314453125,
+            6792.228515625,
+            7887.125
+          ],
+          [
+            7732.951171875,
+            7718.361328125,
+            6109.109375,
+            5879.513671875,
+            8584.71484375,
+            7339.890625,
+            6348.701171875,
+            7287.607421875
+          ],
+          [
+            7165.6875,
+            6462.775390625,
+            7380.1640625,
+            7132.92578125,
+            6308.759765625,
+            6755.296875,
+            7918.595703125,
+            6229.033203125
+          ],
+          [
+            7961.16015625,
+            7775.181640625,
+            6623.130859375,
+            7609.408203125,
+            6183.458984375,
+            6585.3203125,
+            9583.74609375,
+            7151.80078125
+          ],
+          [
+            8607.208984375,
+            6626.689453125,
+            6466.1015625,
+            8051.44921875,
+            6273.845703125,
+            6390.109375,
+            7252.515625,
+            6074.5078125
+          ],
+          [
+            6996.787109375,
+            6906.029296875,
+            6297.552734375,
+            7081.32421875,
+            11944.9453125,
+            7316.966796875,
+            15548.662109375,
+            6361.708984375
+          ],
+          [
+            7011.671875,
+            6298.412109375,
+            6499.001953125,
+            7163.087890625,
+            6336.203125,
+            6390.5,
+            6734.25,
+            6501.974609375
+          ],
+          [
+            7473.798828125,
+            6925.939453125,
+            6691.041015625,
+            6519.65625,
+            7224.134765625,
+            7456.17578125,
+            6108.26953125,
+            6048.630859375
+          ],
+          [
+            7019.125,
+            6476.6640625,
+            7199.9765625,
+            6003.564453125,
+            6637.583984375,
+            6776.833984375,
+            7564.65625,
+            6040.826171875
+          ],
+          [
+            7068.90625,
+            6591.521484375,
+            6539.568359375,
+            6371.546875,
+            7293.630859375,
+            6396.095703125,
+            6569.515625,
+            7101.66796875
+          ],
+          [
+            7362.875,
+            7603.462890625,
+            6561.26171875,
+            6898.0078125,
+            6863.955078125,
+            7396.802734375,
+            6944.111328125,
+            6556.685546875
+          ],
+          [
+            8424.98828125,
+            7986.41015625,
+            10511.8359375,
+            8806.505859375,
+            6793.8125,
+            11041.1328125,
+            11383.982421875,
+            6438.873046875
+          ],
+          [
+            6967.818359375,
+            8288.69140625,
+            7518.201171875,
+            7711.689453125,
+            6904.091796875,
+            7362.541015625,
+            9375.66796875,
+            7788.4921875
+          ],
+          [
+            8210.9609375,
+            8257.923828125,
+            6587.8046875,
+            11075.91015625,
+            7630.1640625,
+            7617.21484375,
+            6788.4140625,
+            7991.26171875
+          ],
+          [
+            8396.8984375,
+            7570.26953125,
+            6722.02734375,
+            6051.330078125,
+            7374.591796875,
+            9014.9609375,
+            7593.447265625,
+            6886.251953125
+          ],
+          [
+            7690.740234375,
+            7752.84375,
+            6817.048828125,
+            6924.00390625,
+            8341.623046875,
+            7849.8828125,
+            7942.302734375,
+            7595.072265625
+          ],
+          [
+            8585.517578125,
+            10744.189453125,
+            6673.0859375,
+            6715.2578125,
+            8357.26953125,
+            7027.80859375,
+            6478.796875,
+            6526.501953125
+          ],
+          [
+            7892.326171875,
+            9798.51953125,
+            7058.126953125,
+            6736.990234375,
+            7132.357421875,
+            7861.107421875,
+            6887.642578125,
+            6354.19921875
+          ],
+          [
+            9002.3828125,
+            11281.9375,
+            7608.509765625,
+            13052.322265625,
+            12422.6640625,
+            7423.431640625,
+            10300.46875,
+            14133.986328125
+          ],
+          [
+            15967.951171875,
+            7492.771484375,
+            7594.171875,
+            8553.517578125,
+            13769.845703125,
+            6835.064453125,
+            10710.0390625,
+            6079.33984375
+          ],
+          [
+            12086.423828125,
+            8589.37109375,
+            42703.76171875,
+            7905.314453125,
+            7734.966796875,
+            7915.95703125,
+            33187.611328125,
+            7772.677734375
+          ],
+          [
+            7289.603515625,
+            6970.224609375,
+            7626.58203125,
+            5990.751953125,
+            6347.625,
+            7025.326171875,
+            6943.544921875,
+            6128.75
+          ],
+          [
+            7708.953125,
+            6980.494140625,
+            6091.9765625,
+            6154.998046875,
+            6264.203125,
+            8705.8515625,
+            6312.6328125,
+            6049.470703125
+          ],
+          [
+            7585.623046875,
+            6987.80859375,
+            9888.552734375,
+            7252.14453125,
+            7554.623046875,
+            7251.322265625,
+            6569.41796875,
+            7372.41796875
+          ],
+          [
+            9140.28125,
+            7403.6171875,
+            7423.236328125,
+            7673.822265625,
+            7309.046875,
+            6822.95703125,
+            7571.0546875,
+            6849.8125
+          ]
+        ],
+        "median_upstream_avx2_over_candidate": 1.0724240627534365,
+        "median_upstream_avx512_over_candidate": 0.9861866647288029,
+        "candidate_wins_over_upstream_avx512": 14,
+        "median_upstream_avx512_x1_x4_over_candidate": 0.9666276428141146,
+        "candidate_wins_over_upstream_avx512_x1_x4": 12,
+        "scheduled_comparisons": {
+          "upstream-avx2": {
+            "median_baseline_over_scheduled": 1.080964119876958,
+            "scheduled_wins": 21
+          },
+          "upstream-arith-keccak-avx512": {
+            "median_baseline_over_scheduled": 0.9969476663807327,
+            "scheduled_wins": 14
+          },
+          "upstream-avx512-x4": {
+            "median_baseline_over_scheduled": 0.9650452898887029,
+            "scheduled_wins": 8
+          },
+          "upstream-avx512-x1-x4": {
+            "median_baseline_over_scheduled": 0.9563826578895371,
+            "scheduled_wins": 10
+          },
+          "research-transpose": {
+            "median_baseline_over_scheduled": 0.9923281317101001,
+            "scheduled_wins": 15
+          },
+          "research-inplace": {
+            "median_baseline_over_scheduled": 0.9883635861077168,
+            "scheduled_wins": 15
+          },
+          "research-scheduled-upstream-x1": {
+            "median_baseline_over_scheduled": 0.9068676863403762,
+            "scheduled_wins": 7
+          }
+        },
+        "single_state_comparisons": {
+          "upstream-avx2": {
+            "median_baseline_over_mixed": 1.161947852874791,
+            "mixed_wins": 27
+          },
+          "upstream-arith-keccak-avx512": {
+            "median_baseline_over_mixed": 1.0871641812240251,
+            "mixed_wins": 26
+          },
+          "upstream-avx512-x4": {
+            "median_baseline_over_mixed": 1.0644650994100602,
+            "mixed_wins": 20
+          },
+          "upstream-avx512-x1-x4": {
+            "median_baseline_over_mixed": 1.028921443788831,
+            "mixed_wins": 20
+          },
+          "research-transpose": {
+            "median_baseline_over_mixed": 1.049760724494411,
+            "mixed_wins": 24
+          },
+          "research-inplace": {
+            "median_baseline_over_mixed": 1.0768109232519214,
+            "mixed_wins": 22
+          },
+          "research-transpose-inplace": {
+            "median_baseline_over_mixed": 1.1026966944157588,
+            "mixed_wins": 24
+          }
+        }
+      },
+      "512-encap": {
+        "unit": "ns/call",
+        "batches_in_backend_order": [
+          [
+            8284.041015625,
+            7309.41796875,
+            7253.318359375,
+            6912.71875,
+            7714.876953125,
+            10440.892578125,
+            7134.90234375,
+            7675.662109375
+          ],
+          [
+            8353.30078125,
+            8044.505859375,
+            7110.53125,
+            6994.150390625,
+            7232.310546875,
+            7684.365234375,
+            7499.9921875,
+            7122.6953125
+          ],
+          [
+            7679.9453125,
+            8039.517578125,
+            7873.6484375,
+            7173.140625,
+            7791.125,
+            8357.134765625,
+            7166.021484375,
+            6846.275390625
+          ],
+          [
+            8194.55078125,
+            7530.720703125,
+            7407.609375,
+            6494.701171875,
+            8730.654296875,
+            7250.9140625,
+            7447.70703125,
+            7065.384765625
+          ],
+          [
+            8517.41015625,
+            8070.580078125,
+            9699.7421875,
+            7151.078125,
+            8340.921875,
+            7099.263671875,
+            8539.650390625,
+            7035.869140625
+          ],
+          [
+            9804.623046875,
+            7341.2421875,
+            6845.197265625,
+            6834.890625,
+            7866.56640625,
+            8016.533203125,
+            7851.83984375,
+            6854.978515625
+          ],
+          [
+            8545.75390625,
+            6993.013671875,
+            7722.83984375,
+            6359.638671875,
+            7086.43359375,
+            7244.30078125,
+            7190.4921875,
+            6793.5
+          ],
+          [
+            7904.826171875,
+            7538.19140625,
+            7277.416015625,
+            7300.185546875,
+            7125.671875,
+            7775.181640625,
+            8836.064453125,
+            6554.80859375
+          ],
+          [
+            7932.26953125,
+            7169.71875,
+            7618.759765625,
+            7083.537109375,
+            7100.06640625,
+            8129.162109375,
+            7267.65625,
+            6428.1171875
+          ],
+          [
+            7725.59765625,
+            7004.376953125,
+            7443.990234375,
+            6625.166015625,
+            7562.115234375,
+            7729.509765625,
+            6772.1796875,
+            7088.310546875
+          ],
+          [
+            7902.109375,
+            7004.337890625,
+            6750.78125,
+            6735.994140625,
+            6889.619140625,
+            7864.9453125,
+            6797.921875,
+            6450.357421875
+          ],
+          [
+            8168.263671875,
+            7470.123046875,
+            8795.458984375,
+            6683.669921875,
+            8961.8359375,
+            8031.146484375,
+            7660.697265625,
+            7090.59765625
+          ],
+          [
+            8374.408203125,
+            7310.21875,
+            6790.154296875,
+            6628.431640625,
+            7528.314453125,
+            7375.35546875,
+            7288.0390625,
+            6746.359375
+          ],
+          [
+            7995.78125,
+            7563.0546875,
+            7647.630859375,
+            6836.0625,
+            7235.912109375,
+            7320.60546875,
+            7627.875,
+            7631.259765625
+          ],
+          [
+            8874.20703125,
+            7106.65625,
+            7475.384765625,
+            7058.265625,
+            7231.060546875,
+            8818.224609375,
+            6875.478515625,
+            7345.330078125
+          ],
+          [
+            8461.1171875,
+            7852.052734375,
+            7284.14453125,
+            6989.630859375,
+            6879.271484375,
+            7451.150390625,
+            6783.505859375,
+            6541.60546875
+          ],
+          [
+            8287.130859375,
+            7844.720703125,
+            7668.150390625,
+            6648.267578125,
+            8181.271484375,
+            7538.42578125,
+            7054.158203125,
+            6359.24609375
+          ],
+          [
+            8552.521484375,
+            7022.70703125,
+            8665.0703125,
+            6675.19921875,
+            7097.7578125,
+            6977.951171875,
+            6909.609375,
+            6392.732421875
+          ],
+          [
+            7682.4296875,
+            7641.626953125,
+            6919.546875,
+            6494.73828125,
+            7518.10546875,
+            7551.31640625,
+            7177.525390625,
+            6810.33984375
+          ],
+          [
+            7639.92578125,
+            7429.7109375,
+            7035.28125,
+            7017.013671875,
+            6948.669921875,
+            7324.5390625,
+            6747.259765625,
+            7230.86328125
+          ],
+          [
+            7661.009765625,
+            6955.5546875,
+            7219.55859375,
+            7645.9296875,
+            6912.328125,
+            7198.62890625,
+            6865.34375,
+            6543.345703125
+          ],
+          [
+            12403.818359375,
+            8416.599609375,
+            6972.59375,
+            7293.84765625,
+            7574.4375,
+            7158.70703125,
+            7677.8515625,
+            10638.587890625
+          ],
+          [
+            8809.20703125,
+            7183.76171875,
+            8120.671875,
+            6597.33203125,
+            7221.474609375,
+            8029.09375,
+            9627.642578125,
+            6407.736328125
+          ],
+          [
+            8826.8125,
+            7001.521484375,
+            7942.939453125,
+            6571.62890625,
+            6930.6171875,
+            7680.609375,
+            7302.337890625,
+            8686.78125
+          ],
+          [
+            8984.154296875,
+            10053.056640625,
+            8829.044921875,
+            8737.1875,
+            7367.412109375,
+            8811.595703125,
+            7117.650390625,
+            7211.16796875
+          ],
+          [
+            7829.560546875,
+            8038.5,
+            7816.669921875,
+            8933.865234375,
+            8210.376953125,
+            11009.58203125,
+            8042.001953125,
+            7196.498046875
+          ],
+          [
+            9543.75,
+            8637.197265625,
+            7919.263671875,
+            7635.484375,
+            8708.375,
+            7936.53515625,
+            8085.3671875,
+            6893.7265625
+          ],
+          [
+            10528.1328125,
+            7711.3984375,
+            7722.212890625,
+            9538.234375,
+            8132.48828125,
+            8787.61328125,
+            8459.845703125,
+            7163.810546875
+          ],
+          [
+            9204.55859375,
+            8475.005859375,
+            8209.671875,
+            7730.8984375,
+            9096.33203125,
+            8396.431640625,
+            7623.904296875,
+            6583.853515625
+          ],
+          [
+            8751.337890625,
+            8092.134765625,
+            7774.8515625,
+            7720.58984375,
+            8156.60546875,
+            9620.71875,
+            8828.7890625,
+            6667.279296875
+          ],
+          [
+            9468.306640625,
+            9384.9609375,
+            9021.357421875,
+            6819.828125,
+            9392.607421875,
+            8234.55078125,
+            9688.689453125,
+            7483.326171875
+          ]
+        ],
+        "median_upstream_avx2_over_candidate": 1.0934577142329744,
+        "median_upstream_avx512_over_candidate": 0.977491829322915,
+        "candidate_wins_over_upstream_avx512": 12,
+        "median_upstream_avx512_x1_x4_over_candidate": 0.9121997749356275,
+        "candidate_wins_over_upstream_avx512_x1_x4": 3,
+        "scheduled_comparisons": {
+          "upstream-avx2": {
+            "median_baseline_over_scheduled": 1.1407845055425518,
+            "scheduled_wins": 25
+          },
+          "upstream-arith-keccak-avx512": {
+            "median_baseline_over_scheduled": 1.0131400467019587,
+            "scheduled_wins": 18
+          },
+          "upstream-avx512-x4": {
+            "median_baseline_over_scheduled": 1.0165967254938997,
+            "scheduled_wins": 17
+          },
+          "upstream-avx512-x1-x4": {
+            "median_baseline_over_scheduled": 0.9443583943601819,
+            "scheduled_wins": 9
+          },
+          "research-transpose": {
+            "median_baseline_over_scheduled": 1.0141174234953523,
+            "scheduled_wins": 19
+          },
+          "research-inplace": {
+            "median_baseline_over_scheduled": 1.0485460260092585,
+            "scheduled_wins": 23
+          },
+          "research-scheduled-upstream-x1": {
+            "median_baseline_over_scheduled": 0.9447892888069424,
+            "scheduled_wins": 8
+          }
+        },
+        "single_state_comparisons": {
+          "upstream-avx2": {
+            "median_baseline_over_mixed": 1.210569722945898,
+            "mixed_wins": 31
+          },
+          "upstream-arith-keccak-avx512": {
+            "median_baseline_over_mixed": 1.0985454368806864,
+            "mixed_wins": 25
+          },
+          "upstream-avx512-x4": {
+            "median_baseline_over_mixed": 1.103343598413584,
+            "mixed_wins": 25
+          },
+          "upstream-avx512-x1-x4": {
+            "median_baseline_over_mixed": 1.016374520627421,
+            "mixed_wins": 16
+          },
+          "research-transpose": {
+            "median_baseline_over_mixed": 1.1045328202878224,
+            "mixed_wins": 26
+          },
+          "research-inplace": {
+            "median_baseline_over_mixed": 1.139040014904598,
+            "mixed_wins": 28
+          },
+          "research-transpose-inplace": {
+            "median_baseline_over_mixed": 1.0584370630013984,
+            "mixed_wins": 23
+          }
+        }
+      },
+      "512-decap": {
+        "unit": "ns/call",
+        "batches_in_backend_order": [
+          [
+            10734.25390625,
+            11144.705078125,
+            11353.158203125,
+            9141.552734375,
+            10655.564453125,
+            11470.203125,
+            10780.732421875,
+            8994.228515625
+          ],
+          [
+            10534.25390625,
+            9708.85546875,
+            10002.27734375,
+            9532.11328125,
+            9590.125,
+            10343.71875,
+            9249.91796875,
+            8874.83203125
+          ],
+          [
+            12587.849609375,
+            11521.158203125,
+            11067.638671875,
+            9492.560546875,
+            11415.671875,
+            11938.85546875,
+            11437.16796875,
+            10719.234375
+          ],
+          [
+            10726.939453125,
+            10253.232421875,
+            9890.78515625,
+            8749.568359375,
+            12577.07421875,
+            11306.9375,
+            11455.712890625,
+            8850.458984375
+          ],
+          [
+            12160.970703125,
+            10422.46875,
+            10761.111328125,
+            13302.439453125,
+            11432.53125,
+            10073.884765625,
+            10591.0859375,
+            9292.16796875
+          ],
+          [
+            11295.513671875,
+            9678.71484375,
+            16521.93359375,
+            11843.05859375,
+            9748.953125,
+            9678.283203125,
+            9921.494140625,
+            8838.060546875
+          ],
+          [
+            11039.939453125,
+            10884.3984375,
+            19909.27734375,
+            9498.271484375,
+            12024.16796875,
+            11191.9453125,
+            10300.74609375,
+            13106.212890625
+          ],
+          [
+            9989.97265625,
+            9759.576171875,
+            11455.90625,
+            9845.46484375,
+            11174.69140625,
+            14168.677734375,
+            11799.98828125,
+            8846.29296875
+          ],
+          [
+            10112.869140625,
+            9591.92578125,
+            9533.302734375,
+            10043.236328125,
+            13484.91796875,
+            11515.935546875,
+            12477.767578125,
+            10604.04296875
+          ],
+          [
+            11386.978515625,
+            9217.95703125,
+            9186.171875,
+            9060.69140625,
+            9619.974609375,
+            9374.927734375,
+            9165.162109375,
+            8539.123046875
+          ],
+          [
+            10994.033203125,
+            9254.025390625,
+            9213.888671875,
+            8427.47265625,
+            9130.482421875,
+            9640.103515625,
+            9012.6328125,
+            8906.5390625
+          ],
+          [
+            9966.619140625,
+            9247.294921875,
+            9213.18359375,
+            8392.166015625,
+            9154.97265625,
+            9247.943359375,
+            9000.349609375,
+            8371.43359375
+          ],
+          [
+            9788.662109375,
+            9365.693359375,
+            9635.583984375,
+            8447.953125,
+            10161.5546875,
+            9794.74609375,
+            9229.025390625,
+            9382.45703125
+          ],
+          [
+            10271.013671875,
+            11277.087890625,
+            9723.1953125,
+            8601.96875,
+            9548.306640625,
+            10798.001953125,
+            12165.568359375,
+            9533.3046875
+          ],
+          [
+            10226.337890625,
+            9267.013671875,
+            9535.810546875,
+            9626.4296875,
+            11568.162109375,
+            10855.939453125,
+            9016.8203125,
+            8593.0703125
+          ],
+          [
+            10723.380859375,
+            10714.2265625,
+            9434.935546875,
+            9077.3203125,
+            9207.453125,
+            9407.669921875,
+            8994.091796875,
+            8945.71875
+          ],
+          [
+            9779.388671875,
+            9419.091796875,
+            9381.947265625,
+            8410.33984375,
+            9773.072265625,
+            9395.50390625,
+            9987.744140625,
+            8579.787109375
+          ],
+          [
+            10264.40234375,
+            10443.7109375,
+            14451.79296875,
+            10269.154296875,
+            9562.37109375,
+            9444.6015625,
+            9394.0546875,
+            9452.189453125
+          ],
+          [
+            10941.025390625,
+            11703.224609375,
+            12249.908203125,
+            13881.654296875,
+            9483.54296875,
+            9267.345703125,
+            9271.35546875,
+            8951.44921875
+          ],
+          [
+            11622.677734375,
+            9777.474609375,
+            9063.5078125,
+            8501.52734375,
+            10295.93359375,
+            9438.2421875,
+            9779.33203125,
+            9862.833984375
+          ],
+          [
+            13229.853515625,
+            15679.4140625,
+            10758.98046875,
+            81795.197265625,
+            18204.6328125,
+            11979.513671875,
+            10835.400390625,
+            38545.876953125
+          ],
+          [
+            12770.873046875,
+            45142.38671875,
+            12611.029296875,
+            10350.56640625,
+            15350.990234375,
+            10262.916015625,
+            11893.38671875,
+            37636.390625
+          ],
+          [
+            11233.33203125,
+            10325.21484375,
+            11007.12109375,
+            8619.337890625,
+            10228.939453125,
+            9928.693359375,
+            9328.822265625,
+            10843.578125
+          ],
+          [
+            10195.4140625,
+            9646.205078125,
+            9230.845703125,
+            9163.990234375,
+            10330.615234375,
+            9937.767578125,
+            9611.173828125,
+            8749.474609375
+          ],
+          [
+            10643.654296875,
+            9265.4296875,
+            9766.1875,
+            9117.828125,
+            10325.25390625,
+            10043.8828125,
+            9060.87109375,
+            8454.935546875
+          ],
+          [
+            10256.63671875,
+            9205.515625,
+            9744.005859375,
+            8619.201171875,
+            9904.126953125,
+            9394.505859375,
+            9106.033203125,
+            11281.099609375
+          ],
+          [
+            10662.783203125,
+            9286.7109375,
+            9593.548828125,
+            8878.296875,
+            9260.48046875,
+            9735.02734375,
+            9165.005859375,
+            8575.71875
+          ],
+          [
+            10224.96875,
+            10113.125,
+            9483.89453125,
+            9278.75,
+            10198.330078125,
+            10347.748046875,
+            10659.322265625,
+            8572.35546875
+          ],
+          [
+            10010.453125,
+            10467.396484375,
+            9110.6875,
+            8738.810546875,
+            10358.955078125,
+            10253.703125,
+            9460.052734375,
+            8474.083984375
+          ],
+          [
+            10450.654296875,
+            9790.5,
+            9621.265625,
+            9123.228515625,
+            9249.3515625,
+            10780.7890625,
+            9574.556640625,
+            8482.1640625
+          ],
+          [
+            10134.93359375,
+            9582.6171875,
+            9604.169921875,
+            8904.38671875,
+            9453.244140625,
+            9443.974609375,
+            9425.783203125,
+            8718.802734375
+          ]
+        ],
+        "median_upstream_avx2_over_candidate": 1.0569352382545192,
+        "median_upstream_avx512_over_candidate": 0.9965518220423197,
+        "candidate_wins_over_upstream_avx512": 15,
+        "median_upstream_avx512_x1_x4_over_candidate": 0.9292228359456209,
+        "candidate_wins_over_upstream_avx512_x1_x4": 7,
+        "scheduled_comparisons": {
+          "upstream-avx2": {
+            "median_baseline_over_scheduled": 1.1006089657657412,
+            "scheduled_wins": 24
+          },
+          "upstream-arith-keccak-avx512": {
+            "median_baseline_over_scheduled": 1.0166388278825471,
+            "scheduled_wins": 22
+          },
+          "upstream-avx512-x4": {
+            "median_baseline_over_scheduled": 1.0223304181543789,
+            "scheduled_wins": 20
+          },
+          "upstream-avx512-x1-x4": {
+            "median_baseline_over_scheduled": 0.9350733388984386,
+            "scheduled_wins": 9
+          },
+          "research-transpose": {
+            "median_baseline_over_scheduled": 1.0367794646827526,
+            "scheduled_wins": 23
+          },
+          "research-inplace": {
+            "median_baseline_over_scheduled": 1.0339806308615807,
+            "scheduled_wins": 21
+          },
+          "research-scheduled-upstream-x1": {
+            "median_baseline_over_scheduled": 0.9331261265494704,
+            "scheduled_wins": 8
+          }
+        },
+        "single_state_comparisons": {
+          "upstream-avx2": {
+            "median_baseline_over_mixed": 1.1813020904038531,
+            "mixed_wins": 26
+          },
+          "upstream-arith-keccak-avx512": {
+            "median_baseline_over_mixed": 1.0978234863873142,
+            "mixed_wins": 24
+          },
+          "upstream-avx512-x4": {
+            "median_baseline_over_mixed": 1.1005502809731942,
+            "mixed_wins": 26
+          },
+          "upstream-avx512-x1-x4": {
+            "median_baseline_over_mixed": 1.0212854895366896,
+            "mixed_wins": 19
+          },
+          "research-transpose": {
+            "median_baseline_over_mixed": 1.0842364976735133,
+            "mixed_wins": 26
+          },
+          "research-inplace": {
+            "median_baseline_over_mixed": 1.0950742467704915,
+            "mixed_wins": 24
+          },
+          "research-transpose-inplace": {
+            "median_baseline_over_mixed": 1.0716664891784962,
+            "mixed_wins": 23
+          }
+        }
+      },
+      "768-keyGen": {
+        "unit": "ns/call",
+        "batches_in_backend_order": [
+          [
+            11780.1171875,
+            9668.54296875,
+            9506.76171875,
+            9461.3046875,
+            9531.369140625,
+            9934.404296875,
+            9642.783203125,
+            8853.0234375
+          ],
+          [
+            11190.37890625,
+            10725.9609375,
+            9776.45703125,
+            9050.697265625,
+            10237.625,
+            10571.359375,
+            9471.455078125,
+            9519.6328125
+          ],
+          [
+            10666.87109375,
+            9664.904296875,
+            9380.1875,
+            8764.435546875,
+            9628.875,
+            9727.751953125,
+            9698.373046875,
+            8830.490234375
+          ],
+          [
+            10691.14453125,
+            9738.900390625,
+            10237.5078125,
+            9344.17578125,
+            10155.375,
+            10638.25390625,
+            9550.517578125,
+            9198.474609375
+          ],
+          [
+            11372.130859375,
+            11053.22265625,
+            9397.419921875,
+            8805.943359375,
+            10106.828125,
+            9817.43359375,
+            9732.701171875,
+            9010.8125
+          ],
+          [
+            10577.775390625,
+            9603.818359375,
+            10284.060546875,
+            9053.80859375,
+            9626.958984375,
+            10057.30078125,
+            10312.16796875,
+            8737.208984375
+          ],
+          [
+            11077.28125,
+            10525.451171875,
+            9361.546875,
+            9793.8828125,
+            9997.78125,
+            9527.142578125,
+            10390.78125,
+            10361.83203125
+          ],
+          [
+            10700.96484375,
+            10067.939453125,
+            9608.630859375,
+            9465.705078125,
+            10165.544921875,
+            10805.064453125,
+            9490.21484375,
+            9204.302734375
+          ],
+          [
+            11720.73046875,
+            10431.076171875,
+            10282.298828125,
+            9699.5859375,
+            10195.55078125,
+            9859.8984375,
+            9354.857421875,
+            9316.9296875
+          ],
+          [
+            10544.93359375,
+            11451.015625,
+            9375.296875,
+            8766.17578125,
+            10919.529296875,
+            9606.578125,
+            9320.607421875,
+            15559.404296875
+          ],
+          [
+            10494.64453125,
+            9595.662109375,
+            10020.546875,
+            9397.98828125,
+            9709.208984375,
+            9888.61328125,
+            9363.111328125,
+            9552.259765625
+          ],
+          [
+            11313.7421875,
+            9831.419921875,
+            10172.3125,
+            9382.732421875,
+            9851.64453125,
+            10530.341796875,
+            9611.26953125,
+            8723.044921875
+          ],
+          [
+            11126.396484375,
+            10179.4921875,
+            9865.494140625,
+            10000.302734375,
+            9817.962890625,
+            10292.609375,
+            9882.74609375,
+            8877.94140625
+          ],
+          [
+            11407.125,
+            10181.427734375,
+            9800.30078125,
+            9229.984375,
+            9795.01953125,
+            10141.193359375,
+            9795.91796875,
+            9797.69921875
+          ],
+          [
+            11256.43359375,
+            10448.560546875,
+            10562.380859375,
+            9309.71484375,
+            9526.4765625,
+            10080.986328125,
+            10445.783203125,
+            9549.03125
+          ],
+          [
+            10582.5859375,
+            9714.05859375,
+            10099.296875,
+            9574.654296875,
+            9761.455078125,
+            10562.263671875,
+            9805.50390625,
+            9011.9296875
+          ],
+          [
+            11322.388671875,
+            9847.94921875,
+            10407.46484375,
+            9039.255859375,
+            9726.36328125,
+            10526.607421875,
+            9935.40234375,
+            9526.53515625
+          ],
+          [
+            10545.462890625,
+            10119.365234375,
+            9342.45703125,
+            9184.44921875,
+            9818.431640625,
+            9847.380859375,
+            9424.060546875,
+            8766.607421875
+          ],
+          [
+            11446.0078125,
+            10016.671875,
+            9923.841796875,
+            9029.76953125,
+            9970.650390625,
+            9893.23046875,
+            9346.0546875,
+            8998.943359375
+          ],
+          [
+            10582.998046875,
+            10070.93359375,
+            10117.330078125,
+            8894.744140625,
+            9658.626953125,
+            10473.345703125,
+            9456.4140625,
+            8805.70703125
+          ],
+          [
+            10562.0703125,
+            9626.1953125,
+            10620.04296875,
+            8696.208984375,
+            10215.71875,
+            10583.623046875,
+            9444.05078125,
+            9205.2421875
+          ],
+          [
+            12030.25,
+            10424.5234375,
+            10286.30859375,
+            9551.513671875,
+            10578.439453125,
+            10533.431640625,
+            11073.56640625,
+            10647.52734375
+          ],
+          [
+            11165.30078125,
+            10879.763671875,
+            9876.056640625,
+            8760.798828125,
+            9586.8984375,
+            10734.453125,
+            9729.12109375,
+            9072.3125
+          ],
+          [
+            11068.888671875,
+            9634.625,
+            9629.3828125,
+            9019.048828125,
+            10789.396484375,
+            10725.90625,
+            9279.39453125,
+            8955.6953125
+          ],
+          [
+            11192.94140625,
+            10284.685546875,
+            9877.796875,
+            9424.646484375,
+            10378.515625,
+            9982.15234375,
+            9484.326171875,
+            9318.90625
+          ],
+          [
+            12068.078125,
+            10326.876953125,
+            9628.130859375,
+            29204.419921875,
+            9674.666015625,
+            10629.53125,
+            10018.259765625,
+            8785.560546875
+          ],
+          [
+            11136.724609375,
+            10899.79296875,
+            11716.759765625,
+            9056.486328125,
+            10475.49609375,
+            10267.689453125,
+            9728.806640625,
+            8750.546875
+          ],
+          [
+            10909.69140625,
+            10679.37109375,
+            10447.66015625,
+            9288.13671875,
+            9695.927734375,
+            9802.431640625,
+            9625.880859375,
+            9286.92578125
+          ],
+          [
+            10556.66796875,
+            10668.318359375,
+            10640.19140625,
+            8844.673828125,
+            11029.732421875,
+            9568.435546875,
+            9687.26171875,
+            9024.056640625
+          ],
+          [
+            11146.779296875,
+            9928.5546875,
+            9357.009765625,
+            9317.537109375,
+            9552.669921875,
+            9997.30859375,
+            10298.61328125,
+            8948.80859375
+          ],
+          [
+            10519.701171875,
+            10966.396484375,
+            9832.044921875,
+            9346.798828125,
+            10263.814453125,
+            10302.6640625,
+            9324.12890625,
+            9367.0234375
+          ]
+        ],
+        "median_upstream_avx2_over_candidate": 1.0930207793702873,
+        "median_upstream_avx512_over_candidate": 0.9832672564498189,
+        "candidate_wins_over_upstream_avx512": 10,
+        "median_upstream_avx512_x1_x4_over_candidate": 0.9162542277487206,
+        "candidate_wins_over_upstream_avx512_x1_x4": 1,
+        "scheduled_comparisons": {
+          "upstream-avx2": {
+            "median_baseline_over_scheduled": 1.128223480997094,
+            "scheduled_wins": 31
+          },
+          "upstream-arith-keccak-avx512": {
+            "median_baseline_over_scheduled": 1.0382816430052304,
+            "scheduled_wins": 25
+          },
+          "upstream-avx512-x4": {
+            "median_baseline_over_scheduled": 1.0299620469849324,
+            "scheduled_wins": 21
+          },
+          "upstream-avx512-x1-x4": {
+            "median_baseline_over_scheduled": 0.9555762225519319,
+            "scheduled_wins": 5
+          },
+          "research-transpose": {
+            "median_baseline_over_scheduled": 1.0250097033714898,
+            "scheduled_wins": 18
+          },
+          "research-inplace": {
+            "median_baseline_over_scheduled": 1.0539870350609548,
+            "scheduled_wins": 25
+          },
+          "research-scheduled-upstream-x1": {
+            "median_baseline_over_scheduled": 0.9588474453923647,
+            "scheduled_wins": 5
+          }
+        },
+        "single_state_comparisons": {
+          "upstream-avx2": {
+            "median_baseline_over_mixed": 1.201100333663084,
+            "mixed_wins": 30
+          },
+          "upstream-arith-keccak-avx512": {
+            "median_baseline_over_mixed": 1.103636550359652,
+            "mixed_wins": 29
+          },
+          "upstream-avx512-x4": {
+            "median_baseline_over_mixed": 1.0885930836955848,
+            "mixed_wins": 28
+          },
+          "upstream-avx512-x1-x4": {
+            "median_baseline_over_mixed": 1.0034255323812973,
+            "mixed_wins": 17
+          },
+          "research-transpose": {
+            "median_baseline_over_mixed": 1.0957391664074183,
+            "mixed_wins": 26
+          },
+          "research-inplace": {
+            "median_baseline_over_mixed": 1.110479740470557,
+            "mixed_wins": 28
+          },
+          "research-transpose-inplace": {
+            "median_baseline_over_mixed": 1.0429187717038715,
+            "mixed_wins": 26
+          }
+        }
+      },
+      "768-encap": {
+        "unit": "ns/call",
+        "batches_in_backend_order": [
+          [
+            13555.64453125,
+            10725.296875,
+            10684.044921875,
+            10195.43359375,
+            10858.619140625,
+            11782.599609375,
+            10323.7890625,
+            9986.357421875
+          ],
+          [
+            11373.98828125,
+            11165.28125,
+            10916.18359375,
+            9675.173828125,
+            11232.572265625,
+            12828.166015625,
+            10439.837890625,
+            10137.8671875
+          ],
+          [
+            12106.474609375,
+            10650.224609375,
+            11200.177734375,
+            9744.75,
+            13531.880859375,
+            10841.6015625,
+            10968.91796875,
+            10230.19140625
+          ],
+          [
+            11238.45703125,
+            11153.76171875,
+            11108.205078125,
+            9414.064453125,
+            10766.1015625,
+            11039.080078125,
+            11058.7578125,
+            21724.69140625
+          ],
+          [
+            12208.20703125,
+            11895.599609375,
+            14817.60546875,
+            9441.46875,
+            14721.740234375,
+            10440.5625,
+            11516.5234375,
+            10466.30078125
+          ],
+          [
+            12163.1015625,
+            10379.064453125,
+            10222.9921875,
+            10510.234375,
+            12256.912109375,
+            10457.63671875,
+            10226.025390625,
+            10342.91796875
+          ],
+          [
+            11471.259765625,
+            11479.69140625,
+            10941.6328125,
+            9577.86328125,
+            11119.62890625,
+            11111.490234375,
+            10763.244140625,
+            9733.109375
+          ],
+          [
+            11678.892578125,
+            32032.22265625,
+            42262.201171875,
+            9591.986328125,
+            17087.751953125,
+            24660.576171875,
+            45866.130859375,
+            9956.310546875
+          ],
+          [
+            13675.822265625,
+            11273.9765625,
+            11433.8828125,
+            11323.369140625,
+            11217.64453125,
+            13013.06640625,
+            13060.208984375,
+            11169.8984375
+          ],
+          [
+            12338.927734375,
+            14591.880859375,
+            10530.7734375,
+            9684.2109375,
+            10581.177734375,
+            11012.849609375,
+            15830.173828125,
+            9718.01171875
+          ],
+          [
+            11747.1171875,
+            10612.591796875,
+            10300.451171875,
+            9548.287109375,
+            10596.162109375,
+            10294.994140625,
+            10556.103515625,
+            14876.48046875
+          ],
+          [
+            11187.052734375,
+            10334.212890625,
+            11268.384765625,
+            9491.740234375,
+            10782.880859375,
+            10907.75390625,
+            10771.458984375,
+            9751.419921875
+          ],
+          [
+            12368.755859375,
+            11586.099609375,
+            18287.001953125,
+            9872.181640625,
+            11504.904296875,
+            12425.65625,
+            11697.103515625,
+            11618.626953125
+          ],
+          [
+            12650.912109375,
+            11413.990234375,
+            11220.34375,
+            9537.568359375,
+            12103.6015625,
+            11766.36328125,
+            10604.083984375,
+            9382.0078125
+          ],
+          [
+            13172.97265625,
+            11237.63671875,
+            10803.126953125,
+            10066.31640625,
+            11154.857421875,
+            10839.9609375,
+            14450.658203125,
+            11214.201171875
+          ],
+          [
+            11487.0078125,
+            11236.462890625,
+            10137.064453125,
+            13796.349609375,
+            10726.783203125,
+            13251.2109375,
+            10892.0078125,
+            10348.04296875
+          ],
+          [
+            12855.255859375,
+            11035.912109375,
+            11344.74609375,
+            9636.837890625,
+            10771.322265625,
+            11184.060546875,
+            11331.73828125,
+            10787.265625
+          ],
+          [
+            12091.357421875,
+            10573.748046875,
+            11297.17578125,
+            10554.341796875,
+            11494.693359375,
+            11905.220703125,
+            11305.197265625,
+            12964.2265625
+          ],
+          [
+            11619.626953125,
+            10344.892578125,
+            10469.060546875,
+            10071.521484375,
+            11385.68359375,
+            11360.474609375,
+            10899.71484375,
+            9627.251953125
+          ],
+          [
+            12735.234375,
+            11937.123046875,
+            11131.26953125,
+            9708.07421875,
+            11109.732421875,
+            10751.41015625,
+            11946.962890625,
+            10921.640625
+          ],
+          [
+            12377.521484375,
+            11653.953125,
+            11020.283203125,
+            10271.9921875,
+            11149.30078125,
+            11108.421875,
+            12184.287109375,
+            10690.75390625
+          ],
+          [
+            13222.0859375,
+            11359.57421875,
+            10296.5,
+            10257.478515625,
+            11193.8203125,
+            10612.8671875,
+            12468.474609375,
+            9963.802734375
+          ],
+          [
+            13328.708984375,
+            10576.9140625,
+            11837.798828125,
+            10097.0859375,
+            12097.458984375,
+            10239.619140625,
+            10021.623046875,
+            10128.91015625
+          ],
+          [
+            11397.853515625,
+            11623.65625,
+            10384.87109375,
+            11284.560546875,
+            11393.529296875,
+            11186.171875,
+            10179.0625,
+            10116.705078125
+          ],
+          [
+            12313.8125,
+            11349.599609375,
+            11889.0546875,
+            9829.755859375,
+            10172.412109375,
+            10469.98046875,
+            10533.9609375,
+            9559.7109375
+          ],
+          [
+            12253.685546875,
+            11251.62109375,
+            11993.0078125,
+            10887.46875,
+            12182.935546875,
+            11045.671875,
+            11212.775390625,
+            9893.326171875
+          ],
+          [
+            11970.552734375,
+            13777.9453125,
+            10653.080078125,
+            12925.8125,
+            12383.876953125,
+            11129.91796875,
+            12227.728515625,
+            10165.7421875
+          ],
+          [
+            11942.38671875,
+            10883.16796875,
+            16316.205078125,
+            9621.20703125,
+            14197.587890625,
+            12174.447265625,
+            10678.958984375,
+            10237.52734375
+          ],
+          [
+            11771.0,
+            11502.28515625,
+            11220.853515625,
+            11377.15625,
+            10982.630859375,
+            11478.3828125,
+            10673.8359375,
+            11070.240234375
+          ],
+          [
+            12158.25,
+            11535.0078125,
+            11160.6484375,
+            10971.677734375,
+            11364.89453125,
+            12117.64453125,
+            11015.8828125,
+            10562.126953125
+          ],
+          [
+            12033.49609375,
+            11356.9921875,
+            11673.828125,
+            12034.298828125,
+            11372.365234375,
+            10963.9296875,
+            11205.91015625,
+            10883.830078125
+          ]
+        ],
+        "median_upstream_avx2_over_candidate": 1.0825258636314412,
+        "median_upstream_avx512_over_candidate": 0.9959155806109415,
+        "candidate_wins_over_upstream_avx512": 14,
+        "median_upstream_avx512_x1_x4_over_candidate": 0.9029808968274627,
+        "candidate_wins_over_upstream_avx512_x1_x4": 4,
+        "scheduled_comparisons": {
+          "upstream-avx2": {
+            "median_baseline_over_scheduled": 1.0695397114953868,
+            "scheduled_wins": 27
+          },
+          "upstream-arith-keccak-avx512": {
+            "median_baseline_over_scheduled": 1.0085908298075408,
+            "scheduled_wins": 18
+          },
+          "upstream-avx512-x4": {
+            "median_baseline_over_scheduled": 1.013141536403758,
+            "scheduled_wins": 18
+          },
+          "upstream-avx512-x1-x4": {
+            "median_baseline_over_scheduled": 0.900949900203507,
+            "scheduled_wins": 7
+          },
+          "research-transpose": {
+            "median_baseline_over_scheduled": 1.014854222084956,
+            "scheduled_wins": 19
+          },
+          "research-inplace": {
+            "median_baseline_over_scheduled": 0.9982206198283177,
+            "scheduled_wins": 15
+          },
+          "research-scheduled-upstream-x1": {
+            "median_baseline_over_scheduled": 0.9326527407165773,
+            "scheduled_wins": 6
+          }
+        },
+        "single_state_comparisons": {
+          "upstream-avx2": {
+            "median_baseline_over_mixed": 1.1730140922322545,
+            "mixed_wins": 28
+          },
+          "upstream-arith-keccak-avx512": {
+            "median_baseline_over_mixed": 1.0745426242601923,
+            "mixed_wins": 27
+          },
+          "upstream-avx512-x4": {
+            "median_baseline_over_mixed": 1.0698640625932059,
+            "mixed_wins": 25
+          },
+          "upstream-avx512-x1-x4": {
+            "median_baseline_over_mixed": 0.9965218418923303,
+            "mixed_wins": 14
+          },
+          "research-transpose": {
+            "median_baseline_over_mixed": 1.0888212569202402,
+            "mixed_wins": 24
+          },
+          "research-inplace": {
+            "median_baseline_over_mixed": 1.0948455866248084,
+            "mixed_wins": 25
+          },
+          "research-transpose-inplace": {
+            "median_baseline_over_mixed": 1.0722104341125704,
+            "mixed_wins": 25
+          }
+        }
+      },
+      "768-decap": {
+        "unit": "ns/call",
+        "batches_in_backend_order": [
+          [
+            17013.9296875,
+            14083.884765625,
+            14396.90625,
+            13815.833984375,
+            15426.08203125,
+            15127.14453125,
+            15048.904296875,
+            13345.728515625
+          ],
+          [
+            16944.39453125,
+            15013.91015625,
+            15698.37890625,
+            13772.83984375,
+            13963.39453125,
+            15035.484375,
+            15912.189453125,
+            14729.95703125
+          ],
+          [
+            16582.8671875,
+            15170.33203125,
+            15689.126953125,
+            13513.650390625,
+            17184.671875,
+            15141.5,
+            14512.056640625,
+            13061.380859375
+          ],
+          [
+            15259.95703125,
+            16055.546875,
+            16632.859375,
+            13579.37109375,
+            15939.494140625,
+            15405.77734375,
+            16066.22265625,
+            12762.697265625
+          ],
+          [
+            16129.638671875,
+            13948.451171875,
+            14323.732421875,
+            14053.177734375,
+            14992.12109375,
+            14020.763671875,
+            15154.0,
+            14167.23046875
+          ],
+          [
+            15116.052734375,
+            14386.951171875,
+            15416.888671875,
+            12802.833984375,
+            14613.396484375,
+            14869.048828125,
+            14048.580078125,
+            13810.08203125
+          ],
+          [
+            15968.3828125,
+            14612.9296875,
+            15374.20703125,
+            14760.626953125,
+            15386.94140625,
+            15300.544921875,
+            15501.701171875,
+            13564.5859375
+          ],
+          [
+            14871.2578125,
+            14537.033203125,
+            14560.544921875,
+            13682.080078125,
+            14815.416015625,
+            14528.095703125,
+            14114.4609375,
+            14116.31640625
+          ],
+          [
+            17054.44140625,
+            13620.99609375,
+            15138.78125,
+            14266.4609375,
+            14336.525390625,
+            15577.4375,
+            14850.859375,
+            12632.6640625
+          ],
+          [
+            15711.248046875,
+            14225.48046875,
+            14609.64453125,
+            13480.53515625,
+            19639.88671875,
+            14821.947265625,
+            14817.232421875,
+            13539.212890625
+          ],
+          [
+            15961.5390625,
+            15322.880859375,
+            14108.767578125,
+            13112.294921875,
+            21469.509765625,
+            14172.0234375,
+            14714.701171875,
+            14292.689453125
+          ],
+          [
+            28078.44140625,
+            14777.349609375,
+            20596.501953125,
+            13106.642578125,
+            24762.86328125,
+            16634.7421875,
+            15043.15234375,
+            12487.642578125
+          ],
+          [
+            15384.572265625,
+            14311.935546875,
+            15013.8125,
+            12581.591796875,
+            13971.39453125,
+            14685.0859375,
+            14551.470703125,
+            12930.466796875
+          ],
+          [
+            15078.751953125,
+            14594.560546875,
+            14948.365234375,
+            12285.197265625,
+            13520.142578125,
+            14432.6015625,
+            14774.359375,
+            13652.564453125
+          ],
+          [
+            14816.55078125,
+            14065.068359375,
+            14242.48046875,
+            12403.828125,
+            14177.03125,
+            14344.642578125,
+            13360.005859375,
+            13777.3984375
+          ],
+          [
+            31050.029296875,
+            15379.060546875,
+            15017.861328125,
+            13872.44140625,
+            15461.171875,
+            15630.169921875,
+            45312.443359375,
+            15214.890625
+          ],
+          [
+            28487.384765625,
+            15853.900390625,
+            20628.53125,
+            12648.193359375,
+            14145.12890625,
+            13893.13671875,
+            14500.712890625,
+            12879.119140625
+          ],
+          [
+            16976.375,
+            14007.34765625,
+            15056.728515625,
+            13623.16796875,
+            15228.875,
+            17546.966796875,
+            14732.615234375,
+            14173.66796875
+          ],
+          [
+            15360.908203125,
+            15547.861328125,
+            14551.587890625,
+            14206.41015625,
+            14911.845703125,
+            16010.478515625,
+            13935.015625,
+            13340.9921875
+          ],
+          [
+            16294.86328125,
+            14881.60546875,
+            14169.345703125,
+            13793.41796875,
+            14303.99609375,
+            14244.083984375,
+            13817.986328125,
+            13641.06640625
+          ],
+          [
+            14888.294921875,
+            14056.169921875,
+            13712.048828125,
+            12967.921875,
+            14992.197265625,
+            14140.04296875,
+            14245.314453125,
+            13016.15625
+          ],
+          [
+            15938.2421875,
+            15241.58984375,
+            14089.556640625,
+            13719.189453125,
+            14968.78515625,
+            15154.216796875,
+            18511.201171875,
+            13435.818359375
+          ],
+          [
+            15156.447265625,
+            14762.81640625,
+            14602.50390625,
+            13951.873046875,
+            14666.69921875,
+            15126.537109375,
+            14492.22265625,
+            13036.931640625
+          ],
+          [
+            15244.384765625,
+            14430.646484375,
+            14637.162109375,
+            12630.921875,
+            13759.755859375,
+            15213.287109375,
+            15353.455078125,
+            12484.162109375
+          ],
+          [
+            15523.8046875,
+            13985.5546875,
+            14939.603515625,
+            13525.93359375,
+            14181.744140625,
+            14150.7421875,
+            13951.013671875,
+            14868.755859375
+          ],
+          [
+            15490.6484375,
+            18426.38671875,
+            25079.73828125,
+            12487.64453125,
+            14331.302734375,
+            16881.880859375,
+            18774.15625,
+            12759.84375
+          ],
+          [
+            15231.53515625,
+            15092.775390625,
+            13658.94140625,
+            12333.021484375,
+            13977.7734375,
+            14919.318359375,
+            13595.490234375,
+            12504.8984375
+          ],
+          [
+            15674.689453125,
+            14272.271484375,
+            15725.193359375,
+            13170.818359375,
+            15583.34375,
+            14217.111328125,
+            13516.623046875,
+            12989.22265625
+          ],
+          [
+            15855.228515625,
+            15656.810546875,
+            14097.556640625,
+            13212.091796875,
+            13463.595703125,
+            14720.84375,
+            14567.13671875,
+            12636.751953125
+          ],
+          [
+            15133.482421875,
+            14064.775390625,
+            15339.41015625,
+            12597.025390625,
+            13426.2734375,
+            14539.873046875,
+            19765.513671875,
+            13711.2265625
+          ],
+          [
+            15100.169921875,
+            14220.12109375,
+            13591.458984375,
+            12628.517578125,
+            13683.01953125,
+            14314.751953125,
+            14971.193359375,
+            13437.4453125
+          ]
+        ],
+        "median_upstream_avx2_over_candidate": 1.074947005961343,
+        "median_upstream_avx512_over_candidate": 1.0269048688901532,
+        "candidate_wins_over_upstream_avx512": 21,
+        "median_upstream_avx512_x1_x4_over_candidate": 0.9001153812540573,
+        "candidate_wins_over_upstream_avx512_x1_x4": 3,
+        "scheduled_comparisons": {
+          "upstream-avx2": {
+            "median_baseline_over_scheduled": 1.064868827835775,
+            "scheduled_wins": 25
+          },
+          "upstream-arith-keccak-avx512": {
+            "median_baseline_over_scheduled": 0.9867223337278801,
+            "scheduled_wins": 13
+          },
+          "upstream-avx512-x4": {
+            "median_baseline_over_scheduled": 1.0117775569795222,
+            "scheduled_wins": 18
+          },
+          "upstream-avx512-x1-x4": {
+            "median_baseline_over_scheduled": 0.9097876561852668,
+            "scheduled_wins": 1
+          },
+          "research-transpose": {
+            "median_baseline_over_scheduled": 1.0120393238938235,
+            "scheduled_wins": 16
+          },
+          "research-inplace": {
+            "median_baseline_over_scheduled": 1.0051990651831872,
+            "scheduled_wins": 17
+          },
+          "research-scheduled-upstream-x1": {
+            "median_baseline_over_scheduled": 0.9000365132817231,
+            "scheduled_wins": 3
+          }
+        },
+        "single_state_comparisons": {
+          "upstream-avx2": {
+            "median_baseline_over_mixed": 1.1862501978808686,
+            "mixed_wins": 31
+          },
+          "upstream-arith-keccak-avx512": {
+            "median_baseline_over_mixed": 1.078236231594558,
+            "mixed_wins": 28
+          },
+          "upstream-avx512-x4": {
+            "median_baseline_over_mixed": 1.0922872724251185,
+            "mixed_wins": 29
+          },
+          "upstream-avx512-x1-x4": {
+            "median_baseline_over_mixed": 0.9919495391405838,
+            "mixed_wins": 13
+          },
+          "research-transpose": {
+            "median_baseline_over_mixed": 1.1021769614031278,
+            "mixed_wins": 27
+          },
+          "research-inplace": {
+            "median_baseline_over_mixed": 1.0947421674629407,
+            "mixed_wins": 28
+          },
+          "research-transpose-inplace": {
+            "median_baseline_over_mixed": 1.1110660348142867,
+            "mixed_wins": 28
+          }
+        }
+      },
+      "1024-keyGen": {
+        "unit": "ns/call",
+        "batches_in_backend_order": [
+          [
+            15406.8359375,
+            12810.345703125,
+            12873.87890625,
+            14841.271484375,
+            13829.9765625,
+            14327.05859375,
+            12401.08984375,
+            16520.15625
+          ],
+          [
+            16848.39453125,
+            13564.798828125,
+            13364.6796875,
+            12796.830078125,
+            12557.53125,
+            13393.921875,
+            12132.453125,
+            12024.34375
+          ],
+          [
+            14913.021484375,
+            13221.734375,
+            13152.216796875,
+            11881.396484375,
+            12554.51953125,
+            12525.1796875,
+            12129.029296875,
+            11680.37890625
+          ],
+          [
+            15403.25390625,
+            13836.83984375,
+            12534.66796875,
+            11548.994140625,
+            14198.76171875,
+            12661.220703125,
+            13119.828125,
+            12856.80078125
+          ],
+          [
+            15201.00390625,
+            12802.11328125,
+            12878.435546875,
+            11947.86328125,
+            12770.77734375,
+            12918.494140625,
+            13395.486328125,
+            12169.166015625
+          ],
+          [
+            15606.404296875,
+            12957.63671875,
+            12998.005859375,
+            12386.94921875,
+            12877.22265625,
+            13560.1640625,
+            12500.123046875,
+            11725.97265625
+          ],
+          [
+            14907.662109375,
+            14535.13671875,
+            12742.04296875,
+            11788.271484375,
+            13138.80078125,
+            12753.994140625,
+            13539.33203125,
+            12680.427734375
+          ],
+          [
+            15499.44921875,
+            13191.9453125,
+            12130.26171875,
+            11626.3515625,
+            13717.876953125,
+            12776.72265625,
+            13331.466796875,
+            12113.341796875
+          ],
+          [
+            14461.9609375,
+            12587.75390625,
+            12164.685546875,
+            11998.7578125,
+            13409.00390625,
+            12548.103515625,
+            12145.107421875,
+            12157.64453125
+          ],
+          [
+            14824.646484375,
+            12669.396484375,
+            12237.490234375,
+            12698.072265625,
+            12554.01171875,
+            14311.390625,
+            13201.1953125,
+            11972.822265625
+          ],
+          [
+            18883.26953125,
+            13192.31640625,
+            13559.8125,
+            16378.12890625,
+            12856.255859375,
+            13775.833984375,
+            12576.03515625,
+            13105.685546875
+          ],
+          [
+            14273.77734375,
+            12963.052734375,
+            13139.935546875,
+            12140.431640625,
+            12749.767578125,
+            16154.419921875,
+            12158.7578125,
+            12135.85546875
+          ],
+          [
+            14511.294921875,
+            13842.0234375,
+            12604.06640625,
+            11896.283203125,
+            12898.81640625,
+            13018.623046875,
+            12298.671875,
+            11772.6640625
+          ],
+          [
+            15396.994140625,
+            13039.375,
+            12474.4609375,
+            11983.08984375,
+            12658.521484375,
+            13499.64453125,
+            13625.533203125,
+            11756.1953125
+          ],
+          [
+            15546.21875,
+            13476.837890625,
+            12350.5078125,
+            12400.03515625,
+            13427.525390625,
+            13243.03515625,
+            12243.044921875,
+            13454.48046875
+          ],
+          [
+            14715.9296875,
+            12653.357421875,
+            13026.1328125,
+            12860.654296875,
+            13648.693359375,
+            14237.392578125,
+            12783.646484375,
+            13146.7421875
+          ],
+          [
+            15915.44140625,
+            16601.740234375,
+            13957.369140625,
+            13287.71875,
+            13080.849609375,
+            14829.439453125,
+            13205.130859375,
+            16876.931640625
+          ],
+          [
+            16761.873046875,
+            13485.44921875,
+            12395.8515625,
+            13249.025390625,
+            14683.119140625,
+            12555.404296875,
+            12174.451171875,
+            11613.779296875
+          ],
+          [
+            15402.0703125,
+            12861.71484375,
+            15232.306640625,
+            12421.650390625,
+            13463.208984375,
+            13022.59765625,
+            13474.103515625,
+            13309.115234375
+          ],
+          [
+            35089.943359375,
+            15508.791015625,
+            34083.57421875,
+            15715.091796875,
+            18247.2890625,
+            28635.955078125,
+            13349.154296875,
+            15741.439453125
+          ],
+          [
+            15258.498046875,
+            13006.419921875,
+            13787.556640625,
+            12706.486328125,
+            16104.748046875,
+            13299.74609375,
+            14481.197265625,
+            12339.478515625
+          ],
+          [
+            15855.62890625,
+            13633.75390625,
+            14342.849609375,
+            12870.107421875,
+            13941.103515625,
+            12804.072265625,
+            12682.4453125,
+            13208.888671875
+          ],
+          [
+            15843.248046875,
+            13581.3125,
+            12934.75390625,
+            12504.41015625,
+            14742.072265625,
+            14166.142578125,
+            13434.435546875,
+            12536.46875
+          ],
+          [
+            14569.2578125,
+            12740.87109375,
+            12370.755859375,
+            12361.81640625,
+            13191.83203125,
+            13544.892578125,
+            13517.05859375,
+            13067.5078125
+          ],
+          [
+            15313.248046875,
+            13346.826171875,
+            12825.21484375,
+            12099.259765625,
+            14568.611328125,
+            13035.662109375,
+            13671.603515625,
+            13149.013671875
+          ],
+          [
+            14971.86328125,
+            12855.712890625,
+            13346.103515625,
+            12587.34375,
+            14917.427734375,
+            13686.44921875,
+            17040.720703125,
+            16434.904296875
+          ],
+          [
+            16144.474609375,
+            13318.892578125,
+            13928.564453125,
+            13018.939453125,
+            14344.197265625,
+            14225.232421875,
+            13753.990234375,
+            11975.267578125
+          ],
+          [
+            14547.291015625,
+            13105.982421875,
+            13956.65234375,
+            12174.09765625,
+            14985.751953125,
+            13924.37890625,
+            14613.638671875,
+            11926.0546875
+          ],
+          [
+            15204.765625,
+            13465.986328125,
+            12706.6015625,
+            11604.134765625,
+            13062.79296875,
+            14368.4140625,
+            12117.8828125,
+            12936.16015625
+          ],
+          [
+            15113.5390625,
+            13446.505859375,
+            12519.275390625,
+            12249.189453125,
+            12810.8984375,
+            13332.1171875,
+            12460.380859375,
+            12133.90234375
+          ],
+          [
+            15359.037109375,
+            12688.216796875,
+            13065.23828125,
+            12037.177734375,
+            13096.201171875,
+            12994.373046875,
+            13258.826171875,
+            12353.033203125
+          ]
+        ],
+        "median_upstream_avx2_over_candidate": 1.164607782441081,
+        "median_upstream_avx512_over_candidate": 0.9852471722462941,
+        "candidate_wins_over_upstream_avx512": 14,
+        "median_upstream_avx512_x1_x4_over_candidate": 0.9433851721849565,
+        "candidate_wins_over_upstream_avx512_x1_x4": 5,
+        "scheduled_comparisons": {
+          "upstream-avx2": {
+            "median_baseline_over_scheduled": 1.1740438791952543,
+            "scheduled_wins": 29
+          },
+          "upstream-arith-keccak-avx512": {
+            "median_baseline_over_scheduled": 1.0364464857328255,
+            "scheduled_wins": 18
+          },
+          "upstream-avx512-x4": {
+            "median_baseline_over_scheduled": 1.0087774643735068,
+            "scheduled_wins": 18
+          },
+          "upstream-avx512-x1-x4": {
+            "median_baseline_over_scheduled": 0.9618880688479322,
+            "scheduled_wins": 9
+          },
+          "research-transpose": {
+            "median_baseline_over_scheduled": 1.0350803204411936,
+            "scheduled_wins": 22
+          },
+          "research-inplace": {
+            "median_baseline_over_scheduled": 1.0331817644547259,
+            "scheduled_wins": 20
+          },
+          "research-scheduled-upstream-x1": {
+            "median_baseline_over_scheduled": 0.9644488976256208,
+            "scheduled_wins": 9
+          }
+        },
+        "single_state_comparisons": {
+          "upstream-avx2": {
+            "median_baseline_over_mixed": 1.2326262641009595,
+            "mixed_wins": 28
+          },
+          "upstream-arith-keccak-avx512": {
+            "median_baseline_over_mixed": 1.0540493996894178,
+            "mixed_wins": 24
+          },
+          "upstream-avx512-x4": {
+            "median_baseline_over_mixed": 1.0346511406443202,
+            "mixed_wins": 22
+          },
+          "upstream-avx512-x1-x4": {
+            "median_baseline_over_mixed": 0.9869311264742444,
+            "mixed_wins": 13
+          },
+          "research-transpose": {
+            "median_baseline_over_mixed": 1.0557937648227993,
+            "mixed_wins": 26
+          },
+          "research-inplace": {
+            "median_baseline_over_mixed": 1.0723264876962133,
+            "mixed_wins": 23
+          },
+          "research-transpose-inplace": {
+            "median_baseline_over_mixed": 1.036861571890333,
+            "mixed_wins": 22
+          }
+        }
+      },
+      "1024-encap": {
+        "unit": "ns/call",
+        "batches_in_backend_order": [
+          [
+            15642.990234375,
+            14520.26171875,
+            14575.125,
+            12621.30078125,
+            14508.4453125,
+            14719.673828125,
+            14143.568359375,
+            13931.244140625
+          ],
+          [
+            15453.845703125,
+            14561.158203125,
+            13317.095703125,
+            13479.07421875,
+            15018.80859375,
+            14338.759765625,
+            13254.77734375,
+            14840.224609375
+          ],
+          [
+            15906.876953125,
+            14762.787109375,
+            13283.431640625,
+            13541.9375,
+            13511.73828125,
+            15332.39453125,
+            13970.01171875,
+            13146.431640625
+          ],
+          [
+            16596.919921875,
+            14433.041015625,
+            13101.62109375,
+            13015.185546875,
+            13704.912109375,
+            13613.783203125,
+            14144.64453125,
+            13388.216796875
+          ],
+          [
+            15700.556640625,
+            14337.1953125,
+            13945.58203125,
+            12634.0546875,
+            14039.1953125,
+            14610.412109375,
+            13100.798828125,
+            13195.685546875
+          ],
+          [
+            15858.466796875,
+            13729.658203125,
+            13355.7265625,
+            13271.98828125,
+            14415.259765625,
+            13710.017578125,
+            14481.294921875,
+            13259.080078125
+          ],
+          [
+            17266.69921875,
+            14939.119140625,
+            15829.673828125,
+            13376.16796875,
+            14599.046875,
+            16248.068359375,
+            14358.2421875,
+            13721.345703125
+          ],
+          [
+            15515.6171875,
+            15125.353515625,
+            14538.0,
+            12923.1328125,
+            14357.029296875,
+            13898.05078125,
+            15300.27734375,
+            13367.248046875
+          ],
+          [
+            16000.216796875,
+            14906.455078125,
+            13824.796875,
+            13309.564453125,
+            14665.55078125,
+            14398.3984375,
+            14475.583984375,
+            13902.86328125
+          ],
+          [
+            16153.375,
+            15043.630859375,
+            13217.181640625,
+            13678.115234375,
+            14069.4765625,
+            14839.990234375,
+            14021.650390625,
+            13294.365234375
+          ],
+          [
+            16601.125,
+            15334.234375,
+            15273.501953125,
+            13333.955078125,
+            13622.8984375,
+            13953.30859375,
+            14046.12109375,
+            13444.099609375
+          ],
+          [
+            16425.984375,
+            14113.623046875,
+            14493.345703125,
+            13474.162109375,
+            13846.568359375,
+            14575.849609375,
+            14215.70703125,
+            13149.93359375
+          ],
+          [
+            16611.296875,
+            15600.705078125,
+            13266.140625,
+            13128.181640625,
+            15497.69921875,
+            14471.046875,
+            14072.078125,
+            13375.326171875
+          ],
+          [
+            16662.994140625,
+            13987.771484375,
+            15626.875,
+            13580.23828125,
+            15094.955078125,
+            14896.556640625,
+            15087.5625,
+            13375.365234375
+          ],
+          [
+            18274.0078125,
+            14069.9453125,
+            13199.5,
+            13321.416015625,
+            15844.44140625,
+            13833.208984375,
+            15747.62109375,
+            14881.005859375
+          ],
+          [
+            16058.8984375,
+            16080.376953125,
+            13497.1640625,
+            13184.06640625,
+            13907.537109375,
+            16237.796875,
+            15786.40625,
+            13383.421875
+          ],
+          [
+            16414.326171875,
+            14858.669921875,
+            15657.26953125,
+            13371.04296875,
+            14310.5546875,
+            15147.669921875,
+            13649.8515625,
+            12807.181640625
+          ],
+          [
+            16147.05859375,
+            14628.505859375,
+            14425.35546875,
+            12888.51171875,
+            14478.9296875,
+            15994.5078125,
+            15129.67578125,
+            13841.775390625
+          ],
+          [
+            15483.869140625,
+            14745.00390625,
+            15270.44921875,
+            21330.65234375,
+            13951.470703125,
+            13605.21484375,
+            14018.462890625,
+            13964.75
+          ],
+          [
+            15452.357421875,
+            13923.400390625,
+            13564.94140625,
+            12676.96875,
+            13625.029296875,
+            13680.462890625,
+            13436.17578125,
+            12780.306640625
+          ],
+          [
+            17134.943359375,
+            21385.087890625,
+            13836.123046875,
+            14102.923828125,
+            15696.91796875,
+            14871.3046875,
+            14224.041015625,
+            13613.451171875
+          ],
+          [
+            15768.392578125,
+            13891.849609375,
+            14789.38671875,
+            12845.107421875,
+            13598.193359375,
+            14820.8203125,
+            14432.6484375,
+            14772.134765625
+          ],
+          [
+            18425.24609375,
+            14145.447265625,
+            14065.603515625,
+            13532.78515625,
+            14749.916015625,
+            13907.595703125,
+            13984.83984375,
+            12963.8984375
+          ],
+          [
+            15850.30859375,
+            17333.986328125,
+            13400.462890625,
+            15688.3125,
+            48564.712890625,
+            18185.166015625,
+            17304.2734375,
+            25491.447265625
+          ],
+          [
+            18171.3359375,
+            14208.0,
+            14984.51953125,
+            12628.75390625,
+            13950.86328125,
+            14720.279296875,
+            14116.966796875,
+            14488.748046875
+          ],
+          [
+            16765.1015625,
+            14641.806640625,
+            16115.87890625,
+            13005.16796875,
+            17418.662109375,
+            14138.71875,
+            13926.70703125,
+            13249.162109375
+          ],
+          [
+            16773.080078125,
+            14947.00390625,
+            13852.220703125,
+            13030.65625,
+            13930.482421875,
+            14085.18359375,
+            14050.58203125,
+            13085.013671875
+          ],
+          [
+            16551.306640625,
+            16037.48046875,
+            13650.458984375,
+            12843.03515625,
+            14550.67578125,
+            14119.666015625,
+            14111.802734375,
+            13609.83203125
+          ],
+          [
+            15353.873046875,
+            14168.744140625,
+            14549.990234375,
+            12759.748046875,
+            14188.40234375,
+            14945.7890625,
+            14012.419921875,
+            12653.359375
+          ],
+          [
+            16338.568359375,
+            14788.642578125,
+            13497.890625,
+            12729.52734375,
+            14083.2265625,
+            14141.02734375,
+            15325.705078125,
+            13082.392578125
+          ],
+          [
+            16020.328125,
+            13827.927734375,
+            13507.787109375,
+            13695.759765625,
+            16185.78515625,
+            15233.67578125,
+            14127.787109375,
+            13902.94140625
+          ]
+        ],
+        "median_upstream_avx2_over_candidate": 1.103807781120845,
+        "median_upstream_avx512_over_candidate": 0.9727646795650099,
+        "candidate_wins_over_upstream_avx512": 10,
+        "median_upstream_avx512_x1_x4_over_candidate": 0.89988155326508,
+        "candidate_wins_over_upstream_avx512_x1_x4": 1,
+        "scheduled_comparisons": {
+          "upstream-avx2": {
+            "median_baseline_over_scheduled": 1.152030934304302,
+            "scheduled_wins": 30
+          },
+          "upstream-arith-keccak-avx512": {
+            "median_baseline_over_scheduled": 1.0266335446475436,
+            "scheduled_wins": 22
+          },
+          "upstream-avx512-x4": {
+            "median_baseline_over_scheduled": 0.985882340839417,
+            "scheduled_wins": 15
+          },
+          "upstream-avx512-x1-x4": {
+            "median_baseline_over_scheduled": 0.927410424779445,
+            "scheduled_wins": 2
+          },
+          "research-transpose": {
+            "median_baseline_over_scheduled": 1.0061482500705092,
+            "scheduled_wins": 18
+          },
+          "research-inplace": {
+            "median_baseline_over_scheduled": 1.0268954015391536,
+            "scheduled_wins": 21
+          },
+          "research-scheduled-upstream-x1": {
+            "median_baseline_over_scheduled": 0.9504869183544985,
+            "scheduled_wins": 5
+          }
+        },
+        "single_state_comparisons": {
+          "upstream-avx2": {
+            "median_baseline_over_mixed": 1.2150542515736298,
+            "mixed_wins": 30
+          },
+          "upstream-arith-keccak-avx512": {
+            "median_baseline_over_mixed": 1.0887502919792085,
+            "mixed_wins": 25
+          },
+          "upstream-avx512-x4": {
+            "median_baseline_over_mixed": 1.0342176896700146,
+            "mixed_wins": 23
+          },
+          "upstream-avx512-x1-x4": {
+            "median_baseline_over_mixed": 0.9815841833158376,
+            "mixed_wins": 10
+          },
+          "research-transpose": {
+            "median_baseline_over_mixed": 1.0646135167452866,
+            "mixed_wins": 28
+          },
+          "research-inplace": {
+            "median_baseline_over_mixed": 1.072794250138154,
+            "mixed_wins": 27
+          },
+          "research-transpose-inplace": {
+            "median_baseline_over_mixed": 1.0520923336127754,
+            "mixed_wins": 26
+          }
+        }
+      },
+      "1024-decap": {
+        "unit": "ns/call",
+        "batches_in_backend_order": [
+          [
+            21203.060546875,
+            19774.544921875,
+            18311.66015625,
+            17430.96484375,
+            19153.314453125,
+            19019.5234375,
+            18512.111328125,
+            16676.041015625
+          ],
+          [
+            22690.19921875,
+            24697.578125,
+            18430.15625,
+            16574.310546875,
+            19824.853515625,
+            18568.837890625,
+            23556.029296875,
+            17271.21875
+          ],
+          [
+            20435.833984375,
+            18836.166015625,
+            17667.935546875,
+            16316.60546875,
+            17822.1484375,
+            18299.220703125,
+            17544.21875,
+            16474.748046875
+          ],
+          [
+            19929.28515625,
+            18458.578125,
+            19112.55078125,
+            16293.267578125,
+            17992.595703125,
+            17975.65625,
+            17601.353515625,
+            16323.09765625
+          ],
+          [
+            19554.201171875,
+            18101.234375,
+            18573.630859375,
+            16768.853515625,
+            17801.201171875,
+            18392.052734375,
+            17414.80859375,
+            16270.08984375
+          ],
+          [
+            19549.173828125,
+            18873.017578125,
+            17512.982421875,
+            17693.951171875,
+            18507.02734375,
+            18799.431640625,
+            17611.212890625,
+            16428.2734375
+          ],
+          [
+            20187.79296875,
+            18150.2109375,
+            17513.0390625,
+            17362.11328125,
+            17824.4375,
+            18930.71875,
+            17627.408203125,
+            16346.04296875
+          ],
+          [
+            21018.86328125,
+            18266.22265625,
+            22703.736328125,
+            16281.19921875,
+            18284.27734375,
+            19814.759765625,
+            20914.783203125,
+            17613.8515625
+          ],
+          [
+            20518.4375,
+            20540.67578125,
+            18537.150390625,
+            17222.671875,
+            18951.728515625,
+            18464.71875,
+            18191.404296875,
+            16421.5625
+          ],
+          [
+            20831.76953125,
+            20960.259765625,
+            19761.0078125,
+            16675.0234375,
+            18669.259765625,
+            18297.029296875,
+            17484.482421875,
+            16267.8203125
+          ],
+          [
+            20546.3671875,
+            18030.38671875,
+            17769.1015625,
+            16629.2734375,
+            18333.744140625,
+            18437.646484375,
+            17605.951171875,
+            16526.015625
+          ],
+          [
+            19876.43359375,
+            18146.005859375,
+            18454.939453125,
+            16509.583984375,
+            18597.140625,
+            18630.6875,
+            18317.373046875,
+            16400.10546875
+          ],
+          [
+            19915.318359375,
+            18467.02734375,
+            18010.884765625,
+            16328.59375,
+            17907.978515625,
+            18264.951171875,
+            18119.599609375,
+            17123.458984375
+          ],
+          [
+            20664.240234375,
+            21088.830078125,
+            19524.349609375,
+            16691.064453125,
+            18145.28125,
+            18630.9609375,
+            19746.41796875,
+            18481.1875
+          ],
+          [
+            21260.353515625,
+            18849.48828125,
+            18031.87109375,
+            16961.953125,
+            18407.017578125,
+            20740.462890625,
+            17859.17578125,
+            16827.49609375
+          ],
+          [
+            20289.50390625,
+            18278.525390625,
+            18460.357421875,
+            16569.322265625,
+            17994.7890625,
+            18520.71875,
+            18935.53125,
+            16424.458984375
+          ],
+          [
+            20074.03125,
+            20704.453125,
+            18164.255859375,
+            18702.98046875,
+            17882.646484375,
+            20302.9609375,
+            18300.74609375,
+            16709.21484375
+          ],
+          [
+            20981.2890625,
+            18157.134765625,
+            18198.603515625,
+            16899.59375,
+            17905.73046875,
+            18514.24609375,
+            17482.015625,
+            16365.486328125
+          ],
+          [
+            20738.390625,
+            18181.5078125,
+            17549.126953125,
+            16835.123046875,
+            19007.748046875,
+            18904.001953125,
+            18614.609375,
+            16511.326171875
+          ],
+          [
+            19768.5625,
+            20239.25390625,
+            18956.890625,
+            16914.380859375,
+            17888.33984375,
+            17916.44921875,
+            18311.896484375,
+            18750.1796875
+          ],
+          [
+            20715.408203125,
+            36949.56640625,
+            18393.63671875,
+            18515.673828125,
+            18424.54296875,
+            18358.29296875,
+            17654.498046875,
+            17778.099609375
+          ],
+          [
+            21950.1796875,
+            19193.451171875,
+            18630.060546875,
+            17535.59375,
+            17901.5234375,
+            19824.111328125,
+            19129.587890625,
+            16561.0859375
+          ],
+          [
+            19648.26953125,
+            18278.46875,
+            19696.109375,
+            17222.654296875,
+            18219.083984375,
+            18461.001953125,
+            19412.505859375,
+            17687.126953125
+          ],
+          [
+            19896.65625,
+            18397.845703125,
+            17891.74609375,
+            16483.224609375,
+            18527.390625,
+            18138.203125,
+            17607.63671875,
+            17186.369140625
+          ],
+          [
+            19726.9375,
+            18622.51171875,
+            17519.185546875,
+            16306.771484375,
+            17790.73828125,
+            18415.91796875,
+            21574.38671875,
+            16718.943359375
+          ],
+          [
+            20139.69140625,
+            19608.556640625,
+            17546.275390625,
+            16512.2109375,
+            19331.44921875,
+            18316.669921875,
+            18867.73828125,
+            17568.830078125
+          ],
+          [
+            20114.166015625,
+            19068.30859375,
+            17505.728515625,
+            16309.5703125,
+            17772.60546875,
+            19675.626953125,
+            17731.0,
+            16278.724609375
+          ],
+          [
+            20472.52734375,
+            18731.24609375,
+            18551.646484375,
+            16686.39453125,
+            19180.50390625,
+            18247.310546875,
+            18164.787109375,
+            17241.607421875
+          ],
+          [
+            19958.17578125,
+            19288.22265625,
+            19120.27734375,
+            17282.919921875,
+            18603.3046875,
+            19839.505859375,
+            18956.833984375,
+            17298.1953125
+          ],
+          [
+            19666.962890625,
+            19034.9375,
+            18156.8671875,
+            17003.189453125,
+            18106.578125,
+            19870.876953125,
+            17467.37109375,
+            16903.78515625
+          ],
+          [
+            19848.578125,
+            19521.45703125,
+            17727.79296875,
+            16696.01953125,
+            19245.6796875,
+            18142.09765625,
+            17766.2890625,
+            16969.134765625
+          ]
+        ],
+        "median_upstream_avx2_over_candidate": 1.0749406747351307,
+        "median_upstream_avx512_over_candidate": 0.9566239053654682,
+        "candidate_wins_over_upstream_avx512": 7,
+        "median_upstream_avx512_x1_x4_over_candidate": 0.8913281922127013,
+        "candidate_wins_over_upstream_avx512_x1_x4": 0,
+        "scheduled_comparisons": {
+          "upstream-avx2": {
+            "median_baseline_over_scheduled": 1.1228490434797433,
+            "scheduled_wins": 29
+          },
+          "upstream-arith-keccak-avx512": {
+            "median_baseline_over_scheduled": 1.04487876465179,
+            "scheduled_wins": 25
+          },
+          "upstream-avx512-x4": {
+            "median_baseline_over_scheduled": 1.007510160212273,
+            "scheduled_wins": 17
+          },
+          "upstream-avx512-x1-x4": {
+            "median_baseline_over_scheduled": 0.9256826506928123,
+            "scheduled_wins": 3
+          },
+          "research-transpose": {
+            "median_baseline_over_scheduled": 1.0211198991047858,
+            "scheduled_wins": 20
+          },
+          "research-inplace": {
+            "median_baseline_over_scheduled": 1.0274097373541666,
+            "scheduled_wins": 23
+          },
+          "research-scheduled-upstream-x1": {
+            "median_baseline_over_scheduled": 0.9304147483454916,
+            "scheduled_wins": 2
+          }
+        },
+        "single_state_comparisons": {
+          "upstream-avx2": {
+            "median_baseline_over_mixed": 1.20184961236625,
+            "mixed_wins": 31
+          },
+          "upstream-arith-keccak-avx512": {
+            "median_baseline_over_mixed": 1.1160991684380663,
+            "mixed_wins": 31
+          },
+          "upstream-avx512-x4": {
+            "median_baseline_over_mixed": 1.07521994204214,
+            "mixed_wins": 30
+          },
+          "upstream-avx512-x1-x4": {
+            "median_baseline_over_mixed": 1.0058805939590545,
+            "mixed_wins": 17
+          },
+          "research-transpose": {
+            "median_baseline_over_mixed": 1.0938655089013307,
+            "mixed_wins": 29
+          },
+          "research-inplace": {
+            "median_baseline_over_mixed": 1.1247376074602804,
+            "mixed_wins": 30
+          },
+          "research-transpose-inplace": {
+            "median_baseline_over_mixed": 1.0747894976710637,
+            "mixed_wins": 29
+          }
+        }
+      }
+    }
+  },
+  "permutation_benchmark": {
+    "backend_order": [
+      "upstream-avx2",
+      "upstream-arith-keccak-avx512",
+      "upstream-avx512-x4",
+      "upstream-avx512-x1-x4",
+      "research-transpose",
+      "research-inplace",
+      "research-transpose-inplace",
+      "research-scheduled-upstream-x1"
+    ],
+    "unit": "ns/four-state permutation",
+    "pairs": 31,
+    "calls_per_batch": 4096,
+    "batches_in_backend_order": [
+      [
+        429.537353515625,
+        323.223388671875,
+        284.697265625,
+        289.501708984375,
+        436.733154296875,
+        306.680419921875,
+        380.30712890625,
+        270.435791015625
+      ],
+      [
+        459.46435546875,
+        327.95947265625,
+        285.3525390625,
+        337.820068359375,
+        334.57080078125,
+        331.267333984375,
+        279.829345703125,
+        330.824951171875
+      ],
+      [
+        475.9267578125,
+        368.827880859375,
+        281.567626953125,
+        392.683837890625,
+        339.800537109375,
+        347.671142578125,
+        279.736328125,
+        269.58984375
+      ],
+      [
+        475.8486328125,
+        316.477783203125,
+        359.77392578125,
+        297.152099609375,
+        369.153076171875,
+        298.0986328125,
+        1158.94970703125,
+        286.130126953125
+      ],
+      [
+        461.276123046875,
+        322.37744140625,
+        276.259521484375,
+        1437.6982421875,
+        301.10595703125,
+        468.921875,
+        308.015380859375,
+        319.724609375
+      ],
+      [
+        449.17578125,
+        304.8369140625,
+        363.551513671875,
+        288.6337890625,
+        322.944580078125,
+        366.214111328125,
+        274.11767578125,
+        267.71435546875
+      ],
+      [
+        544.9052734375,
+        391.419677734375,
+        352.421630859375,
+        271.584716796875,
+        293.156982421875,
+        477.07568359375,
+        627.943115234375,
+        330.87890625
+      ],
+      [
+        652.57177734375,
+        325.03759765625,
+        329.9423828125,
+        270.584716796875,
+        347.24072265625,
+        385.470947265625,
+        304.5068359375,
+        284.7802734375
+      ],
+      [
+        435.449462890625,
+        478.54296875,
+        324.179443359375,
+        283.161865234375,
+        324.65869140625,
+        299.05224609375,
+        273.239990234375,
+        306.338134765625
+      ],
+      [
+        481.64794921875,
+        314.0498046875,
+        281.08349609375,
+        288.748779296875,
+        327.3798828125,
+        319.07177734375,
+        315.558349609375,
+        283.966552734375
+      ],
+      [
+        464.37890625,
+        445.965576171875,
+        308.85400390625,
+        307.022705078125,
+        376.27783203125,
+        323.900634765625,
+        297.675537109375,
+        269.38671875
+      ],
+      [
+        477.501220703125,
+        336.3603515625,
+        369.568603515625,
+        313.8369140625,
+        326.908203125,
+        505.858642578125,
+        318.903076171875,
+        338.9521484375
+      ],
+      [
+        635.505615234375,
+        303.9296875,
+        269.883056640625,
+        269.853515625,
+        320.616943359375,
+        380.558837890625,
+        292.67041015625,
+        332.502197265625
+      ],
+      [
+        432.302978515625,
+        366.6298828125,
+        274.02001953125,
+        309.763671875,
+        322.0693359375,
+        347.75927734375,
+        281.40380859375,
+        318.218505859375
+      ],
+      [
+        416.01904296875,
+        311.343017578125,
+        269.611572265625,
+        266.679931640625,
+        296.59716796875,
+        300.311279296875,
+        275.232666015625,
+        266.870849609375
+      ],
+      [
+        408.1923828125,
+        307.734130859375,
+        279.2158203125,
+        350.18701171875,
+        292.56787109375,
+        313.680419921875,
+        280.144775390625,
+        297.616943359375
+      ],
+      [
+        500.635986328125,
+        325.97412109375,
+        290.501953125,
+        270.814453125,
+        293.042236328125,
+        294.89794921875,
+        341.460693359375,
+        347.724853515625
+      ],
+      [
+        601.429443359375,
+        336.5390625,
+        302.9833984375,
+        286.357666015625,
+        388.90380859375,
+        376.9013671875,
+        295.670654296875,
+        268.895263671875
+      ],
+      [
+        423.51318359375,
+        308.62890625,
+        275.6875,
+        294.96142578125,
+        297.4677734375,
+        322.69287109375,
+        273.84130859375,
+        266.7607421875
+      ],
+      [
+        439.5693359375,
+        497.051513671875,
+        393.79638671875,
+        284.15478515625,
+        638.8037109375,
+        296.91015625,
+        300.695068359375,
+        294.423583984375
+      ],
+      [
+        472.362060546875,
+        324.4140625,
+        284.794921875,
+        305.005615234375,
+        298.364990234375,
+        357.1455078125,
+        283.753662109375,
+        305.705078125
+      ],
+      [
+        501.924560546875,
+        341.89111328125,
+        267.892578125,
+        308.666015625,
+        293.044677734375,
+        318.949462890625,
+        274.682373046875,
+        340.61962890625
+      ],
+      [
+        623.079833984375,
+        857.9697265625,
+        291.017578125,
+        293.66796875,
+        317.230712890625,
+        297.947021484375,
+        297.404052734375,
+        317.10595703125
+      ],
+      [
+        437.427490234375,
+        303.890625,
+        268.80712890625,
+        408.361083984375,
+        470.770263671875,
+        298.091064453125,
+        281.958984375,
+        272.970947265625
+      ],
+      [
+        561.113525390625,
+        303.682861328125,
+        268.635986328125,
+        271.07861328125,
+        293.413818359375,
+        300.51171875,
+        277.40869140625,
+        267.325439453125
+      ],
+      [
+        479.2568359375,
+        308.303955078125,
+        350.1650390625,
+        332.705322265625,
+        384.361083984375,
+        432.57421875,
+        325.2626953125,
+        283.408935546875
+      ],
+      [
+        504.308349609375,
+        316.375,
+        433.64013671875,
+        293.47021484375,
+        293.84423828125,
+        331.3603515625,
+        342.683349609375,
+        330.55126953125
+      ],
+      [
+        411.642333984375,
+        302.712158203125,
+        270.917236328125,
+        273.868408203125,
+        325.39453125,
+        344.800537109375,
+        273.489501953125,
+        267.934326171875
+      ],
+      [
+        648.847900390625,
+        316.1572265625,
+        330.111083984375,
+        267.125244140625,
+        295.494384765625,
+        327.064453125,
+        280.06396484375,
+        272.2890625
+      ],
+      [
+        483.628662109375,
+        330.472900390625,
+        269.868408203125,
+        301.91015625,
+        340.832275390625,
+        379.859619140625,
+        308.238037109375,
+        294.044677734375
+      ],
+      [
+        480.2177734375,
+        319.497314453125,
+        318.5732421875,
+        267.5478515625,
+        298.19140625,
+        346.986328125,
+        309.11328125,
+        313.614501953125
+      ]
+    ],
+    "randomized_orders": [
+      [
+        7,
+        3,
+        5,
+        1,
+        0,
+        6,
+        2,
+        4
+      ],
+      [
+        4,
+        5,
+        6,
+        3,
+        2,
+        1,
+        7,
+        0
+      ],
+      [
+        5,
+        1,
+        7,
+        3,
+        0,
+        4,
+        2,
+        6
+      ],
+      [
+        1,
+        0,
+        3,
+        4,
+        7,
+        2,
+        5,
+        6
+      ],
+      [
+        2,
+        3,
+        0,
+        7,
+        4,
+        5,
+        6,
+        1
+      ],
+      [
+        3,
+        2,
+        0,
+        4,
+        7,
+        1,
+        5,
+        6
+      ],
+      [
+        4,
+        5,
+        3,
+        1,
+        6,
+        2,
+        7,
+        0
+      ],
+      [
+        2,
+        3,
+        1,
+        0,
+        6,
+        7,
+        5,
+        4
+      ],
+      [
+        7,
+        0,
+        6,
+        4,
+        3,
+        2,
+        1,
+        5
+      ],
+      [
+        7,
+        6,
+        1,
+        4,
+        0,
+        5,
+        2,
+        3
+      ],
+      [
+        7,
+        0,
+        1,
+        5,
+        6,
+        3,
+        2,
+        4
+      ],
+      [
+        3,
+        4,
+        0,
+        2,
+        6,
+        1,
+        5,
+        7
+      ],
+      [
+        4,
+        0,
+        1,
+        5,
+        6,
+        7,
+        2,
+        3
+      ],
+      [
+        3,
+        7,
+        5,
+        6,
+        1,
+        2,
+        4,
+        0
+      ],
+      [
+        0,
+        6,
+        5,
+        1,
+        2,
+        7,
+        4,
+        3
+      ],
+      [
+        4,
+        1,
+        6,
+        7,
+        3,
+        2,
+        0,
+        5
+      ],
+      [
+        3,
+        5,
+        4,
+        1,
+        6,
+        0,
+        2,
+        7
+      ],
+      [
+        2,
+        3,
+        7,
+        6,
+        1,
+        5,
+        4,
+        0
+      ],
+      [
+        3,
+        5,
+        0,
+        2,
+        1,
+        6,
+        7,
+        4
+      ],
+      [
+        5,
+        0,
+        7,
+        3,
+        6,
+        2,
+        4,
+        1
+      ],
+      [
+        7,
+        4,
+        0,
+        5,
+        1,
+        6,
+        2,
+        3
+      ],
+      [
+        0,
+        7,
+        5,
+        2,
+        3,
+        1,
+        4,
+        6
+      ],
+      [
+        6,
+        1,
+        2,
+        5,
+        0,
+        3,
+        4,
+        7
+      ],
+      [
+        7,
+        0,
+        3,
+        5,
+        1,
+        4,
+        6,
+        2
+      ],
+      [
+        5,
+        4,
+        7,
+        6,
+        2,
+        3,
+        0,
+        1
+      ],
+      [
+        6,
+        5,
+        2,
+        3,
+        4,
+        0,
+        1,
+        7
+      ],
+      [
+        7,
+        6,
+        0,
+        5,
+        2,
+        4,
+        3,
+        1
+      ],
+      [
+        7,
+        3,
+        6,
+        1,
+        2,
+        0,
+        5,
+        4
+      ],
+      [
+        0,
+        6,
+        5,
+        3,
+        2,
+        7,
+        1,
+        4
+      ],
+      [
+        7,
+        6,
+        5,
+        1,
+        2,
+        0,
+        4,
+        3
+      ],
+      [
+        5,
+        1,
+        7,
+        2,
+        4,
+        3,
+        6,
+        0
+      ]
+    ],
+    "final_state_sha256": "384abf85ad27acab6fcb78c638fae7775e10a06970fe30e5eab09411001c6225",
+    "scheduled_comparisons": {
+      "upstream-avx2": {
+        "median_baseline_over_scheduled": 1.5513869551062254,
+        "scheduled_wins": 29
+      },
+      "upstream-arith-keccak-avx512": {
+        "median_baseline_over_scheduled": 1.0984824915270337,
+        "scheduled_wins": 24
+      },
+      "upstream-avx512-x4": {
+        "median_baseline_over_scheduled": 0.9966840178374567,
+        "scheduled_wins": 15
+      },
+      "upstream-avx512-x1-x4": {
+        "median_baseline_over_scheduled": 0.9841137872666849,
+        "scheduled_wins": 14
+      },
+      "research-transpose": {
+        "median_baseline_over_scheduled": 1.0862779431090157,
+        "scheduled_wins": 25
+      },
+      "research-inplace": {
+        "median_baseline_over_scheduled": 1.1611573737066694,
+        "scheduled_wins": 25
+      },
+      "research-scheduled-upstream-x1": {
+        "median_baseline_over_scheduled": 0.9741435415912572,
+        "scheduled_wins": 12
+      }
+    }
+  }
+}

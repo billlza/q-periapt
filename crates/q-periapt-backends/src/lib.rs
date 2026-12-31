@@ -41,6 +41,13 @@ use shake::{
 };
 use x25519_dalek::{PublicKey, StaticSecret};
 
+// Keep the SDK on the existing backend boundary, including for optional operations.
+#[cfg(feature = "prepared-peer")]
+#[doc(hidden)]
+pub mod prepared_peer {
+    pub use q_periapt_mlkem_native_sys::{Error as NativeError, PeerSha3, PreparedPublicKey768};
+}
+
 mod contextbound_key;
 pub use contextbound_key::{ExpandedKeyImportError, PreparedMlKem768Key};
 mod streaming_sha3;
@@ -117,7 +124,7 @@ pub const DEFAULT_SUITE_ID_CSTR: &[u8] = b"ML-KEM-768+X25519\0";
 pub const ML_KEM_IMPLEMENTATION_ID: &str = q_periapt_mlkem_native_sys::IMPLEMENTATION_ID;
 
 /// ML-KEM implementation selected at runtime, including CPU/OS admission for
-/// the Linux AVX2 candidate. A build identity alone cannot prove AVX2 execution.
+/// the Linux AVX2 and AVX-512 candidates.
 pub fn ml_kem_active_implementation_id() -> &'static str {
     q_periapt_mlkem_native_sys::active_implementation_id()
 }

@@ -1,0 +1,138 @@
+{
+  "subject": "retained debug recovery frames",
+  "before_source_commit": "ba09aa8ab4e2bc70263ba76b43dab71725be5fba",
+  "after_source_commit": "dcb2643d592e890c27d726cd2a0acc9f019f5425",
+  "source_sha256": {
+    "research/continuity-identity-candidate/src/enrollment/managed_root/transition.rs": {
+      "before": "f2ebdd2f1455c73cd61ab184834afdccfb818e6c2530107fda0de08b18ec983c",
+      "after": "622a879f47c0e20b4b1f811b4857cd0a2cf0af79cab06cbe5bae2e17892ab4e7"
+    },
+    "research/continuity-identity-candidate/src/enrollment/account_root/transition.rs": {
+      "before": "152c4c45aee5de745740cd6bdb5bdfa5740d5078f689b942e19c441a5cb5c33e",
+      "after": "822fa0e83d56814b67e7fa7e4eaf13ab1e8685f25e8bb0a7bc2477d6ad9cb818"
+    },
+    "research/continuity-identity-candidate/src/durable/write_intent/account_root/transfer/parent.rs": {
+      "before": "c16a4f161ae705d7791621fd4e502e5500a31cf3f40ff376ece75e6847e3fed2",
+      "after": "38e03d4d2c447e27fcc0ff3e482c3ea898446c587b83208519714c4bb754f74e"
+    }
+  },
+  "rustc": [
+    "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "binary: rustc",
+    "commit-hash: 48a229ceaefd4985c50990b14116b6d856af0985",
+    "commit-date: 2026-09-01",
+    "host: x86_64-unknown-linux-gnu",
+    "release: 1.98.1",
+    "LLVM version: 22.1.8"
+  ],
+  "python_packages": {
+    "pyelftools": "0.32",
+    "capstone": "5.0.7"
+  },
+  "demangler": "GNU c++filt (GNU Binutils for Debian) 2.44",
+  "profile": {
+    "name": "dev",
+    "continuity_opt_level": 0,
+    "dependency_opt_level": 3,
+    "debug_assertions": true,
+    "overflow_checks": true
+  },
+  "features": [
+    "connection-tls",
+    "control-tls",
+    "anchor-tls"
+  ],
+  "build_argv": [
+    "cargo",
+    "rustc",
+    "--manifest-path",
+    "research/continuity-identity-candidate/Cargo.toml",
+    "--locked",
+    "--lib",
+    "--features",
+    "connection-tls,control-tls,anchor-tls",
+    "--",
+    "-C",
+    "llvm-args=--stack-size-section"
+  ],
+  "build_environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_TARGET_DIR": "task-local native-target",
+    "CARGO_HOME": "shared task dependency cache",
+    "PATH": "official standalone Rust 1.98.1 bin precedes system paths"
+  },
+  "measurement": "maximum RSP-relative CFA offset after the prologue minus the 8-byte return address; raw CIE/FDE bytes, CFA rows, object hashes and entry instructions retained",
+  "binary_sha256": {
+    "before": "19ac2a99bffac2546326aa25231612ec5153103129cb0ab97f2ff0dc13b4db0c",
+    "after": "90ae30d156a7987f444632930601f07bf960f5a963e758091593f9a5dd481cbf"
+  },
+  "selected_retained_frames": {
+    "before_bytes": 97096,
+    "after_bytes": 34760,
+    "reduction_bytes": 62336,
+    "reduction_percent": 64.20037900634424
+  },
+  "validation": [
+    {
+      "suite": "enrollment::account_root::tests::managed::transition",
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0,
+      "test_threads": 1,
+      "log": "boxed-managed-transition-tests.log"
+    },
+    {
+      "suite": "enrollment::account_root::tests::transition",
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0,
+      "test_threads": 1,
+      "log": "boxed-parent-transition-tests.log"
+    },
+    {
+      "check": "Clippy",
+      "arguments": [
+        "--locked",
+        "--all-features",
+        "--lib",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "log": "boxed-recovery-clippy.log"
+    },
+    {
+      "check": "Rust 1.98.1 rustfmt --check on all three changed files",
+      "exit_code": 0
+    },
+    {
+      "check": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "original_macos_incident": {
+    "workflow_run_id": 48644797552,
+    "job_id": 150347982965,
+    "artifact_sha256": "6465d860caac0eab4b183b8bb327806d53644ecc78bdf3688feb5000215fae72",
+    "process_signal": 10,
+    "label": "transition-retry",
+    "variant": "bound-transition",
+    "fault_instruction_known": false,
+    "backtrace_available": false,
+    "root_cause_confirmed": false,
+    "native_swift_validation_of_change": "not yet run; unchanged hosted macOS qualification required"
+  },
+  "measurement_limits": [
+    "These are selected function-frame reservations, not whole-thread peak stack or timing measurements.",
+    "The macOS arm64 original-binary measurements are not a before/after delta.",
+    "No claim that the observed SIGBUS is fixed."
+  ],
+  "original_log_sha256": {
+    "boxed-managed-transition-tests.log": "dfa91670f52c3fb9bb3d363caa697b4abd3acb4bc23e73ff7cd0041767a72446",
+    "boxed-parent-transition-tests.log": "0e883d79383c531c2759df7ab9cb46b7b00099902b6c36766a9e3a37a8252e72",
+    "boxed-recovery-build.log": "33e3b1fcf05120037542b6c250a5e7c6d104517581681c0f037aee9a70992711",
+    "boxed-recovery-clippy.log": "11a800ab3ae3ada5bd3dc243c1e1c21bb60fa883d9ef182c2da28783498d1893"
+  },
+  "log_normalization": "Only terminal blank lines removed for repository whitespace checks; all log content lines retained."
+}

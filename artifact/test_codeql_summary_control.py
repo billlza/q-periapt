@@ -521,14 +521,18 @@ class EvaluationEvidenceTests(unittest.TestCase):
             def stop_after_environment(codeql, bundle, database, selected_root, environment):
                 environments.append(environment.copy())
                 raise RuntimeError("stop after independent environment inspection")
-            with patch.dict(os.environ, {"RUNNER_TEMP": str(root), "GH_TOKEN": "download-token"}):
+            credentials = {"GH_TOKEN": "download-token", "GITHUB_TOKEN": "github-token",
+                           "CODEQL_REGISTRIES_AUTH": "registry-token",
+                           "CODEQL_EXTERNAL_REPOSITORY_TOKEN": "repository-token"}
+            with patch.dict(os.environ, {"RUNNER_TEMP": str(root), **credentials}):
                 with patch.object(control, "prepare_database", return_value=(output / "database", {})):
                     with patch.object(control, "admit_tool", side_effect=stop_after_environment):
                         with self.assertRaises(RuntimeError):
                             control.evaluate(Path("/unused/codeql"), Path("/unused/tool.tar.zst"), output, "heap-2048")
             self.assertEqual(len(environments), 1)
-            self.assertNotIn("GH_TOKEN", environments[0])
-            self.assertNotIn("download-token", environments[0].values())
+            for name, value in credentials.items():
+                self.assertNotIn(name, environments[0])
+                self.assertNotIn(value, environments[0].values())
             self.assertEqual(environments[0]["HOME"], str(output / "home"))
             self.assertEqual(environments[0]["TMPDIR"], str(output / "tmp"))
 

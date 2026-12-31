@@ -1,0 +1,125 @@
+{
+  "total_count": 6,
+  "artifacts": [
+    {
+      "id": 16648897289,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY0ODg5NzI4OQ==",
+      "name": "windows-installed-c-windows-2022-release",
+      "size_in_bytes": 20066456,
+      "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16648897289",
+      "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16648897289/zip",
+      "expired": false,
+      "digest": "sha256:bfd632b8805f8682978a336756eb179342134516af2edbe8ac91abd1418ab86c",
+      "created_at": "2026-12-13T01:20:52Z",
+      "updated_at": "2026-12-13T01:20:52Z",
+      "expires_at": "2027-03-12T21:25:34Z",
+      "workflow_run": {
+        "id": 49028217533,
+        "repository_id": 1279236693,
+        "head_repository_id": 1279236693,
+        "head_branch": "maintenance/release-ci-recovery",
+        "head_sha": "c3ee37bfed36190e171bcf9d57a420e120d626ce"
+      }
+    },
+    {
+      "id": 16648734929,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY0ODczNDkyOQ==",
+      "name": "windows-installed-c-windows-2022-debug",
+      "size_in_bytes": 20854877,
+      "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16648734929",
+      "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16648734929/zip",
+      "expired": false,
+      "digest": "sha256:f252801dd0a1d4a14ed355b3fe42184576dc106daadbfccb0c7a15fe4ea71c07",
+      "created_at": "2026-12-13T01:22:00Z",
+      "updated_at": "2026-12-13T01:22:00Z",
+      "expires_at": "2027-03-12T21:25:34Z",
+      "workflow_run": {
+        "id": 49028217533,
+        "repository_id": 1279236693,
+        "head_repository_id": 1279236693,
+        "head_branch": "maintenance/release-ci-recovery",
+        "head_sha": "c3ee37bfed36190e171bcf9d57a420e120d626ce"
+      }
+    },
+    {
+      "id": 16648399702,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY0ODM5OTcwMg==",
+      "name": "windows-installed-c-windows-2025-debug",
+      "size_in_bytes": 20845985,
+      "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16648399702",
+      "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16648399702/zip",
+      "expired": false,
+      "digest": "sha256:033de2918ba3789e427c3a491296edeb1a250270195430270acef905c106dff9",
+      "created_at": "2026-12-13T01:25:17Z",
+      "updated_at": "2026-12-13T01:25:17Z",
+      "expires_at": "2027-03-12T21:25:34Z",
+      "workflow_run": {
+        "id": 49028217533,
+        "repository_id": 1279236693,
+        "head_repository_id": 1279236693,
+        "head_branch": "maintenance/release-ci-recovery",
+        "head_sha": "c3ee37bfed36190e171bcf9d57a420e120d626ce"
+      }
+    },
+    {
+      "id": 16647690891,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY0NzY5MDg5MQ==",
+      "name": "windows-installed-c-windows-2025-release",
+      "size_in_bytes": 20056317,
+      "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16647690891",
+      "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16647690891/zip",
+      "expired": false,
+      "digest": "sha256:b304df3ef109386d144a3a35e8f403040cc5f8d9dd3f0b64bc16958dd478c322",
+      "created_at": "2026-12-13T00:36:22Z",
+      "updated_at": "2026-12-13T00:36:22Z",
+      "expires_at": "2027-03-12T21:25:34Z",
+      "workflow_run": {
+        "id": 49028217533,
+        "repository_id": 1279236693,
+        "head_repository_id": 1279236693,
+        "head_branch": "maintenance/release-ci-recovery",
+        "head_sha": "c3ee37bfed36190e171bcf9d57a420e120d626ce"
+      }
+    },
+    {
+      "id": 16645858011,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY0NTg1ODAxMQ==",
+      "name": "windows-installed-input",
+      "size_in_bytes": 9568756,
+      "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16645858011",
+      "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16645858011/zip",
+      "expired": false,
+      "digest": "sha256:baac72f86b42807449f5e1717463e6d0d1dc7240c1b705ec141edc4fbf9746b0",
+      "created_at": "2026-12-13T00:07:16Z",
+      "updated_at": "2026-12-13T00:07:16Z",
+      "expires_at": "2027-03-12T21:25:34Z",
+      "workflow_run": {
+        "id": 49028217533,
+        "repository_id": 1279236693,
+        "head_repository_id": 1279236693,
+        "head_branch": "maintenance/release-ci-recovery",
+        "head_sha": "c3ee37bfed36190e171bcf9d57a420e120d626ce"
+      }
+    },
+    {
+      "id": 16643885085,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY0Mzg4NTA4NQ==",
+      "name": "windows-sdk-package",
+      "size_in_bytes": 5723933,
+      "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16643885085",
+      "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16643885085/zip",
+      "expired": false,
+      "digest": "sha256:53d7afaa9bad293ab6d39aa8b6d23222adccc081f9dace221efbf8633491fa46",
+      "created_at": "2026-12-12T22:57:56Z",
+      "updated_at": "2026-12-12T22:57:56Z",
+      "expires_at": "2027-03-12T21:25:34Z",
+      "workflow_run": {
+        "id": 49028217533,
+        "repository_id": 1279236693,
+        "head_repository_id": 1279236693,
+        "head_branch": "maintenance/release-ci-recovery",
+        "head_sha": "c3ee37bfed36190e171bcf9d57a420e120d626ce"
+      }
+    }
+  ]
+}

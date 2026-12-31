@@ -79,8 +79,8 @@ PINNED_UPLOAD_ARTIFACT_ACTION = (
     "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2"
 )
 PINNED_CODEQL_ACTION = (
-    "github/codeql-action/{action}@33d7b85da1a04171e211befe2c739303b9a4c066 "
-    "# v4.39.3"
+    "github/codeql-action/{action}@536ab0cf61cdc964bbc218ac93b5274e7c297b2c "
+    "# v4.39.7"
 )
 PINNED_SETUP_JAVA_ACTION = (
     "actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0"
@@ -1142,15 +1142,18 @@ def _immutable_workflow_reference(
         r"\./(\.github/workflows/[A-Za-z0-9_-][A-Za-z0-9_.-]*\.ya?ml)",
         reference,
     )
-    if local is None or local.group(1) not in tracked:
+    relative = (".github/actions/rust-toolchain-retry/action.yml"
+                if reference == "./.github/actions/rust-toolchain-retry"
+                else local.group(1) if local is not None else None)
+    if relative is None or relative not in tracked:
         return False
     # A local reusable workflow resolves to the caller's exact commit. Its
     # syntax/inputs are checked by actionlint; this gate checks source identity.
-    target = root / local.group(1)
+    target = root / relative
     return (
         target.is_file()
         and not target.is_symlink()
-        and target.resolve() == root.resolve() / local.group(1)
+        and target.resolve() == root.resolve() / relative
     )
 
 
@@ -1176,9 +1179,10 @@ class BoundVerifierWiringTests(unittest.TestCase):
 
     def test_every_workflow_action_is_full_sha_pinned(self) -> None:
         tracked = set(subprocess.check_output(
-            ["git", "ls-files", "-z", "--", ".github/workflows"], cwd=ROOT,
+            ["git", "ls-files", "-z", "--", ".github/workflows", ".github/actions"], cwd=ROOT,
         ).decode("utf-8").split("\0"))
         workflows = sorted((ROOT / ".github" / "workflows").glob("*.y*ml"))
+        workflows += sorted((ROOT / ".github" / "actions").rglob("action.yml"))
         self.assertTrue(workflows)
         action_count = 0
         for workflow in workflows:
@@ -1329,6 +1333,7 @@ class BoundVerifierWiringTests(unittest.TestCase):
                 "gradle test --project-dir bindings/kotlin",
             ),
             (CI_WORKFLOW, "bindings-android-aar", 21, "sh artifact/android-aar.sh"),
+            (CI_WORKFLOW, "bindings-android-gradle", 21, "sh artifact/python-run.sh artifact/android_sdk_package.py"),
             (
                 CI_WORKFLOW,
                 "bindings-android-runtime-16k",
@@ -1360,11 +1365,14 @@ class BoundVerifierWiringTests(unittest.TestCase):
                 )
                 setup_name = f"Set up Java {version} LTS"
                 setup = extract_named_workflow_step(job, setup_name)
+                setup_id = ("        id: android_java\n" if job_name in
+                            ("bindings-android-gradle", "bindings-android-runtime-16k") else "")
                 self.assertEqual(
                     setup.rstrip(),
                     (
                         f"      - name: {setup_name}\n"
                         f"{condition}"
+                        f"{setup_id}"
                         f"        uses: {PINNED_SETUP_JAVA_ACTION}\n"
                         "        with:\n"
                         "          distribution: temurin\n"
@@ -1576,7 +1584,7 @@ class BoundVerifierWiringTests(unittest.TestCase):
         self.assertEqual(other_languages.count(action.format(action="init")), 1)
         self.assertEqual(other_languages.count(action.format(action="analyze")), 1)
         self.assertIn("tools: linked", other_languages)
-        self.assertIn('version --format=terse)" = "2.27.4"', other_languages)
+        self.assertIn('version --format=terse)" = "2.27.7"', other_languages)
 
         self.assertIn("runs-on: ${{ matrix.runner }}", rust)
         for entry in (
@@ -1596,7 +1604,10 @@ class BoundVerifierWiringTests(unittest.TestCase):
             self.assertIn("CODEQL_EXPECTED_COMMIT: ${{ github.sha }}", job)
             self.assertIn(action.format(action="setup-codeql"), job)
         for job in (rust, macos_prepare):
-            self.assertIn(PINNED_CANONICAL_RUST_ACTION, job)
+            self.assertIn("uses: ./.github/actions/rust-toolchain-retry", job)
+            setup_identity = extract_named_workflow_step(job, "Verify the pinned Rust setup action")
+            self.assertIn(hashlib.sha256((ROOT / ".github/actions/rust-toolchain-retry/action.yml").read_bytes()).hexdigest(),
+                          setup_identity)
             self.assertIn("toolchain: 1.99.0", job)
             self.assertIn("components: rust-src", job)
         self.assertIn("targets: ${{ matrix.rust_target }}", rust)
@@ -1605,15 +1616,16 @@ class BoundVerifierWiringTests(unittest.TestCase):
         self.assertIn("gcc-mingw-w64-x86-64-posix binutils-mingw-w64-x86-64", windows_tools)
         self.assertIn(
             "tools: https://github.com/github/codeql-action/releases/download/"
-            "codeql-bundle-v2.27.4/codeql-bundle-${{ matrix.bundle }}.tar.gz", rust)
+            "codeql-bundle-v2.27.7/codeql-bundle-${{ matrix.bundle }}.tar.gz", rust)
         for job, bundle in ((macos_prepare, "osx64"), (macos_analysis, "linux64")):
-            self.assertIn("codeql-bundle-v2.27.4/codeql-bundle-" + bundle + ".tar.gz", job)
+            self.assertIn("codeql-bundle-v2.27.7/codeql-bundle-" + bundle + ".tar.gz", job)
         dependencies = extract_named_workflow_step(macos_prepare, "Install macOS analysis build dependencies")
         self.assertIn('test "$(uname -m)" = arm64', dependencies)
         # Every independently successful target and the coverage validator
         # must precede publication. Analysis has no upload authority.
         for job in (rust, macos_prepare, macos_analysis):
-            self.assertNotIn("security-events:", job)
+            self.assertEqual(re.findall(r"^      security-events: (.+)$", job, re.MULTILINE),
+                             ["read"], "Rust analysis requires read-only CodeQL configuration access")
             self.assertNotIn("upload-sarif", job)
             self.assertNotIn(action.format(action="analyze"), job)
         for job in (rust, macos_prepare, macos_analysis, publication):
@@ -1684,7 +1696,7 @@ class BoundVerifierWiringTests(unittest.TestCase):
         for name in ("CODEQL_BINARY", "CODEQL_DATABASE_LOCATIONS", "CODEQL_RUNNER_TEMP"):
             self.assertNotIn('os.environ.get("' + name + '"', quality_source)
         self.assertEqual(str(codeql_rust_quality.FIXED_CODEQL_BINARY),
-                         "/opt/hostedtoolcache/CodeQL/2.27.4/x64/codeql/codeql")
+                         "/opt/hostedtoolcache/CodeQL/2.27.7/x64/codeql/codeql")
         self.assertEqual(str(codeql_rust_quality.FIXED_CODEQL_DATABASE),
                          "/home/runner/work/_temp/qperiapt-codeql-database/rust")
         self.assertEqual(str(codeql_rust_quality.FIXED_RUNNER_TEMP), "/home/runner/work/_temp")
@@ -1706,6 +1718,21 @@ class BoundVerifierWiringTests(unittest.TestCase):
                 with self.subTest(mutation=original), mock.patch(__name__ + ".CODEQL_WORKFLOW", workflow), \
                         self.assertRaisesRegex(AssertionError, "not found"):
                     self.test_rust_codeql_analysis_has_a_fail_closed_database_quality_gate()
+
+    def test_rust_codeql_analysis_rejects_publication_authority(self) -> None:
+        source = CODEQL_WORKFLOW.read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temporary:
+            workflow = pathlib.Path(temporary) / "codeql.yml"
+            for name in ("rust", "rust-macos-prepare", "rust-macos-analyze"):
+                with self.subTest(job=name):
+                    job = extract_workflow_job(source, name)
+                    grant = "      security-events: read\n"
+                    self.assertEqual(job.count(grant), 1)
+                    escalated = job.replace(grant, "      security-events: write\n")
+                    workflow.write_text(source.replace(job, escalated, 1), encoding="utf-8")
+                    with mock.patch(__name__ + ".CODEQL_WORKFLOW", workflow), \
+                            self.assertRaisesRegex(AssertionError, "read-only CodeQL configuration access"):
+                        self.test_rust_codeql_analysis_has_a_fail_closed_database_quality_gate()
 
     def test_rust_codeql_publication_rejects_wrong_target_categories(self) -> None:
         source = CODEQL_WORKFLOW.read_text(encoding="utf-8")
@@ -1762,13 +1789,13 @@ class BoundVerifierWiringTests(unittest.TestCase):
         normalized = " ".join(guide.split())
         self.assertIn("## Rust CodeQL analysis boundary", guide)
         self.assertIn("separate native Linux, Apple Silicon macOS, `wasm32-unknown-unknown` and `x86_64-pc-windows-gnu` jobs", normalized)
-        self.assertIn("CodeQL 2.27.4 bundle and Rust 1.99.0 sysroot", normalized)
+        self.assertIn("CodeQL 2.27.7 bundle and Rust 1.99.0 sysroot", normalized)
         self.assertIn("actual target with warnings denied", normalized)
         self.assertIn(
             f"{codeql_rust_quality.EXPECTED_TRACKED_RUST_SOURCE_COUNT} tracked `.rs` files",
             normalized)
         for boundary in (
-            "all 39 pinned security-extended queries, including full `SummaryStats`",
+            "all 40 pinned security-extended queries, including full `SummaryStats`",
             "every expected fresh BQRS result is required",
             "A separate job requires all four complete profiles before publication",
             "a newer incomplete profile never falls back to an older result",
@@ -2249,11 +2276,11 @@ class BoundVerifierWiringTests(unittest.TestCase):
         workflow = CI_WORKFLOW.read_text(encoding="utf-8")
         job = extract_workflow_job(workflow, "bindings-android-runtime-16k")
 
-        self.assertIn("    needs: bindings-android-aar\n", job)
+        self.assertIn("    needs: [bindings-android-aar, bindings-android-gradle]\n", job)
         self.assertIn("    runs-on: ubuntu-24.04\n", job)
         self.assertIn("    timeout-minutes: 60\n", job)
         download_steps = extract_action_steps(job, "actions/download-artifact")
-        self.assertEqual(len(download_steps), 1)
+        self.assertEqual(len(download_steps), 2)
         self.assertEqual(
             download_steps[0],
             f"      - uses: {PINNED_DOWNLOAD_ARTIFACT_ACTION}\n"
@@ -2263,6 +2290,53 @@ class BoundVerifierWiringTests(unittest.TestCase):
             "          skip-decompress: true\n"
             "          digest-mismatch: error\n",
         )
+        self.assertEqual(
+            download_steps[1],
+            f"      - uses: {PINNED_DOWNLOAD_ARTIFACT_ACTION}\n"
+            "        with:\n"
+            "          artifact-ids: ${{ needs.bindings-android-gradle.outputs.modules_id }}\n"
+            "          path: target/android-gradle-incoming\n"
+            "          skip-decompress: true\n"
+            "          digest-mismatch: error\n",
+        )
+        seed = extract_workflow_job(workflow, "bindings-android-gradle")
+        self.assertIn("    needs: bindings-android-aar\n", seed)
+        self.assertIn("    runs-on: ubuntu-24.04\n", seed)
+        self.assertEqual(extract_action_steps(seed, "actions/download-artifact"), [download_steps[0]])
+        self.assertIn("modules_id: ${{ steps.upload_modules.outputs.artifact-id }}", seed)
+        self.assertIn("modules_sha256: ${{ steps.upload_modules.outputs.artifact-digest }}", seed)
+        self.assertIn("EXPECTED_MODULES_SHA256: ${{ needs.bindings-android-gradle.outputs.modules_sha256 }}", job)
+        self.assertLess(job.index('[[ "$MODULES_ID" =~ ^[1-9][0-9]*$ ]]'), job.index(download_steps[1]))
+        self.assertLess(job.index('[[ "$MODULES_SHA256" =~ ^[0-9a-f]{64}$ ]]'), job.index(download_steps[1]))
+        self.assertLess(job.index(download_steps[1]), job.index("artifact/android_gradle_cache.py restore"))
+        self.assertLess(job.index("artifact/android_gradle_cache.py restore"), job.index("artifact/android_sdk_package.py"))
+        self.assertIn('--sdk "$ANDROID_HOME" --gradle "$wrapper" --offline', job)
+        self.assertNotIn("--offline", seed)
+        self.assertNotIn("continue-on-error", seed)
+        self.assertNotIn("github-token:", seed)
+        self.assertNotIn("run-id:", seed)
+        self.assertLess(seed.index("android_gradle_cache.py preflight"), seed.index("android_sdk_package.py"))
+        self.assertLess(seed.index("android_sdk_package.py"), seed.index("android_gradle_cache.py produce"))
+        self.assertLess(seed.index("android_gradle_cache.py produce"), seed.index("id: upload_modules"))
+        self.assertIn("archive: false", seed)
+        self.assertIn("target/android-gradle-seed/android-sdk-021-modules.zip", seed)
+        self.assertIn("target/sdk-android-package/*.stderr", seed)
+        for part in (job, seed):
+            self.assertEqual(part.count("artifact/android_sdk_package.py"), 1)
+            self.assertEqual(part.count("SETUP_JAVA_HOME: ${{ steps.android_java.outputs.path }}"), 1)
+            selection = (
+                'test "$JAVA_HOME" = "$SETUP_JAVA_HOME"',
+                'selected_java_home=$(realpath -e -- "$SETUP_JAVA_HOME")',
+                'export SETUP_JAVA_HOME="$selected_java_home"',
+                'export JAVA_HOME="$selected_java_home"',
+                'export PATH="$JAVA_HOME/bin:$PATH"',
+                'artifact/android_gradle_cache.py',
+            )
+            positions = [part.index(line) for line in selection]
+            self.assertEqual(positions, sorted(positions))
+            self.assertIn('--aar-sha256 "$EXPECTED_AAR_SHA256"', part)
+            self.assertIn('--manifest-sha256 "$EXPECTED_MANIFEST_SHA256"', part)
+            self.assertNotIn("actions/cache", part)
         extractor = extract_named_workflow_step(
             job, "Strictly extract the same-run Android AAR artifact"
         )
@@ -2275,6 +2349,7 @@ class BoundVerifierWiringTests(unittest.TestCase):
             "        run: sh artifact/python-run.sh "
             "artifact/workflow_artifact.py android-sdk-021-aar\n",
         )
+        self.assertEqual(extract_named_workflow_step(seed, "Strictly extract the same-run Android AAR artifact"), extractor)
         self.assertNotIn("merge-multiple:", download_steps[0])
         self.assertNotIn("          run-id:", job)
         self.assertNotIn("          github-token:", job)
@@ -2528,7 +2603,7 @@ class BoundVerifierWiringTests(unittest.TestCase):
         combined = "\n".join(workflow_sources.values())
         expected = {
             ".github/workflows/abi2-platform-candidate.yml": 1,
-            ".github/workflows/ci.yml": 3,
+            ".github/workflows/ci.yml": 4,
             ".github/workflows/continuity-android-installed.yml": 1,
         }
         # Same-run Continuity and explicit cohort replay each provision the NDK.
@@ -5873,6 +5948,8 @@ with _temporary_release_test_directories(parents):
             with self.subTest(workflow=path.name):
                 source = path.read_text(encoding="utf-8")
                 steps = extract_action_steps(source, PINNED_CANONICAL_RUST_ACTION)
+                # The retry wrapper is separately bound to the same action SHA.
+                steps += extract_action_steps(source, "./.github/actions/rust-toolchain-retry")
                 minimum = []
                 if path == CI_WORKFLOW:
                     swift = extract_workflow_job(source, "continuity-installed-swift")
@@ -6543,6 +6620,13 @@ with _temporary_release_test_directories(parents):
                 CI_WORKFLOW,
                 "bindings-android-aar",
                 ("Android AAR/JNI packaging proof",),
+                False,
+            ),
+            (
+                CI_WORKFLOW,
+                "bindings-android-gradle",
+                ("Strictly extract the same-run Android AAR artifact",
+                 "Qualify the installed SDK and stage only its resolved Gradle modules"),
                 False,
             ),
             (

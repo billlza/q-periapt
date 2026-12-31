@@ -109,6 +109,11 @@ private int metric(string name) {
     "Non-unique certain type information"
   )
   or
+  name = "type_escaping_parameter" and
+  result = TypeInferenceConsistency::getTypeInferenceInconsistencyCounts(
+    "Escaping type parameter"
+  )
+  or
   name = "cfg_inconsistencies" and
   result = sum(string type | | CfgConsistency::getCfgInconsistencyCounts(type))
   or

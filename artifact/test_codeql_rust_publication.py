@@ -182,6 +182,22 @@ class RustPublicationTests(unittest.TestCase):
         self.assertEqual(paired["summary_plan_manifest_sha256"], "f" * 64)
         self.assertEqual(set(paired["profile_inputs"]), set(publication.TARGETS))
 
+    def test_publication_reads_each_source_and_emitted_receipt_once(self) -> None:
+        with mock.patch.object(publication.sdk, "snapshot", wraps=publication.sdk.snapshot) as snapshots:
+            output = self.publish()
+        reads = [call.args[0] for call in snapshots.call_args_list]
+        for relative in self.sources:
+            self.assertEqual(reads.count(self.root / relative), 1, relative)
+        paired = self.read(output / "PAIRED_QUALITY.json")
+        for name, directory in self.paths.items():
+            for filename in ("PROFILE.json", "ANALYSIS.json", "results.sarif"):
+                self.assertEqual(reads.count(directory / filename), 1, filename)
+            record = paired["profile_inputs"][name]
+            self.assertEqual(record["profile_sha256"], self.digest(directory / "PROFILE.json"))
+            self.assertEqual(record["analysis_sha256"], self.digest(directory / "ANALYSIS.json"))
+            self.assertEqual(self.read(directory / "ANALYSIS.json")["sarif_sha256"],
+                             self.digest(output / (name + ".sarif")))
+
     def test_any_plan_validator_failure_stops_before_publication(self) -> None:
         self.official_analysis()
         for rejected in publication.TARGETS:

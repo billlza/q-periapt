@@ -1,0 +1,26 @@
+{
+  "changed_paths": [
+    {
+      "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+      "postimage_sha256": "8eb77b3c141bfdfbef0040fb7e9930a1ee0171181e055ae89d0441e1a627e69a",
+      "preimage_sha256": "e526b6959057d5a96deebfb3b93cb196e6592d08060e6063bba402b829b84e3e"
+    },
+    {
+      "path": "research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+      "postimage_sha256": "0bc6ae773ab791fdf1c5cffa00232667a5d08d95f46bd77cacd4f2b56122811c",
+      "preimage_sha256": "2cb0cb114e76b49f7fafae71f83cca944cd72b2d141c00acd32f7e3fcfc5e883"
+    },
+    {
+      "path": "research/continuity-identity-candidate/tests/owned_connection/replacement.rs",
+      "postimage_sha256": "c07a20c139fe29eb454d094bc06b9bc962b668f875aeb2b6ed0fb9348d3bd699",
+      "preimage_sha256": "49ea89828296fa54615d1deb65210f26ff0df92ca3dfc4ac2193c2ea0fb127b3"
+    }
+  ],
+  "final_checked_add_change_does_not_change_command_arguments": true,
+  "final_patch_parent": "e6703982756a0daf65381f0b5a3c7810bcbca3be",
+  "followup_commit": "b003f4e44bde8ce778b10f6528b36bc579701143",
+  "no_command_constructor_or_argument_lines_added_or_removed": true,
+  "note": "This verified storage-handle change moves some physical line numbers. The six alert identities remain their original scan positions plus stable function/argument roles. No fresh post-followup scan is claimed.",
+  "previous_reviewed_patch_commit": "6c10246f5baffae38617a9c36b32ee1a9a6ba341",
+  "reviewed_source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6"
+}

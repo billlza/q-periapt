@@ -19,6 +19,33 @@ Despite the `-sys` suffix, raw C declarations are private. Callers use
 `MlKem512`, `MlKem768`, or `MlKem1024` and provide all output storage in place.
 An error always leaves every output filled with zeroes.
 
+## Experimental one-shot encapsulation in the 0.3 source tree
+
+Enable `portable-one-shot` on the SDK, backend or sys crate to test ML-KEM-768
+on `x86_64-unknown-linux-gnu` without SIMD dispatch or on
+`aarch64-unknown-linux-musl`. Both use portable C. Use the existing
+encapsulation API with an encoded key. No stored peer or new caller state
+is required. The active ID for this configuration is
+`mlkem-native-2.1.0/portable-c+qp-768-one-shot`. The feature is off by default.
+On other targets and in AVX2 or AVX-512 dispatch builds, the original
+implementation takes precedence. Verify the active ID before measuring.
+
+On `aarch64-unknown-linux-gnu` and `aarch64-apple-darwin`, enable
+`aarch64-one-shot` to keep native arithmetic and the platform FIPS 202
+assembly. The native ID gains the suffix `+qp-768-one-shot`. This feature
+is off by default. Android and iOS keep their existing implementations.
+
+Both bridges unpack the public vector once and check all 768 coefficients
+before using them. In portable C, bit 12 of x + 767 is set exactly when
+the 12-bit coefficient x is at least 3329. The ARM code reads 48 groups
+of 24 bytes, restores the even and odd coefficients in order and checks
+that their maximum is below 3329. The last 32 bytes are the seed for the
+transposed public matrix in both cases. The arithmetic, noise sampling,
+encoding and workspace cleanup are shared with prepared encapsulation.
+Key generation, decapsulation and the 512 and 1024 parameter sets keep
+their upstream entry points. The candidate still needs binary timing
+qualification and a cumulative stack bound before default enablement.
+
 ## Security boundary
 
 - All upstream KEM entry points and parameter-dependent helpers have static
@@ -127,6 +154,30 @@ This new dispatcher and its assembly are integration TCB; upstream proofs do
 not by themselves verify this integration.
 
 See [candidate validation and open gates](https://github.com/billlza/q-periapt/blob/v0.2.0-verified-cohort/docs/SDK_X86_CANDIDATE.md).
+
+## Linux x86-64 chained implementation
+
+On `x86_64-unknown-linux-gnu`, build the SDK with
+`cargo build --locked --release -p q-periapt-sdk --features linux-x86_64-avx512`.
+The FFI and backend crates expose the same opt-in feature. This adds chained
+NTT tiles, inverse NTT, cache and dot products, the 12-bit codec, register
+Keccak permutations and a public matrix sampler to the existing dispatch.
+The wire format and public ABI stay unchanged.
+
+The dispatcher checks every AVX2 prerequisite above plus AVX-512F, DQ, BW,
+VL, VBMI and VBMI2. The OS must preserve the XMM, YMM, opmask and ZMM
+register state. With partial support the dispatcher uses the original AVX2
+or portable implementation. Only public matrix XOF bytes enter the
+variable-count sampler.
+
+The build ID is `mlkem-native-2.1.0/x86_64-chained+avx2+portable-dispatch`.
+Use `q_periapt_backends::ml_kem_active_implementation_id()` to identify the
+path in the running process. The new tier reports
+`mlkem-native-2.1.0/x86_64-chained-avx512`. The native qualification job
+requires that tier, exercises all three bridges, checks the release archive
+against the experimental machine code and records measurements by CPU.
+Binary equivalence covers the listed operators. Separate constant-time
+qualification of the active binary is required before default enablement.
 
 ## Vendored source
 

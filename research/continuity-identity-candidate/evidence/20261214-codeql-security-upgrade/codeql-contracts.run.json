@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/home/agent/.local/bin/python3.14",
+    "-W",
+    "error",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "artifact",
+    "-p",
+    "test_codeql*.py",
+    "-v"
+  ],
+  "elapsed_seconds": 17.1549706159999,
+  "python_version": "3.14.7 (main, Sep 29 2026, 15:01:40) [Clang 22.1.3 ]",
+  "returncode": 0,
+  "source_patch_sha256": "f8a7fafc4b0fc4b39a19965e57d5a95261457e42c0e2d0ae4017553ce829561c",
+  "started_at_utc": "2026-12-14T20:12:48.401501+00:00",
+  "stderr_sha256": "fba950c115100f6b62891b4ee96ebacd75ad896d743091e7dde49122adaebfdf",
+  "stdout_sha256": "7f06c47400f3d249fd37d11b50575cdfa89bd31ccf89d29783938c28c4b9fed1"
+}

@@ -1,0 +1,28 @@
+{
+  "benchmark_code": [
+    {
+      "matches_measured_implementation": true,
+      "path": "research/mlkem-backend-comparison/compare.py",
+      "sha256": "1326ec1fbe7fc9d2c4cdb1c6ef993f51f6d19e9070bf6f52350e34e580b50b7d"
+    },
+    {
+      "matches_measured_implementation": true,
+      "path": "research/mlkem-backend-comparison/upstream_fips512.h",
+      "sha256": "f2fdcd5e0c750f35dc8684cc57fd321dabf535fd84b84c7f2c98e733ea59257e"
+    }
+  ],
+  "measured_parent": "dd28449a48000f06914c5caa2b7a22741b7cf1ae",
+  "measured_source_bundle_sha256": "68a9c94c2a8e2704fa442b99a30a454d5cbe60118496cf7aa937c75e571a46e9",
+  "source_census": {
+    "archived_rust": 68,
+    "current_rust": 1201,
+    "scope": "Separate CodeQL source-count repair; no measured Rust/C/header input changed.",
+    "total_rust": 1269
+  },
+  "workflow": {
+    "change": "Always upload the manual comparison artifact after failure. All compilation, qualification and measurement commands are byte-identical.",
+    "measured_sha256": "119fcaf61f71ec8b7502fe7f3436d59b02e59b529826a7868c1f8fed52e56ad6",
+    "path": ".github/workflows/forward-ntt.yml",
+    "published_sha256": "ade7fe5465bce7f8a1f9af82b5df0c333e6a6fe08b85f11911f892d2dd297c29"
+  }
+}

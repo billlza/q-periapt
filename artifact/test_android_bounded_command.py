@@ -1853,6 +1853,13 @@ class AndroidBoundedCommandTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         output = self.proof / "adb-instrumentation.txt"
         self.assertEqual(output.read_bytes(), b"stdout\nstderr\n")
+        failed = commands._write_operation(
+            self.layout, capability, spec,
+            (shell, "-c", "printf 'failure stdout\\n'; printf 'failure stderr\\n' >&2; exit 7"), 5,
+        )
+        self.assertEqual(failed.returncode, 7)
+        failure_output = b"failure stdout\nfailure stderr\n"
+        self.assertEqual(output.read_bytes(), failure_output)
         # The same fixed budget must cover stderr. A limit failure must leave
         # the previous committed output untouched rather than publish a prefix.
         limited = replace(
@@ -1864,7 +1871,7 @@ class AndroidBoundedCommandTests(unittest.TestCase):
                 (shell, "-c", "printf '%064d' 0 >&2"), 5,
             )
         self.assertEqual(raised.exception.kind, "output_limit")
-        self.assertEqual(output.read_bytes(), b"stdout\nstderr\n")
+        self.assertEqual(output.read_bytes(), failure_output)
 
     def test_package_state_maps_only_bounded_timeout_to_retryable(self) -> None:
         with mock.patch.object(
@@ -4869,6 +4876,45 @@ esac
         capability = replace(self.load_capability(), adb_profile="linux-system")
         context = replace(context, capability=replace(context.capability, adb_profile="linux-system"))
         return receipt, capability, context, process
+
+    def test_framework_preinstall_waits_past_the_16k_restart_without_extending_the_deadline(self) -> None:
+        first = self._framework_guest_sample(pid=549, started=1334)
+        recovered = self._framework_guest_sample(pid=3954, started=6350)
+        receipt, capability, context, process = self._gc_owner_fixture()
+        for profile, restart, timeout, expected_time, expected_code in (
+            ("api35-16k", 32, 120, 84, 0),
+            ("api35-16k", 44, 120, 96, 0),
+            ("api35-16k", 46, 120, 98, 0),
+            ("api35-16k", 46, 98, 98, 1),  # equality cannot extend the deadline
+            ("api35-16k", 32, 60, 60, 1),
+            ("api35-16k", 120, 120, 52, 0),
+            ("api23-4k", 32, 120, 5, 0),
+        ):
+            clock = [0.0]
+            avd = state.runtime_avd_name("linux-system", "x86_64", profile)
+            with (
+                self.subTest(profile=profile, restart=restart, timeout=timeout),
+                contextlib.redirect_stdout(io.StringIO()),
+                mock.patch.object(state, "load_capability", return_value=capability),
+                mock.patch.object(state, "load_owned_runtime_receipt", return_value=replace(receipt, avd_name=avd)),
+                mock.patch.object(commands, "_validate_client_environment"),
+                mock.patch.object(commands, "_validate_tool_and_apk"),
+                mock.patch.object(commands, "_validate_owned_adb_server_for_client"),
+                mock.patch.object(commands, "_validate_recovery_receipt", return_value=context),
+                mock.patch.object(commands, "_same_receipt_process", return_value=process),
+                mock.patch.object(commands, "_revalidate_emulator_transport_identity") as guard,
+                mock.patch.object(commands.time, "monotonic", side_effect=lambda: clock[0]),
+                mock.patch.object(commands.time, "sleep", side_effect=lambda s: clock.__setitem__(0, clock[0] + s)),
+                mock.patch.object(commands, "capture_stdout", side_effect=[first] * restart + [recovered] * 53) as query,
+                mock.patch.object(commands, "run") as install,
+            ):
+                result = commands.invoke_operation(commands.AndroidOperation.WAIT_FRAMEWORK_READY,
+                                                   run_id=self.run_id, timeout_seconds=timeout)
+                self.assertEqual(result.returncode, expected_code)
+                self.assertEqual(clock[0], expected_time)
+                self.assertEqual(guard.call_count, 2 * query.call_count)
+                self.assertTrue(all(call.kwargs["deadline"] == timeout for call in guard.call_args_list))
+                install.assert_not_called()
 
     def test_emulator_gc_preparation_requires_a_new_boot_and_actual_cc_before_sdk(self) -> None:
         before = self._gc_guest_sample()

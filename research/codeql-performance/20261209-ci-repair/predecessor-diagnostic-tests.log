@@ -1,0 +1,63 @@
+extract invoked at 2026-12-09T16:37:09.307+00:00 (bound 900s)
+extract complete
+Fextract invoked at 2026-12-09T16:37:09.317+00:00 (bound 900s)
+extract complete
+Fextract invoked at 2026-12-09T16:37:09.328+00:00 (bound 900s)
+extract invoked at 2026-12-09T16:37:09.338+00:00 (bound 900s)
+extract complete
+Fextract invoked at 2026-12-09T16:37:09.348+00:00 (bound 900s)
+extract complete
+Fextract invoked at 2026-12-09T16:37:09.358+00:00 (bound 900s)
+extract complete
+Fextract invoked at 2026-12-09T16:37:09.368+00:00 (bound 900s)
+extract complete
+.
+======================================================================
+FAIL: test_colored_child_diagnostics_fail_without_rewriting_retained_streams (test_codeql_rust_profile.RustProfileTests.test_colored_child_diagnostics_fail_without_rewriting_retained_streams) (stdout=b"[2026-12-09 11:20:07] [build-stdout] [2026-12-09 11:20:07] [build-stdout] \x1b[33m WARN\x1b[0m src/test_support/library.rs:64:9: macro expansion failed for '$crate::format_args'\n", stderr=b'')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bf9b7973c493/q-periapt/artifact/test_codeql_rust_profile.py", line 54, in test_colored_child_diagnostics_fail_without_rewriting_retained_streams
+    with self.assertRaisesRegex(ValueError, message):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_colored_child_diagnostics_fail_without_rewriting_retained_streams (test_codeql_rust_profile.RustProfileTests.test_colored_child_diagnostics_fail_without_rewriting_retained_streams) (stdout=b'', stderr=b'[build-stderr] \x1b[1;31mERROR\x1b[0m extraction failed\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bf9b7973c493/q-periapt/artifact/test_codeql_rust_profile.py", line 54, in test_colored_child_diagnostics_fail_without_rewriting_retained_streams
+    with self.assertRaisesRegex(ValueError, message):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_colored_child_diagnostics_fail_without_rewriting_retained_streams (test_codeql_rust_profile.RustProfileTests.test_colored_child_diagnostics_fail_without_rewriting_retained_streams) (stdout=b'', stderr=b'\x1b[31mwarning\x1b[0m: child diagnostic\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bf9b7973c493/q-periapt/artifact/test_codeql_rust_profile.py", line 54, in test_colored_child_diagnostics_fail_without_rewriting_retained_streams
+    with self.assertRaisesRegex(ValueError, message):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_colored_child_diagnostics_fail_without_rewriting_retained_streams (test_codeql_rust_profile.RustProfileTests.test_colored_child_diagnostics_fail_without_rewriting_retained_streams) (stdout=b'', stderr=b'\x1b[31merror\x1b[0m: child diagnostic\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bf9b7973c493/q-periapt/artifact/test_codeql_rust_profile.py", line 54, in test_colored_child_diagnostics_fail_without_rewriting_retained_streams
+    with self.assertRaisesRegex(ValueError, message):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_colored_child_diagnostics_fail_without_rewriting_retained_streams (test_codeql_rust_profile.RustProfileTests.test_colored_child_diagnostics_fail_without_rewriting_retained_streams) (stdout=b'', stderr=b'\x1b[31mfatal\x1b[0m: child diagnostic\n')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bf9b7973c493/q-periapt/artifact/test_codeql_rust_profile.py", line 54, in test_colored_child_diagnostics_fail_without_rewriting_retained_streams
+    with self.assertRaisesRegex(ValueError, message):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.071s
+
+FAILED (failures=5)

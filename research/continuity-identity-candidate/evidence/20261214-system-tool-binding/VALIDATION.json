@@ -1,0 +1,50 @@
+{
+  "scope": "Windows-target metadata compilation of the exact source helper; no Windows runtime execution",
+  "source": "research/continuity-reference-app/src/test_support/directories.rs",
+  "source_sha256": "5f9a758739ec78e789caf32a5a17ccec223d4e93bb68d1dc169aa8a6c827cbbe",
+  "extracted_helper_sha256": "6d27a6ad7b8e2c8779df7b9e5368884038d1a7f3d8dad4cff9181a2d6e9e25cb",
+  "runs": [
+    {
+      "mode": "native-pin",
+      "argv": [
+        "/workspace/scratch/b667f0d3d636/toolchains/rust-1.98.1/bin/rustc",
+        "--edition=2021",
+        "--crate-name",
+        "system_directory_probe",
+        "--crate-type=lib",
+        "--target",
+        "x86_64-pc-windows-gnu",
+        "--emit=metadata",
+        "-D",
+        "warnings",
+        "/workspace/scratch/b667f0d3d636/system-tool-validation/system_directory.rs",
+        "-o",
+        "/workspace/scratch/b667f0d3d636/system-tool-validation/native-pin.rmeta"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "mode": "cross-no-pin",
+      "argv": [
+        "/workspace/scratch/b667f0d3d636/toolchains/rust-1.98.1/bin/rustc",
+        "--edition=2021",
+        "--crate-name",
+        "system_directory_probe",
+        "--crate-type=lib",
+        "--target",
+        "x86_64-pc-windows-gnu",
+        "--emit=metadata",
+        "-D",
+        "warnings",
+        "/workspace/scratch/b667f0d3d636/system-tool-validation/system_directory.rs",
+        "-o",
+        "/workspace/scratch/b667f0d3d636/system-tool-validation/cross-no-pin.rmeta"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

@@ -102,6 +102,19 @@ def consume(args):
     candidate = next(row for row in metadata['packages'] if row['name'] == 'q-periapt-continuity')
     node = next(row for row in metadata['resolve']['nodes'] if row['id'] == candidate['id'])
     require(candidate['publish'] == [] and {'connection-tls', 'control-tls', 'anchor-tls'} <= set(node['features']), 'candidate features changed')
+    wait_source = Path(candidate['manifest_path']).parent / 'tests' / 'process_wait.rs'
+    wait_contract = outside / 'wait-diagnostics-contract.exe'
+    environment['QPC_WAIT_CONTRACT_EXE'] = str(wait_contract)
+    try:
+        run(['rustc', '--edition=2021', '--test', str(wait_source), '-D', 'warnings',
+             '-o', str(wait_contract)], 'wait-diagnostics-build')
+    finally:
+        del environment['QPC_WAIT_CONTRACT_EXE']
+    waited = run([str(wait_contract)], 'wait-diagnostics-contract', timeout=90)
+    require('test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out;' in waited,
+            'original process-wait diagnostic contract did not execute completely')
+    result['wait_diagnostics_contract'] = {'completed': True, 'tests': 3,
+        'source_sha256': digest(wait_source), 'binary_sha256': digest(wait_contract)}
     (output / 'Cargo.lock').write_bytes(lock)
     environment['CARGO_NET_OFFLINE'] = 'true'
     def caller_controls(profile):

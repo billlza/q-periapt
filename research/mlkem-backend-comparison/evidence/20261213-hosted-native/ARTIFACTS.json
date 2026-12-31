@@ -1,0 +1,45 @@
+{
+  "total_count": 2,
+  "artifacts": [
+    {
+      "id": 16644205770,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY0NDIwNTc3MA==",
+      "name": "forward-ntt-native-avx512-1",
+      "size_in_bytes": 34096,
+      "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16644205770",
+      "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16644205770/zip",
+      "expired": false,
+      "digest": "sha256:d9676c5dc8e5e4868f2b16f26b6b0c689a501ba27e17a2137d26c045d248327a",
+      "created_at": "2026-12-12T23:05:38Z",
+      "updated_at": "2026-12-12T23:05:38Z",
+      "expires_at": "2027-03-12T21:36:39Z",
+      "workflow_run": {
+        "id": 49029338038,
+        "repository_id": 1279236693,
+        "head_repository_id": 1279236693,
+        "head_branch": "performance/codeql-ntt-030",
+        "head_sha": "86b0282f0a6cdd93d2b4f01152d4ba8fe4524a3b"
+      }
+    },
+    {
+      "id": 16643822204,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY0MzgyMjIwNA==",
+      "name": "forward-ntt-linux-x86-64",
+      "size_in_bytes": 31214,
+      "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16643822204",
+      "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16643822204/zip",
+      "expired": false,
+      "digest": "sha256:403a20f595298c3a659438a6ec042ff902905cbe3e63bd84735d10ca1d7ec062",
+      "created_at": "2026-12-12T23:05:35Z",
+      "updated_at": "2026-12-12T23:05:35Z",
+      "expires_at": "2027-03-12T21:36:39Z",
+      "workflow_run": {
+        "id": 49029338038,
+        "repository_id": 1279236693,
+        "head_repository_id": 1279236693,
+        "head_branch": "performance/codeql-ntt-030",
+        "head_sha": "86b0282f0a6cdd93d2b4f01152d4ba8fe4524a3b"
+      }
+    }
+  ]
+}

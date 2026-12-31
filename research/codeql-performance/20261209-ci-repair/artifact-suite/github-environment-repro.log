@@ -1,0 +1,41 @@
+test_direct_environment_stays_exact_and_explicit_proxy_adds_one_key (test_github_release_observation.GitHubReleaseObservationTests.test_direct_environment_stays_exact_and_explicit_proxy_adds_one_key) ... ERROR
+
+======================================================================
+ERROR: test_direct_environment_stays_exact_and_explicit_proxy_adds_one_key (test_github_release_observation.GitHubReleaseObservationTests.test_direct_environment_stays_exact_and_explicit_proxy_adds_one_key)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bf9b7973c493/q-periapt/artifact/github_release_observation.py", line 1279, in __enter__
+    root = _validated_github_cli_temp_root()
+  File "/workspace/scratch/bf9b7973c493/q-periapt/artifact/github_release_observation.py", line 1481, in _validated_github_cli_temp_root
+    _require(
+    ~~~~~~~~^
+        root.is_absolute()
+        ^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        "fixed GitHub CLI temporary root metadata is unsafe",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/workspace/scratch/bf9b7973c493/q-periapt/artifact/github_release_observation.py", line 520, in _require
+    _fail(message)
+    ~~~~~^^^^^^^^^
+  File "/workspace/scratch/bf9b7973c493/q-periapt/artifact/github_release_observation.py", line 515, in _fail
+    raise GitHubReleaseObservationError(message)
+github_release_observation.GitHubReleaseObservationError: fixed GitHub CLI temporary root metadata is unsafe
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/bf9b7973c493/q-periapt/artifact/test_github_release_observation.py", line 1533, in test_direct_environment_stays_exact_and_explicit_proxy_adds_one_key
+    with observation._isolated_github_cli_environment(selected) as child:
+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/workspace/scratch/bf9b7973c493/q-periapt/artifact/github_release_observation.py", line 1328, in __enter__
+    raise _local_integrity_error(
+    ...<3 lines>...
+    ) from exc
+github_release_observation.GitHubCliEnvironmentIntegrityError: cannot create the isolated GitHub CLI configuration
+
+----------------------------------------------------------------------
+Ran 1 test in 0.002s
+
+FAILED (errors=1)

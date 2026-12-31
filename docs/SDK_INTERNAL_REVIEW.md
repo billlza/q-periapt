@@ -8,8 +8,13 @@ kept separate from completed observations.
 
 ## Verification turnaround and maintenance cost
 
-The current CI configuration uses the unmodified official CodeQL 2.27.4 Rust
-query pack. A retained old macOS database completed all 39 queries in 668.612
+The current CI configuration selects the unmodified official CodeQL 2.27.6 Rust
+query pack with 40 queries. The [maintenance receipt](../research/codeql-performance/20261212-codeql-2276/README.md)
+binds the full runtime, source and precompiled-query inventories. All previous
+39 query paths remain, with `rust/unsafe-deserialization` added. Current-source
+qualification requires the full four-target hosted cohort.
+
+With the earlier CodeQL 2.27.4 pack, a retained old macOS database completed all 39 queries in 668.612
 seconds with four threads and a 56,000-MB query budget. This is an isolated
 version feasibility result. The 14,000-MB control completed in 978.288 seconds;
 all 39 decoded results matched the larger-memory run. The

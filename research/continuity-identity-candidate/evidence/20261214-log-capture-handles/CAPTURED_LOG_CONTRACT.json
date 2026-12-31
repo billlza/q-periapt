@@ -1,0 +1,44 @@
+{
+  "scope": "Exact read_completed_log source body compiled with existing real host-store library and exercised with real child process file streams. Existing integration-cache host-store ABI is used; full 0.3 source check is separately recorded.",
+  "source_sha256": "8eb77b3c141bfdfbef0040fb7e9930a1ee0171181e055ae89d0441e1a627e69a",
+  "helper_sha256": "856b001d99015315a6b5ccf84fd13593587ad16ad2d95a9a42e4f8f7400a17d7",
+  "harness_sha256": "83d9808797094a81fa9782519779e0352c3378372f1f7fb64654475ad0c23345",
+  "host_store_rlib_sha256": "ce3df315e477fec4d53d815cd1cfac8a2868b426512453e1910ac635e25f4085",
+  "compile_environment": {
+    "QPC_CAPTURE_VALIDATION_ROOT": "/workspace/scratch/b667f0d3d636/taint-validation/captured-log-bound-validation"
+  },
+  "checks": [
+    {
+      "name": "captured-log-build",
+      "argv": [
+        "/workspace/scratch/b667f0d3d636/toolchains/rust-1.98.1/bin/rustc",
+        "--edition=2021",
+        "--crate-name",
+        "captured_log_contract",
+        "/workspace/scratch/b667f0d3d636/taint-validation/captured_log_contract.rs",
+        "-D",
+        "warnings",
+        "-L",
+        "dependency=/workspace/scratch/b667f0d3d636/pr-triage/integration-dec14/cargo-target/debug/deps",
+        "--extern",
+        "q_periapt_host_store=/workspace/scratch/b667f0d3d636/pr-triage/integration-dec14/cargo-target/debug/deps/libq_periapt_host_store-b294f6f8c7a11491.rlib",
+        "-o",
+        "/workspace/scratch/b667f0d3d636/taint-validation/captured-log-contract"
+      ],
+      "returncode": 0,
+      "elapsed_ms": 756,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "captured-log-contract",
+      "argv": [
+        "/workspace/scratch/b667f0d3d636/taint-validation/captured-log-contract"
+      ],
+      "returncode": 0,
+      "elapsed_ms": 8,
+      "stdout_sha256": "79701d070958173da2ceaca79d42f6940df1f2f18af1a9a189cb3f4319a7d304",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

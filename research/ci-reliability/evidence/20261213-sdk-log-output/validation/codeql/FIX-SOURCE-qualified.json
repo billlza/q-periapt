@@ -1,0 +1,26 @@
+{
+  "source_commit": "5e94a6dad1c54a77d5c330cda75e95db3b91d046",
+  "source_tree": "2e1512150b39c793b2ca7e89836bc0eaa8fa5317",
+  "files": {
+    "artifact/android_sdk_package.py": {
+      "bytes": 26617,
+      "sha256": "56b54cbf422bd4a14fb83b798580d98be23945ab91b66368e2dca6f07f2a0705",
+      "git_blob": "f5a5628105eb778d8aaa46cb655668d724f0f57d"
+    },
+    "artifact/test_android_sdk_package.py": {
+      "bytes": 18951,
+      "sha256": "93b7b175f14153abb51b1c3b484fb18cfa41f1023bedc28751df7d236e050727",
+      "git_blob": "6dbc379088e637a1e86f61574247a3a9bde9b9de"
+    },
+    "artifact/publication_receipt_io.py": {
+      "bytes": 144156,
+      "sha256": "3430d9596e4ce5d9e875e724e0c3366734c1760099c4250e1fbcc23f560922e1",
+      "git_blob": "4f27b7840b5090d67d1e9224e1dd8c25736a00f1"
+    },
+    "artifact/evidence_io.py": {
+      "bytes": 44308,
+      "sha256": "d4cace290be0ce98cd32f929eef35d77fef5b6d85646e76a3bc26bd6c68a0f5d",
+      "git_blob": "a0358296cc398609c048e56cbcd960ff81fe7d27"
+    }
+  }
+}

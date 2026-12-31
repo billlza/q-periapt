@@ -267,6 +267,11 @@ def _git_environment() -> dict[str, str]:
     """Return the same caller-independent Git boundary used for provenance."""
 
     return {
+        # Apple Git's launcher asks confstr for a temporary directory
+        # when TMPDIR is absent. In restricted processes its warning
+        # contaminates the exact origin, commit and status records.
+        # Pin the launcher's own default, never the caller's TMPDIR.
+        **({"TMPDIR": "/tmp"} if sys.platform == "darwin" else {}),
         "PATH": "/usr/bin:/bin",
         "LC_ALL": "C",
         "LANG": "C",
@@ -2942,6 +2947,63 @@ _SDK_021_LOCAL_SOURCE_SHA256 = {
 }
 
 
+# Development sources keep the workspace's 0.2.1 dependency pins. This
+# separate opt-in profile does not change any released source identity.
+_SDK_AVX512_LOCAL_SOURCE_SHA256 = {
+    **_SDK_021_LOCAL_SOURCE_SHA256,
+    "build.rs": "c8189b60483bb90765c5174e4aa320d311ea59fd01e9edf34d16f87c97ea593f",
+    "src/aarch64_one_shot.h": "af8a685c889d474ddf21cabe44ed940b15d86284ec571ddaad6ead24946fedc7",
+    "src/chained/arithmetic.c": "78ce4aa494da693871fb54095867d586df774a4dc718a5a71cde0a3832c6737c",
+    "src/chained/arithmetic.h": "22d6a01b34e8e7fbcff3ee2429359f2c7f9133ec240bc9ad6010c926e0b92328",
+    "src/chained/bridge.c": "2eb8f97a5621345d64f2504b69e5e332d72b329972a195c69f76e1a0b2632ca6",
+    "src/chained/codec.c": "87fc1330a1135698b7ffec0d7f3bdafc9acc6caad5d2539183acfd6dbb9191f4",
+    "src/chained/codec.h": "905536fa3b678feebe40a4dc17a506bc14d26be2766a6da000bcb72f0eec772a",
+    "src/chained/config.h": "ed03929bde1bcbcaa766afcbdd0432b37de77e8fa48bce44dc64b084d5017266",
+    "src/chained/fips202.h": "c62b080e9248ff4707cf391470275de041c1224ea2ccf14a85ccd5a8d857a739",
+    "src/chained/layout.h": "1c3adbe82b0abdf800aa3cdfe697d82eca5b1998e3080de586eac584cd032922",
+    "src/chained/native.h": "2fdd9f5b568fa103da1da7e269099a8def4bf30e17b97960f69837485293ffec",
+    "src/chained/registers.S": "8aa401b9cf29320b446e01593235f0da66e1af0cd264c0f335536ac8c7f3e5d3",
+    "src/chained/sampler.c": "359d2bb0db4bcd4472a2e079925463aea338174c5a859c46fa64656730e13e13",
+    "src/chained/sampler.h": "48db10acfac7547f66dbf5cb25f022a1d798a4e9c967412a27023a6a60992182",
+    "src/lib.rs": "39f1529f752122a11f20976482a06f7831d055457b6207c58c87122b28e97a27",
+    "src/mlkem_bridge.c": "815408823daa654fe5714e4c8cfd74c6b656f0b3567a90b6e4e890996175874f",
+    "src/mlkem_bridge.h": "5ed91c66358fcc1976293f7bc4098ba358eedde6818071499a94f8f5e14a4ab9",
+    "src/peer_bmi.c": "f291f9e2f0a8050549c93e41eab28cb8bff0f3045fa92713fe4f60798080d537",
+    "src/peer_inverse.h": "3c4fa1b9bd0d58ff1dba2c6bc2ccb695fbbbadefa6655dc780778375426b35e2",
+    "src/peer_pack.h": "489c1adcded75991569f9dcab9fade5f8cb72e54d58e3827b8c2d43ffd0624a0",
+    "src/portable_one_shot.h": "6167d1e601d00538d03369f293b7c72a7bc1805d6b52a750ebde54412e638032",
+    "src/prepared_peer.h": "5effbb27ad0ee9240d3a0bfe6b64871ece3ac784ea25458340e6fb2bfa07a1fc",
+    "src/raw.rs": "1e25f9a2c9d59b5bb30f6428976fd4c9aaa1f404b3077a9981870ef493456c8b",
+    "src/tests.rs": "51930eff9e0c0e919c8be30b1150c68592deb45f27f4e2a425462368a6bcc059",
+    "src/x86_cpu.rs": "534cb10be1d3a8091089c9006e4d087ea802312df1c11b4518d2efa6907386ec",
+}
+
+
+def validate_mlkem_avx512_candidate(
+    features: Mapping[str, object],
+    source_files: Mapping[str, bytes],
+    *,
+    package_version: str,
+) -> None:
+    """Bind both the normalized feature table and every local build input."""
+    if package_version != "0.2.1":
+        raise RustPublishContractError(
+            f"unsupported AVX-512 development package version: {package_version!r}"
+        )
+    expected = {
+        "linux-x86_64-avx2": [],
+        "linux-x86_64-avx512": ["linux-x86_64-avx2"],
+        "prepared-peer": ["dep:tempfile"],
+        "portable-one-shot": ["prepared-peer"],
+        "aarch64-one-shot": ["prepared-peer"],
+    }
+    if features != expected:
+        raise RustPublishContractError(
+            f"sys crate candidate feature table differs: actual={features!r} expected={expected!r}"
+        )
+    _validate_mlkem_source_bytes(source_files, _SDK_AVX512_LOCAL_SOURCE_SHA256)
+
+
 def _mlkem_source_digests(package_version: str) -> Mapping[str, str]:
     if package_version == "0.1.5":
         return _EXPECTED_LOCAL_SOURCE_SHA256
@@ -2991,7 +3053,12 @@ def validate_packaged_mlkem_native_local_source_digests(
 ) -> None:
     """Require every packaged build/local-source byte to match its audited digest."""
 
-    expected_digests = _mlkem_source_digests(package_version)
+    _validate_mlkem_source_bytes(source_files, _mlkem_source_digests(package_version))
+
+
+def _validate_mlkem_source_bytes(
+    source_files: Mapping[str, bytes], expected_digests: Mapping[str, str],
+) -> None:
     actual_names = set(source_files)
     expected_names = set(expected_digests)
     missing = sorted(expected_names - actual_names)

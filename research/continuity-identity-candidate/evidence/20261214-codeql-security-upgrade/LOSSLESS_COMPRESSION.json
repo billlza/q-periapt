@@ -1,0 +1,18 @@
+{
+  "compression_level": 9,
+  "files": [
+    {
+      "gzip_bytes": 14428,
+      "gzip_path": "SOURCE.patch.gz",
+      "gzip_sha256": "995dfd9300d27ff03003090fc964ecb8d1565b9a0a82d41aecfe7b5ee7b940c8",
+      "original_bytes": 51292,
+      "original_path": "SOURCE.patch",
+      "original_sha256": "f8a7fafc4b0fc4b39a19965e57d5a95261457e42c0e2d0ae4017553ce829561c"
+    }
+  ],
+  "format": "gzip",
+  "mtime": 0,
+  "reason": "A unified patch includes required single-space context lines. Retain it losslessly without adding text whitespace warnings to the evidence commit.",
+  "schema": 1,
+  "zlib_version": "1.3.2"
+}

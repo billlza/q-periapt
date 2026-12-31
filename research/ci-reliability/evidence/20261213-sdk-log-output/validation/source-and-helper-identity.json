@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "main_source": "5e94a6dad1c54a77d5c330cda75e95db3b91d046",
+  "030_source": "d9e1e709c0917c88045ceaf4f382d1a0388f3d6e",
+  "helpers_unchanged_from_both_bases": true,
+  "identities": [
+    {
+      "path": "artifact/android_sdk_package.py",
+      "main_blob": "f5a5628105eb778d8aaa46cb655668d724f0f57d",
+      "development_030_blob": "f5a5628105eb778d8aaa46cb655668d724f0f57d",
+      "sha256": "56b54cbf422bd4a14fb83b798580d98be23945ab91b66368e2dca6f07f2a0705",
+      "byte_identical": true
+    },
+    {
+      "path": "artifact/test_android_sdk_package.py",
+      "main_blob": "6dbc379088e637a1e86f61574247a3a9bde9b9de",
+      "development_030_blob": "6dbc379088e637a1e86f61574247a3a9bde9b9de",
+      "sha256": "93b7b175f14153abb51b1c3b484fb18cfa41f1023bedc28751df7d236e050727",
+      "byte_identical": true
+    },
+    {
+      "path": "artifact/publication_receipt_io.py",
+      "main_blob": "4f27b7840b5090d67d1e9224e1dd8c25736a00f1",
+      "development_030_blob": "4f27b7840b5090d67d1e9224e1dd8c25736a00f1",
+      "sha256": "3430d9596e4ce5d9e875e724e0c3366734c1760099c4250e1fbcc23f560922e1",
+      "byte_identical": true
+    },
+    {
+      "path": "artifact/evidence_io.py",
+      "main_blob": "a0358296cc398609c048e56cbcd960ff81fe7d27",
+      "development_030_blob": "a0358296cc398609c048e56cbcd960ff81fe7d27",
+      "sha256": "d4cace290be0ce98cd32f929eef35d77fef5b6d85646e76a3bc26bd6c68a0f5d",
+      "byte_identical": true
+    }
+  ]
+}

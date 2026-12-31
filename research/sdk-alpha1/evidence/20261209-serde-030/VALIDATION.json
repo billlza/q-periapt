@@ -1,0 +1,224 @@
+{
+  "base_commit": "9708dab50abc86657f44e474d4f2c4e18a4b1101",
+  "ported_from": "6e0992ccc530252704a6f306996d05ccc7032213",
+  "records": [
+    {
+      "path": "Cargo.lock",
+      "packages": 295,
+      "before_sha256": "0041458a2283a5fffa18a299f0c20070139cf1469cf6cbc311f8ffad12be5b55",
+      "after_sha256": "36399deffd541409ea9367bae623aa9d4389e8b04058adb54732dd8787714339",
+      "dependency_edges_unchanged": true,
+      "other_packages_unchanged": true
+    },
+    {
+      "path": "research/continuity-identity-candidate/Cargo.lock",
+      "packages": 185,
+      "before_sha256": "0281b10dc32fd461e57a77f2efa2b551fdec437e78d0b578451af4fad070d574",
+      "after_sha256": "2719f3c7526d5e1908f243a91d0bd250dfdd3749afb5ed1e44f26cba1e76ee3c",
+      "dependency_edges_unchanged": true,
+      "other_packages_unchanged": true
+    },
+    {
+      "path": "research/continuity-openssl-peer/native/Cargo.lock",
+      "packages": 139,
+      "before_sha256": "bc496e9f9fd7032d4f7972b9f1db52d16b27fd51064a1af9840325c89e78c0b8",
+      "after_sha256": "aa800313470c4dd28dce52c56d4e7c773763e5f0d7a94d628fd3317d10585e0e",
+      "dependency_edges_unchanged": true,
+      "other_packages_unchanged": true
+    },
+    {
+      "path": "research/continuity-reference-app/Cargo.lock",
+      "packages": 256,
+      "before_sha256": "95106f0cbcf367f7e1cd1bf6cc2254a72700453eaa0c4d344c3eaed9384bbe6c",
+      "after_sha256": "414f12295047fd61879529701c94a3f64137522b1dec3b774cb593ba87620a34",
+      "dependency_edges_unchanged": true,
+      "other_packages_unchanged": true
+    }
+  ],
+  "cargo_metadata": [
+    {
+      "manifest": "Cargo.toml",
+      "features": "default",
+      "exit_code": 0,
+      "seconds": 14.683,
+      "package_count": 266,
+      "serde": [
+        {
+          "name": "serde",
+          "version": "1.0.230"
+        },
+        {
+          "name": "serde_core",
+          "version": "1.0.230"
+        },
+        {
+          "name": "serde_derive",
+          "version": "1.0.230"
+        }
+      ]
+    },
+    {
+      "manifest": "Cargo.toml",
+      "features": "all",
+      "exit_code": 0,
+      "seconds": 3.723,
+      "package_count": 295,
+      "serde": [
+        {
+          "name": "serde",
+          "version": "1.0.230"
+        },
+        {
+          "name": "serde_core",
+          "version": "1.0.230"
+        },
+        {
+          "name": "serde_derive",
+          "version": "1.0.230"
+        }
+      ]
+    },
+    {
+      "manifest": "research/continuity-identity-candidate/Cargo.toml",
+      "features": "default",
+      "exit_code": 0,
+      "seconds": 0.123,
+      "package_count": 174,
+      "serde": [
+        {
+          "name": "serde",
+          "version": "1.0.230"
+        },
+        {
+          "name": "serde_core",
+          "version": "1.0.230"
+        },
+        {
+          "name": "serde_derive",
+          "version": "1.0.230"
+        }
+      ]
+    },
+    {
+      "manifest": "research/continuity-identity-candidate/Cargo.toml",
+      "features": "all",
+      "exit_code": 0,
+      "seconds": 0.136,
+      "package_count": 185,
+      "serde": [
+        {
+          "name": "serde",
+          "version": "1.0.230"
+        },
+        {
+          "name": "serde_core",
+          "version": "1.0.230"
+        },
+        {
+          "name": "serde_derive",
+          "version": "1.0.230"
+        }
+      ]
+    },
+    {
+      "manifest": "research/continuity-openssl-peer/native/Cargo.toml",
+      "features": "default",
+      "exit_code": 0,
+      "seconds": 0.091,
+      "package_count": 139,
+      "serde": [
+        {
+          "name": "serde",
+          "version": "1.0.230"
+        },
+        {
+          "name": "serde_core",
+          "version": "1.0.230"
+        },
+        {
+          "name": "serde_derive",
+          "version": "1.0.230"
+        }
+      ]
+    },
+    {
+      "manifest": "research/continuity-openssl-peer/native/Cargo.toml",
+      "features": "all",
+      "exit_code": 0,
+      "seconds": 0.094,
+      "package_count": 139,
+      "serde": [
+        {
+          "name": "serde",
+          "version": "1.0.230"
+        },
+        {
+          "name": "serde_core",
+          "version": "1.0.230"
+        },
+        {
+          "name": "serde_derive",
+          "version": "1.0.230"
+        }
+      ]
+    },
+    {
+      "manifest": "research/continuity-reference-app/Cargo.toml",
+      "features": "default",
+      "exit_code": 0,
+      "seconds": 10.088,
+      "package_count": 256,
+      "serde": [
+        {
+          "name": "serde",
+          "version": "1.0.230"
+        },
+        {
+          "name": "serde_core",
+          "version": "1.0.230"
+        },
+        {
+          "name": "serde_derive",
+          "version": "1.0.230"
+        }
+      ]
+    },
+    {
+      "manifest": "research/continuity-reference-app/Cargo.toml",
+      "features": "all",
+      "exit_code": 0,
+      "seconds": 0.205,
+      "package_count": 256,
+      "serde": [
+        {
+          "name": "serde",
+          "version": "1.0.230"
+        },
+        {
+          "name": "serde_core",
+          "version": "1.0.230"
+        },
+        {
+          "name": "serde_derive",
+          "version": "1.0.230"
+        }
+      ]
+    }
+  ],
+  "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "crate_archives": {
+    "serde": {
+      "version": "1.0.230",
+      "sha256": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+    },
+    "serde_core": {
+      "version": "1.0.230",
+      "sha256": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+    },
+    "serde_derive": {
+      "version": "1.0.230",
+      "sha256": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+    }
+  },
+  "scope": "Port of the five-file SDK Serde repair to the 0.3 development dependency graph; package counts and dependency edges are preserved."
+}

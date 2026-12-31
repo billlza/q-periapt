@@ -1,0 +1,16 @@
+{
+  "command": [
+    "/workspace/scratch/1b265faa3518/codeql-2276-runtime/codeql/codeql",
+    "query",
+    "compile",
+    "--warnings=error",
+    "--threads=2",
+    "--ram=4000",
+    "--format=json",
+    "/workspace/scratch/1b265faa3518/q-periapt-codeql-fix/artifact/codeql-rust-quality"
+  ],
+  "source_commit": "9c3bac769ce0cc514f62e0b66168988e18cb8d91",
+  "source_tree": "6895b33c0225e05119f8733cb1caaf03438079dc",
+  "exit_code": 0,
+  "elapsed_seconds": 107.04359392499998
+}

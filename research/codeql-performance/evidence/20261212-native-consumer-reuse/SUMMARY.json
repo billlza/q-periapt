@@ -1,0 +1,159 @@
+{
+  "build_artifacts": "fresh per trial; no cross-trial or persistent reuse",
+  "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)\n",
+  "cargo_jobs": 2,
+  "checkout_scope": "all tracked Rust sources, Cargo locks and live build inputs; non-build binary evidence assets omitted by sparse checkout",
+  "compiled_by_command_sha256": "b3711872974e153d694dd1b6198cbfec20f6cb322d3e98176b3649759caa366c",
+  "compiled_source_sha256": "4b081e222237fd7eee8163e3b37515cb714e9f25489a5541cff8c19ffb31f4b4",
+  "compiled_sources": 1100,
+  "concurrent_workspace_activity": "Paper compilation, a separate Rust/Clippy diagnostic, and a small extractor smoke test could overlap this pair.",
+  "excluded_from_timing": [
+    "Failed prerequisite attempt before pinned protoc installation"
+  ],
+  "implementation_base": "a0f4d3bccd960288c9c43040a3e429fe04bb6415",
+  "independent": {
+    "commands": {
+      "continuity-c": {
+        "compiled_source_count": 459,
+        "elapsed_seconds": 19.536743047000073,
+        "fresh_artifacts": 137,
+        "rebuilt_artifacts": 22
+      },
+      "engine": {
+        "compiled_source_count": 636,
+        "elapsed_seconds": 126.33316593400014,
+        "fresh_artifacts": 0,
+        "rebuilt_artifacts": 148
+      },
+      "independent-peer": {
+        "compiled_source_count": 304,
+        "elapsed_seconds": 20.86963677499989,
+        "fresh_artifacts": 37,
+        "rebuilt_artifacts": 76
+      },
+      "reference-account": {
+        "compiled_source_count": 457,
+        "elapsed_seconds": 44.97608182900012,
+        "fresh_artifacts": 97,
+        "rebuilt_artifacts": 179
+      },
+      "sdk-rust": {
+        "compiled_source_count": 34,
+        "elapsed_seconds": 3.5815848970000843,
+        "fresh_artifacts": 77,
+        "rebuilt_artifacts": 24
+      },
+      "spqr": {
+        "compiled_source_count": 2,
+        "elapsed_seconds": 31.14525758500031,
+        "fresh_artifacts": 4,
+        "rebuilt_artifacts": 114
+      },
+      "whole-kem": {
+        "compiled_source_count": 1,
+        "elapsed_seconds": 0.874545795999893,
+        "fresh_artifacts": 60,
+        "rebuilt_artifacts": 7
+      },
+      "workspace": {
+        "compiled_source_count": 154,
+        "elapsed_seconds": 67.0130345069997,
+        "fresh_artifacts": 0,
+        "rebuilt_artifacts": 307
+      }
+    },
+    "consumer_prepare_seconds": 141.05464355000004,
+    "measured_seconds": 456.56562635,
+    "profile_compile_seconds": 315.51098104799985
+  },
+  "measured_commit": "47fcafc66897078207694a7399d77bc400304d7c",
+  "measured_tree": "330916175a77133c46bf0d129fdcf2606ec85195",
+  "observed_reduction_percent": 19.25199455524022,
+  "observed_seconds_saved": 87.8979895260004,
+  "package_cache": "shared downloads only, populated before measurement",
+  "passed_contract_tests": 63,
+  "per_command_compiled_sources_equal": true,
+  "profile_artifact_records": {
+    "independent": {
+      "fresh_artifacts": 412,
+      "rebuilt_artifacts": 877
+    },
+    "shared": {
+      "fresh_artifacts": 672,
+      "rebuilt_artifacts": 617
+    }
+  },
+  "protoc": "libprotoc 3.21.12\n",
+  "raw_archive": "raw-evidence.tar.gz",
+  "raw_archive_bytes": 1379561,
+  "raw_archive_sha256": "11e363031a8ad910c690a6c6888a164a405e1b77031f52b3a427aa22c73fdc60",
+  "raw_member_count": 236,
+  "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)\nbinary: rustc\ncommit-hash: b940084d7eb6a299eb4bfeb8e34901bc051e7ac4\ncommit-date: 2026-09-28\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.0\nLLVM version: 23.1.1\n",
+  "schema": 1,
+  "scope": "One local native build-stage pair in a shared workspace, not a hosted CodeQL or cryptographic throughput result",
+  "shared": {
+    "commands": {
+      "continuity-c": {
+        "compiled_source_count": 459,
+        "elapsed_seconds": 0.10724514000003182,
+        "fresh_artifacts": 159,
+        "rebuilt_artifacts": 0
+      },
+      "engine": {
+        "compiled_source_count": 636,
+        "elapsed_seconds": 22.48813254200013,
+        "fresh_artifacts": 137,
+        "rebuilt_artifacts": 11
+      },
+      "independent-peer": {
+        "compiled_source_count": 304,
+        "elapsed_seconds": 20.674469201000193,
+        "fresh_artifacts": 50,
+        "rebuilt_artifacts": 63
+      },
+      "reference-account": {
+        "compiled_source_count": 457,
+        "elapsed_seconds": 48.174164924999786,
+        "fresh_artifacts": 97,
+        "rebuilt_artifacts": 179
+      },
+      "sdk-rust": {
+        "compiled_source_count": 34,
+        "elapsed_seconds": 0.06474666999974943,
+        "fresh_artifacts": 101,
+        "rebuilt_artifacts": 0
+      },
+      "spqr": {
+        "compiled_source_count": 2,
+        "elapsed_seconds": 33.63680715199962,
+        "fresh_artifacts": 4,
+        "rebuilt_artifacts": 114
+      },
+      "whole-kem": {
+        "compiled_source_count": 1,
+        "elapsed_seconds": 0.9620152739998957,
+        "fresh_artifacts": 60,
+        "rebuilt_artifacts": 7
+      },
+      "workspace": {
+        "compiled_source_count": 154,
+        "elapsed_seconds": 52.362552597000104,
+        "fresh_artifacts": 64,
+        "rebuilt_artifacts": 243
+      }
+    },
+    "consumer_prepare_seconds": 189.21485354499964,
+    "measured_seconds": 368.6676368239996,
+    "profile_compile_seconds": 179.45271844100034
+  },
+  "tracked_rust_sources": 1262,
+  "unmeasured": [
+    "CodeQL extraction",
+    "CodeQL quality queries",
+    "security query suite",
+    "artifact upload",
+    "macOS runtime",
+    "hosted CI wall time",
+    "cryptographic operations"
+  ]
+}

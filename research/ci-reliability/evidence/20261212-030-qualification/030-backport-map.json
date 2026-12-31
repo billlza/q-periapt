@@ -1,0 +1,1396 @@
+{
+  "source_commit": "6dfaad4cb748cba84347fb21b25f761a15bd3196",
+  "source_tree": "2de31a957e47d0d21a610ad139176ab581257ec7",
+  "baseline_commit": "c558e7e3466716343b345cf7cbf71b4d0a1caba1",
+  "baseline_tree": "b49789547636823cf7de60c6f8b0a5be33cfa2a4",
+  "selected_qualification_commit": "bfd43d15f2a8b1983661aa3f3616a713ad7166c2",
+  "selected_qualification_tree": "7f25f4b43bcaa858f1a25260a1100adacb0e5143",
+  "schema": 1,
+  "public_qualification_pull_request": "https://github.com/billlza/q-periapt/pull/240",
+  "public_qualification_source_prefix": "c3ee37b",
+  "public_qualification_tree_prefix": "8eadda",
+  "public_mapping_origin": "Parent release coordinator; not a claim that this 0.3 source has passed that run.",
+  "integration_strategy": "Focused source-preserving backports. The earlier uncommitted full merge was aborted. No merge of main runtime, dependencies or manuscript archives is included.",
+  "commit_chain": [
+    {
+      "commit": "cad814baa263c91f59448a781a3a6344193fca6f",
+      "tree": "d54e9c0ba88dc0d7d9f14067648d536e3e120996",
+      "parents": [
+        "c558e7e3466716343b345cf7cbf71b4d0a1caba1"
+      ],
+      "subject": "perf(codeql): reuse same-run native consumer build artifacts",
+      "original_source_commit": "2d2b54decf9d5068f9c0e9054fceaa9249b5d074"
+    },
+    {
+      "commit": "4d71fd16fe5063a4c7de97714e244ba2891aeb9f",
+      "tree": "f09d1da77bdfbf0b1aa128de8b100e895eaca916",
+      "parents": [
+        "cad814baa263c91f59448a781a3a6344193fca6f"
+      ],
+      "subject": "ci: pin CodeQL 2.27.6 and admit the complete 40-query suite",
+      "original_source_commit": "19037fdffc9d131a9461141b65e1fd644865b5f0",
+      "resolution": "Retain the 0.3 archive design with 68 bootstrap snapshots; omit the version-only link change in the main-only latency/experiment documentation section. Retain the native reuse parameters and update only the CodeQL compiler comment to 2.27.6."
+    },
+    {
+      "commit": "ae2c576d372313d97321acb12939e6209326e307",
+      "tree": "d0873c9ccef8954935c32ab7b71ce56295ca5874",
+      "parents": [
+        "4d71fd16fe5063a4c7de97714e244ba2891aeb9f"
+      ],
+      "subject": "fix(codeql): include the complete 2.27.6 type consistency census",
+      "original_source_commit": "34840fa96c67ae5d7028eb930ae58fb24222175a"
+    },
+    {
+      "commit": "871e888a30af7607d57a488e23870772a7c2575d",
+      "tree": "98f46fdbcfdc6059553f070d3a86f0eeb0859b07",
+      "parents": [
+        "ae2c576d372313d97321acb12939e6209326e307"
+      ],
+      "subject": "ci: retry the same pinned Rust setup within a fixed bound",
+      "original_source_commit": "0a16555777df75896b80cc0c9d7918c7bd8fb8b7"
+    },
+    {
+      "commit": "35a30e2dd5c1e726020612f45566fbe4b421ddf3",
+      "tree": "e646e2fc82a5375b3f31ae96f7f976867965b380",
+      "parents": [
+        "871e888a30af7607d57a488e23870772a7c2575d"
+      ],
+      "subject": "ci: bound same-origin Maven retries to pre-task classpath rate limits",
+      "original_source_commit": "fe3c006a6f59a9f1b126298a749bba255dcb5c01"
+    },
+    {
+      "commit": "00ee7d8276a4becc2e580356aa4c0ee3f13d4375",
+      "tree": "1dd57c466a3df65a071085ce08f3329b7cc3c06d",
+      "parents": [
+        "35a30e2dd5c1e726020612f45566fbe4b421ddf3"
+      ],
+      "subject": "test: retain native peer diagnostics before fixture cleanup",
+      "original_source_commit": "f36e48cad0e1c1c0b382bd4c59e7b96da92aaf2e"
+    },
+    {
+      "commit": "266a8fbece57d657fd17454ad871473a690becb4",
+      "tree": "a798b9a3b1cf496a5f07a25fe3a2d6f84953e659",
+      "parents": [
+        "00ee7d8276a4becc2e580356aa4c0ee3f13d4375"
+      ],
+      "subject": "test: retain source-bound Windows timeout and local workload records",
+      "original_source_commit": "09ac646b841a178473dad96df1005fc29744ab28"
+    },
+    {
+      "commit": "cfb82637e8d3fd705690eb68e3c5d9c6b4ff8736",
+      "tree": "8b34e67964bc40c1025e48dd13645407826d9654",
+      "parents": [
+        "266a8fbece57d657fd17454ad871473a690becb4"
+      ],
+      "subject": "ci: retain completed nonzero instrumentation diagnostics",
+      "original_source_commit": "c9001971e54a55014e6d30530fcac461d0e4338d"
+    },
+    {
+      "commit": "0137928ce8b11d9d274beebe93a3bb56aa7f3cc0",
+      "tree": "45ebd2a1ad2fbd0de83d8a0b0c0cb4ea5b20c75c",
+      "parents": [
+        "cfb82637e8d3fd705690eb68e3c5d9c6b4ff8736"
+      ],
+      "subject": "research: retain source-bound CI recovery validation and failure evidence",
+      "original_source_commit": "0d7b787cfbbc5a7d6944de18d986b3dd97988c67"
+    },
+    {
+      "commit": "8d9861055f50e33097580781f54c975c23e3ef78",
+      "tree": "d5092e9a9fe34c4a2305ec87f9b08813f55e142c",
+      "parents": [
+        "0137928ce8b11d9d274beebe93a3bb56aa7f3cc0"
+      ],
+      "subject": "test: preserve exact Gradle stdout in deterministic gzip fixtures",
+      "original_source_commit": "35249c45f1e32eb83dc3bc4ce65ff0992503dde0"
+    },
+    {
+      "commit": "c3cfbdb9d5cffd8f8bb55beaacce770616302a8c",
+      "tree": "bff40c1e7566d3b27e16f269e9437256285c658f",
+      "parents": [
+        "8d9861055f50e33097580781f54c975c23e3ef78"
+      ],
+      "subject": "research: retain final byte-exact diagnostic fixture validation",
+      "original_source_commit": "ec6d32c98d22204122bff6b35f127f66244ca0f6"
+    },
+    {
+      "commit": "6084ae6fc6d95b0d2868a8607fc5d105b358b81b",
+      "tree": "37e734208159d951c09d1d7f0048061773d022aa",
+      "parents": [
+        "c3cfbdb9d5cffd8f8bb55beaacce770616302a8c"
+      ],
+      "subject": "test: preserve complete type-census qualification records",
+      "original_source_commit": "bfd43d15f2a8b1983661aa3f3616a713ad7166c2"
+    },
+    {
+      "commit": "38808fd3a4151a974042b0a6f2df236aa6d46be5",
+      "tree": "cbc4f595a4b57c05c127a179d01abc730eeae834",
+      "parents": [
+        "6084ae6fc6d95b0d2868a8607fc5d105b358b81b"
+      ],
+      "subject": "Retain hosted native AVX-512 and portable CI evidence",
+      "original_source_commit": "6696f46ae8a571b8e1ad327273681319a8cc3e9f"
+    },
+    {
+      "commit": "ba3a2a8564de7407fcae543ab09d7b35cbb097c1",
+      "tree": "f8a6fd1c47e7f513f67097fa49978a91831bab71",
+      "parents": [
+        "38808fd3a4151a974042b0a6f2df236aa6d46be5"
+      ],
+      "subject": "Bind 0.3.0 CodeQL census and retain source-specific CI qualification",
+      "original_source_commit": null,
+      "resolution": "Copy the three CodeQL prerequisite evidence directories byte for byte from fixed qualification bfd43d1, preserving their original source mappings; correct the 0.3 census documentation to the actual 1267 = 1199 + 68."
+    },
+    {
+      "commit": "6dfaad4cb748cba84347fb21b25f761a15bd3196",
+      "tree": "2de31a957e47d0d21a610ad139176ab581257ec7",
+      "parents": [
+        "ba3a2a8564de7407fcae543ab09d7b35cbb097c1"
+      ],
+      "subject": "Preserve the 0.3.0 macOS LLVM tool admission",
+      "original_source_commit": null,
+      "resolution": "Admit the existing exact 1.98.1/llvm-tools/ macOS request. Update the three caller byte-hash guards and precise admission regressions; all other admission, origin, retry and failure rules are retained."
+    }
+  ],
+  "changed_file_count": 133,
+  "change_category_counts": {
+    "ci_contract_documentation": 5,
+    "ci_harness_and_query_contracts": 14,
+    "codeql_source_bound_evidence": 42,
+    "download_retry_evidence": 25,
+    "hosted_native_evidence": 7,
+    "native_peer_test_diagnostics": 3,
+    "regression_fixtures": 8,
+    "regression_tests": 11,
+    "windows_diagnostic_evidence": 15,
+    "workflow_and_local_action": 3
+  },
+  "changes": [
+    {
+      "path": ".github/actions/rust-toolchain-retry/action.yml",
+      "status": "A",
+      "category": "workflow_and_local_action",
+      "insertions": 79,
+      "deletions": 0,
+      "source_blob": "08e853c6ca8c8879f2399cf634eccf5d00f84932",
+      "source_bytes": 3197
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "status": "M",
+      "category": "workflow_and_local_action",
+      "insertions": 5,
+      "deletions": 1,
+      "source_blob": "ca72ad76d25eab96ed0e8f224d29bcb8c5cedcee",
+      "source_bytes": 174897
+    },
+    {
+      "path": ".github/workflows/codeql.yml",
+      "status": "M",
+      "category": "workflow_and_local_action",
+      "insertions": 31,
+      "deletions": 23,
+      "source_blob": "4f3f2cb26d64d7c1fc11f5b8752a794e5af55045",
+      "source_bytes": 29327
+    },
+    {
+      "path": "ARTIFACT.md",
+      "status": "M",
+      "category": "ci_contract_documentation",
+      "insertions": 6,
+      "deletions": 3,
+      "source_blob": "fe6c9609953e9c750b74c21fe02d2ade682fd96e",
+      "source_bytes": 103357
+    },
+    {
+      "path": "artifact/CODEQL_RUST_ARCHIVES.md",
+      "status": "M",
+      "category": "ci_contract_documentation",
+      "insertions": 1,
+      "deletions": 1,
+      "source_blob": "399af9b597f20be1764e84908bd830b87fe43b59",
+      "source_bytes": 13406
+    },
+    {
+      "path": "artifact/android-maven-fixtures/README.md",
+      "status": "A",
+      "category": "regression_fixtures",
+      "insertions": 23,
+      "deletions": 0,
+      "source_blob": "b5a46e45a4070d64c15e44197dd90a410e9ce410",
+      "source_bytes": 1397
+    },
+    {
+      "path": "artifact/android-maven-fixtures/classpath-429.stderr",
+      "status": "A",
+      "category": "regression_fixtures",
+      "insertions": 127,
+      "deletions": 0,
+      "source_blob": "194c68df317b277cc5b9c89b53c6c749a4da166b",
+      "source_bytes": 14467
+    },
+    {
+      "path": "artifact/android-maven-fixtures/classpath-429.stdout.gz",
+      "status": "A",
+      "category": "regression_fixtures",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "25aacb866dd5365511cee99cbb419f00888f3aba",
+      "source_bytes": 209
+    },
+    {
+      "path": "artifact/android_bounded_command.py",
+      "status": "M",
+      "category": "ci_harness_and_query_contracts",
+      "insertions": 5,
+      "deletions": 3,
+      "source_blob": "6d406503655c8f677942fbac6d86aadca8324c41",
+      "source_bytes": 214973
+    },
+    {
+      "path": "artifact/android_sdk_package.py",
+      "status": "M",
+      "category": "ci_harness_and_query_contracts",
+      "insertions": 73,
+      "deletions": 5,
+      "source_blob": "41194a036ad98063ee8ec5d58f816df052a8d66a",
+      "source_bytes": 24238
+    },
+    {
+      "path": "artifact/codeql-fixtures/rust-analyze-2.27.6-smoke.stderr",
+      "status": "A",
+      "category": "regression_fixtures",
+      "insertions": 172,
+      "deletions": 0,
+      "source_blob": "c05971e86c0c9f4220c4ccb4aaa489959b916ca4",
+      "source_bytes": 21846
+    },
+    {
+      "path": "artifact/codeql-fixtures/rust-metrics-2.27.6-native.json",
+      "status": "A",
+      "category": "regression_fixtures",
+      "insertions": 106,
+      "deletions": 0,
+      "source_blob": "809e0c3086b0723b73b5c00bed8ee819b528ad77",
+      "source_bytes": 1293
+    },
+    {
+      "path": "artifact/codeql-fixtures/rust-metrics-2.27.6-wasm.json",
+      "status": "A",
+      "category": "regression_fixtures",
+      "insertions": 106,
+      "deletions": 0,
+      "source_blob": "7263a9bd90c6ea106c638b3650ae0f50dcde769a",
+      "source_bytes": 1295
+    },
+    {
+      "path": "artifact/codeql-fixtures/rust-metrics-2.27.6-windows.json",
+      "status": "A",
+      "category": "regression_fixtures",
+      "insertions": 106,
+      "deletions": 0,
+      "source_blob": "9e37304084db803c8ab70d472b69036a8609b95e",
+      "source_bytes": 1294
+    },
+    {
+      "path": "artifact/codeql-fixtures/rust-queries-2.27.4.json",
+      "status": "A",
+      "category": "regression_fixtures",
+      "insertions": 45,
+      "deletions": 0,
+      "source_blob": "41c342e80b0d5a026f1de4d05e8cf4584caa35b0",
+      "source_bytes": 4737
+    },
+    {
+      "path": "artifact/codeql-rust-quality/Metrics.ql",
+      "status": "M",
+      "category": "ci_harness_and_query_contracts",
+      "insertions": 5,
+      "deletions": 0,
+      "source_blob": "cedd24eb866c19aa908550bd9c76a80f3a7859d4",
+      "source_bytes": 4703
+    },
+    {
+      "path": "artifact/codeql-rust-quality/codeql-pack.lock.yml",
+      "status": "M",
+      "category": "ci_harness_and_query_contracts",
+      "insertions": 13,
+      "deletions": 13,
+      "source_blob": "f64c5b4074ad515da396ad1015dd41835adb29da",
+      "source_bytes": 562
+    },
+    {
+      "path": "artifact/codeql-rust-quality/qlpack.yml",
+      "status": "M",
+      "category": "ci_harness_and_query_contracts",
+      "insertions": 1,
+      "deletions": 1,
+      "source_blob": "f802d7a9e2f4509638e00d674a2ded5fae1f571e",
+      "source_bytes": 107
+    },
+    {
+      "path": "artifact/codeql_consumer_context.py",
+      "status": "M",
+      "category": "ci_harness_and_query_contracts",
+      "insertions": 38,
+      "deletions": 5,
+      "source_blob": "d4ca22eead3f71872f5d5137705e3fe5f90360cf",
+      "source_bytes": 13610
+    },
+    {
+      "path": "artifact/codeql_evaluator_logs.py",
+      "status": "M",
+      "category": "ci_harness_and_query_contracts",
+      "insertions": 26,
+      "deletions": 16,
+      "source_blob": "94d33a01a156e8de6b334603464cc1267723b51e",
+      "source_bytes": 16269
+    },
+    {
+      "path": "artifact/codeql_rust_official.json",
+      "status": "M",
+      "category": "ci_harness_and_query_contracts",
+      "insertions": 10,
+      "deletions": 10,
+      "source_blob": "18dfd427950f7ca79e9bf4935171bd9843509461",
+      "source_bytes": 710
+    },
+    {
+      "path": "artifact/codeql_rust_official.py",
+      "status": "M",
+      "category": "ci_harness_and_query_contracts",
+      "insertions": 3,
+      "deletions": 2,
+      "source_blob": "8736997e820edcae0326de50fe818ec5cc16883b",
+      "source_bytes": 4789
+    },
+    {
+      "path": "artifact/codeql_rust_plan.py",
+      "status": "M",
+      "category": "ci_harness_and_query_contracts",
+      "insertions": 10,
+      "deletions": 9,
+      "source_blob": "e8e42120730dd527346385228a502eea27c778ac",
+      "source_bytes": 27502
+    },
+    {
+      "path": "artifact/codeql_rust_profile.py",
+      "status": "M",
+      "category": "ci_harness_and_query_contracts",
+      "insertions": 16,
+      "deletions": 7,
+      "source_blob": "6afc42a692a4d046dcebb970c69e16a7fecb4978",
+      "source_bytes": 38274
+    },
+    {
+      "path": "artifact/codeql_rust_quality.py",
+      "status": "M",
+      "category": "ci_harness_and_query_contracts",
+      "insertions": 4,
+      "deletions": 2,
+      "source_blob": "6c04e93e9035f393a8907af3368c16fa884c4737",
+      "source_bytes": 38294
+    },
+    {
+      "path": "artifact/codeql_rust_queries.json",
+      "status": "M",
+      "category": "ci_harness_and_query_contracts",
+      "insertions": 3,
+      "deletions": 2,
+      "source_blob": "3ec77134619a069d94d5d2707d8d198d536a370f",
+      "source_bytes": 4862
+    },
+    {
+      "path": "artifact/codeql_rust_transfer.py",
+      "status": "M",
+      "category": "ci_harness_and_query_contracts",
+      "insertions": 1,
+      "deletions": 1,
+      "source_blob": "5a7ed3aadf9073e1248fcc6793ceaef30bfd12e7",
+      "source_bytes": 19367
+    },
+    {
+      "path": "artifact/codeql_summary_projection.md",
+      "status": "M",
+      "category": "ci_contract_documentation",
+      "insertions": 13,
+      "deletions": 11,
+      "source_blob": "207462b167e3a9a48a6b309b612be5f9f9ec1324",
+      "source_bytes": 17798
+    },
+    {
+      "path": "artifact/codeql_workflows.md",
+      "status": "M",
+      "category": "ci_contract_documentation",
+      "insertions": 3,
+      "deletions": 3,
+      "source_blob": "15087492771f4f5db9fd55c99a909f29eb04ab7b",
+      "source_bytes": 10280
+    },
+    {
+      "path": "artifact/test_android_bounded_command.py",
+      "status": "M",
+      "category": "regression_tests",
+      "insertions": 8,
+      "deletions": 1,
+      "source_blob": "eeb4978abffaf06723ca2c4315c93101e0259e31",
+      "source_bytes": 395860
+    },
+    {
+      "path": "artifact/test_android_sdk_package.py",
+      "status": "M",
+      "category": "regression_tests",
+      "insertions": 111,
+      "deletions": 0,
+      "source_blob": "5767747e023da3bc1a7c3575d3edf82d243b8dee",
+      "source_bytes": 15093
+    },
+    {
+      "path": "artifact/test_codeql_consumer_context.py",
+      "status": "M",
+      "category": "regression_tests",
+      "insertions": 112,
+      "deletions": 0,
+      "source_blob": "1039322594f0fa4c7c61a5dd947b6cf1e0d4bcbf",
+      "source_bytes": 16767
+    },
+    {
+      "path": "artifact/test_codeql_progress.py",
+      "status": "M",
+      "category": "regression_tests",
+      "insertions": 67,
+      "deletions": 30,
+      "source_blob": "ff319ace5fc1a7483fc70eb6f1307c4b656216d3",
+      "source_bytes": 23784
+    },
+    {
+      "path": "artifact/test_codeql_rust_official.py",
+      "status": "M",
+      "category": "regression_tests",
+      "insertions": 1,
+      "deletions": 1,
+      "source_blob": "6c82cb637d274e1ae9e168be0bd99e3507c4266e",
+      "source_bytes": 5812
+    },
+    {
+      "path": "artifact/test_codeql_rust_plan.py",
+      "status": "M",
+      "category": "regression_tests",
+      "insertions": 21,
+      "deletions": 22,
+      "source_blob": "2cde70ee29d31603f4ef5b0cfeb1705c80dcaea3",
+      "source_bytes": 31014
+    },
+    {
+      "path": "artifact/test_codeql_rust_profile.py",
+      "status": "M",
+      "category": "regression_tests",
+      "insertions": 41,
+      "deletions": 9,
+      "source_blob": "c0819325413f027aa163713c7020f443a486f522",
+      "source_bytes": 57293
+    },
+    {
+      "path": "artifact/test_codeql_rust_quality.py",
+      "status": "M",
+      "category": "regression_tests",
+      "insertions": 37,
+      "deletions": 1,
+      "source_blob": "567dbf63b38343545fe3ad99f055b24593a6e481",
+      "source_bytes": 161572
+    },
+    {
+      "path": "artifact/test_codeql_rust_transfer.py",
+      "status": "M",
+      "category": "regression_tests",
+      "insertions": 3,
+      "deletions": 3,
+      "source_blob": "8e82a8118c5fb031dbffd164f9ada6426ad869f8",
+      "source_bytes": 22051
+    },
+    {
+      "path": "artifact/test_proof_to_byte_release.py",
+      "status": "M",
+      "category": "regression_tests",
+      "insertions": 22,
+      "deletions": 13,
+      "source_blob": "debb20ffdaf0d60f76a3bbd2336faacc5a219d35",
+      "source_bytes": 329818
+    },
+    {
+      "path": "artifact/test_rust_toolchain_retry.py",
+      "status": "A",
+      "category": "regression_tests",
+      "insertions": 166,
+      "deletions": 0,
+      "source_blob": "0813bc5eb9416c564a264024523d40cdcac76626",
+      "source_bytes": 9763
+    },
+    {
+      "path": "docs/SDK_INTERNAL_REVIEW.md",
+      "status": "M",
+      "category": "ci_contract_documentation",
+      "insertions": 7,
+      "deletions": 2,
+      "source_blob": "e7c73ab7716522ed59296a60e6de1ea1ef720016",
+      "source_bytes": 73064
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/README.md",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": 65,
+      "deletions": 0,
+      "source_blob": "64c3e7d0f4a5dd510b772a7ea344073ac89d009a",
+      "source_bytes": 4049
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/SHA256SUMS",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": 24,
+      "deletions": 0,
+      "source_blob": "3032c63b98bf2676d0fa151599527d15c25386c0",
+      "source_bytes": 2383
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/android-16k-failure-diagnostics-16634572299.zip",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "7eb5d9d3d1dcba68523416dea90301a1d7d78567",
+      "source_bytes": 164989
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/android-16k-job-150752276396.log.gz",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "6a600d660b3fccc5d281239742a1aea39a143c14",
+      "source_bytes": 49885
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/android-retry-complete-tests.json",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": 28,
+      "deletions": 0,
+      "source_blob": "55ed32705c3a1bd9ed7a1cdecd6bbf330ecc0d41",
+      "source_bytes": 926
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/android-retry-complete-tests.log",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": 77,
+      "deletions": 0,
+      "source_blob": "cb17cb23c77e3bdd4ce51977176ffd80d50e15f9",
+      "source_bytes": 13461
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/environment-incomplete/android-retry-tests.json",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": 24,
+      "deletions": 0,
+      "source_blob": "c1da9597a7d8fcce7a932ad0890a570e3fd4d3cf",
+      "source_bytes": 715
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/environment-incomplete/android-retry-tests.log",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": 62,
+      "deletions": 0,
+      "source_blob": "aabc2eac0654b16445d7037df6ec7a53c25e82cb",
+      "source_bytes": 2446
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/gzip-followup-tests.json",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": 24,
+      "deletions": 0,
+      "source_blob": "a284168392c0adedaffc1f5014973553cb4cbcc1",
+      "source_bytes": 1096
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/gzip-followup-tests.log",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": 23,
+      "deletions": 0,
+      "source_blob": "0403976f71b7f288223547087100e76836bc6c9f",
+      "source_bytes": 3432
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/instrumentation-retention-tests.json",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": 23,
+      "deletions": 0,
+      "source_blob": "44591a10c03b48ab21fcf31622e567adb27f2b1b",
+      "source_bytes": 1063
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/instrumentation-retention-tests.log",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": 10,
+      "deletions": 0,
+      "source_blob": "12d3286e3feb18208dfaa71420350be615772213",
+      "source_bytes": 1006
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/maven-failures/16634451022.stderr",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": 127,
+      "deletions": 0,
+      "source_blob": "194c68df317b277cc5b9c89b53c6c749a4da166b",
+      "source_bytes": 14467
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/maven-failures/16634451022.stdout.gz",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "25aacb866dd5365511cee99cbb419f00888f3aba",
+      "source_bytes": 209
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/maven-failures/16637098958.stderr",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": 128,
+      "deletions": 0,
+      "source_blob": "50eade51e80d4550ee08cae3bbea086862e56a28",
+      "source_bytes": 14685
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/maven-failures/16637098958.stdout.gz",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "25aacb866dd5365511cee99cbb419f00888f3aba",
+      "source_bytes": 209
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/maven-failures/16637294985.stderr",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": 129,
+      "deletions": 0,
+      "source_blob": "fb35d0ce047bb62121cccae5e425f572c01e1437",
+      "source_bytes": 14898
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/maven-failures/16637294985.stdout.gz",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "25aacb866dd5365511cee99cbb419f00888f3aba",
+      "source_bytes": 209
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/maven-failures/16638320335.stderr",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": 128,
+      "deletions": 0,
+      "source_blob": "ca551340463c3e208184ec4f931e5d108d9cfb60",
+      "source_bytes": 14667
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/maven-failures/16638320335.stdout.gz",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "25aacb866dd5365511cee99cbb419f00888f3aba",
+      "source_bytes": 209
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/maven-source-artifacts.json",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": 126,
+      "deletions": 0,
+      "source_blob": "e0b53721f00343fcdde55079c865cdefa3712d7f",
+      "source_bytes": 4608
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/rust-policy-job-150741259023.log.gz",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "15bbc3a7c86a126442953a20323b65f11ae0d1ec",
+      "source_bytes": 7728
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/rust-retry-tests.json",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": 30,
+      "deletions": 0,
+      "source_blob": "3ffe08f07b5fd8fb12402328094fe6237db5a77b",
+      "source_bytes": 1781
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/rust-retry-tests.log",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": 5,
+      "deletions": 0,
+      "source_blob": "02fd4db4b94dca794d330ccc83d604a831ddedc4",
+      "source_bytes": 119
+    },
+    {
+      "path": "research/ci-reliability/evidence/20261212-download-retry/source-job-log-integrity.json",
+      "status": "A",
+      "category": "download_retry_evidence",
+      "insertions": 16,
+      "deletions": 0,
+      "source_blob": "da73ca73993190dfa9bb7799295e6d006f8a9f14",
+      "source_bytes": 565
+    },
+    {
+      "path": "research/codeql-performance/20261212-codeql-2276/README.md",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 119,
+      "deletions": 0,
+      "source_blob": "39b81887e7e17fb64e653011bcded412684affbf",
+      "source_bytes": 6879
+    },
+    {
+      "path": "research/codeql-performance/20261212-codeql-2276/SHA256SUMS",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 16,
+      "deletions": 0,
+      "source_blob": "ecb056110291b633a12c191941c51b60cc39c748",
+      "source_bytes": 1390
+    },
+    {
+      "path": "research/codeql-performance/20261212-codeql-2276/codeql-bundle-linux64.tar.gz.checksum.txt",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 1,
+      "deletions": 0,
+      "source_blob": "4a15b03920cf10aa54e507a859adb2bede4ab5b7",
+      "source_bytes": 95
+    },
+    {
+      "path": "research/codeql-performance/20261212-codeql-2276/codeql-bundle-osx64.tar.gz.checksum.txt",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 1,
+      "deletions": 0,
+      "source_blob": "273ac97b6b6535311f7c10683dc4bd7de970c8f7",
+      "source_bytes": 93
+    },
+    {
+      "path": "research/codeql-performance/20261212-codeql-2276/compiled-inventory.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 42,
+      "deletions": 0,
+      "source_blob": "49362b5a3ca2c9f4670659f8afbe019e2ae12128",
+      "source_bytes": 4707
+    },
+    {
+      "path": "research/codeql-performance/20261212-codeql-2276/derivation.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 28,
+      "deletions": 0,
+      "source_blob": "f608a10771d78d5d29bcc4f09b1be4cff9beb9f9",
+      "source_bytes": 1063
+    },
+    {
+      "path": "research/codeql-performance/20261212-codeql-2276/derive.py",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 146,
+      "deletions": 0,
+      "source_blob": "20340bc1b097dd0d632516a35c6dcd6653e11b61",
+      "source_bytes": 7268
+    },
+    {
+      "path": "research/codeql-performance/20261212-codeql-2276/implementation-inputs.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 116,
+      "deletions": 0,
+      "source_blob": "342264b4f751640b525326f6a46dd9e6549d0551",
+      "source_bytes": 4488
+    },
+    {
+      "path": "research/codeql-performance/20261212-codeql-2276/published-source.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 9,
+      "deletions": 0,
+      "source_blob": "50db8bb32818bb2e4820acc02eab5569cca39613",
+      "source_bytes": 481
+    },
+    {
+      "path": "research/codeql-performance/20261212-codeql-2276/quality-compile.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 17,
+      "deletions": 0,
+      "source_blob": "3e1860549e61926e367fec514299e8393687bd25",
+      "source_bytes": 1012
+    },
+    {
+      "path": "research/codeql-performance/20261212-codeql-2276/quality-compile.stderr",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 8,
+      "deletions": 0,
+      "source_blob": "c4a0efe5612dc4a11b6f0470522a4bad0a481e63",
+      "source_bytes": 984
+    },
+    {
+      "path": "research/codeql-performance/20261212-codeql-2276/quality-execution.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 70,
+      "deletions": 0,
+      "source_blob": "6994cec12b552fc4cad1ca4e81ba72abcc7a5bb3",
+      "source_bytes": 2495
+    },
+    {
+      "path": "research/codeql-performance/20261212-codeql-2276/smoke-Metrics.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 31,
+      "deletions": 0,
+      "source_blob": "f4703397a8bac6c5004442b903b307a997badb6e",
+      "source_bytes": 1037
+    },
+    {
+      "path": "research/codeql-performance/20261212-codeql-2276/sources.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 71,
+      "deletions": 0,
+      "source_blob": "5f60d29c597cee654699e1d5397b76ceeefe319c",
+      "source_bytes": 2981
+    },
+    {
+      "path": "research/codeql-performance/20261212-codeql-2276/tests.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 24,
+      "deletions": 0,
+      "source_blob": "e660d8375855c374e2ab6c0a300bb24dc7558d12",
+      "source_bytes": 937
+    },
+    {
+      "path": "research/codeql-performance/20261212-codeql-2276/tests.stdout.txt",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 25,
+      "deletions": 0,
+      "source_blob": "ae885045d23d3c17542ca6af470f45403c1b152a",
+      "source_bytes": 1480
+    },
+    {
+      "path": "research/codeql-performance/20261212-codeql-2276/validation.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 275,
+      "deletions": 0,
+      "source_blob": "fcd27a2430b07f27e15f729c01a9064ac1fa4e19",
+      "source_bytes": 19726
+    },
+    {
+      "path": "research/codeql-performance/20261212-integrated/README.md",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 65,
+      "deletions": 0,
+      "source_blob": "5bed93b88814cb22844cc1d4f66e7233ec820fce",
+      "source_bytes": 3380
+    },
+    {
+      "path": "research/codeql-performance/20261212-integrated/SHA256SUMS",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 5,
+      "deletions": 0,
+      "source_blob": "cfcc0b8b71abbe8296f50b6273a9f1c395f9b457",
+      "source_bytes": 420
+    },
+    {
+      "path": "research/codeql-performance/20261212-integrated/combined-tests.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 26,
+      "deletions": 0,
+      "source_blob": "14cd946e65a73084c8fc9d77d6e6b9755c6308f4",
+      "source_bytes": 955
+    },
+    {
+      "path": "research/codeql-performance/20261212-integrated/combined-tests.log",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 25,
+      "deletions": 0,
+      "source_blob": "be5341b7ef3eabd59fa315e05b8e33d55df3d5ee",
+      "source_bytes": 1485
+    },
+    {
+      "path": "research/codeql-performance/20261212-integrated/published-source.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 9,
+      "deletions": 0,
+      "source_blob": "389bf6e00350c4f0fceaff80d572eadc40cc11ab",
+      "source_bytes": 481
+    },
+    {
+      "path": "research/codeql-performance/20261212-integrated/run-regressions.py",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 46,
+      "deletions": 0,
+      "source_blob": "98cb23bbbbb3e9f3e6f968a1eda26b7e76399d0b",
+      "source_bytes": 1897
+    },
+    {
+      "path": "research/codeql-performance/evidence/20261212-native-consumer-reuse/README.md",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 44,
+      "deletions": 0,
+      "source_blob": "59c9027175d220f7061b135f2a97480e1212ee8b",
+      "source_bytes": 2820
+    },
+    {
+      "path": "research/codeql-performance/evidence/20261212-native-consumer-reuse/SHA256SUMS",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 4,
+      "deletions": 0,
+      "source_blob": "116feac822332c874b59531b5a59c76875719606",
+      "source_bytes": 329
+    },
+    {
+      "path": "research/codeql-performance/evidence/20261212-native-consumer-reuse/SUMMARY.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 159,
+      "deletions": 0,
+      "source_blob": "030ae3e32097d93404bd0f8e16691ada8e9d23ff",
+      "source_bytes": 5477
+    },
+    {
+      "path": "research/codeql-performance/evidence/20261212-native-consumer-reuse/published-source.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 9,
+      "deletions": 0,
+      "source_blob": "d5ae302013285e7263f3ff660f9b542f267bc517",
+      "source_bytes": 481
+    },
+    {
+      "path": "research/codeql-performance/evidence/20261212-native-consumer-reuse/raw-evidence.tar.gz",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "e19984522046fa58c200f5027cd45b198b359164",
+      "source_bytes": 1379561
+    },
+    {
+      "path": "research/codeql-performance/evidence/20261212-type-census/16636992214.zip",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "8dae2e52c133630491b7fb2a385ba9d6737e9da2",
+      "source_bytes": 351609
+    },
+    {
+      "path": "research/codeql-performance/evidence/20261212-type-census/16637316397.zip",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "5e0795dc43cba9cc288965aaf14983e098958df3",
+      "source_bytes": 315906
+    },
+    {
+      "path": "research/codeql-performance/evidence/20261212-type-census/16637715708.zip",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "14859c6c10eeb0b879d600d5ab67d9527a74d3c5",
+      "source_bytes": 462215
+    },
+    {
+      "path": "research/codeql-performance/evidence/20261212-type-census/README.md",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 24,
+      "deletions": 0,
+      "source_blob": "46a1016f1aac1e55289e491c9e804914f9f2fec0",
+      "source_bytes": 1553
+    },
+    {
+      "path": "research/codeql-performance/evidence/20261212-type-census/SHA256SUMS",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 13,
+      "deletions": 0,
+      "source_blob": "f8fe2a546929f9a060e8d70e52db2189cce55318",
+      "source_bytes": 1138
+    },
+    {
+      "path": "research/codeql-performance/evidence/20261212-type-census/SOURCE.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 52,
+      "deletions": 0,
+      "source_blob": "54775c8f69287be04cab453aa27ef52b3323f786",
+      "source_bytes": 1888
+    },
+    {
+      "path": "research/codeql-performance/evidence/20261212-type-census/combined-tests.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 26,
+      "deletions": 0,
+      "source_blob": "61fc5cdd22a7f65870bcf330f1baba7c3d4e5c87",
+      "source_bytes": 954
+    },
+    {
+      "path": "research/codeql-performance/evidence/20261212-type-census/combined-tests.log.gz",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "9d750d9a2e43cca845af5b93c4ed8e6799c471ac",
+      "source_bytes": 293
+    },
+    {
+      "path": "research/codeql-performance/evidence/20261212-type-census/independent-review.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 24,
+      "deletions": 0,
+      "source_blob": "206ebb784e4cbdbefa1e15777fc074cae8b35ae9",
+      "source_bytes": 782
+    },
+    {
+      "path": "research/codeql-performance/evidence/20261212-type-census/prerequisite-combined-tests.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 26,
+      "deletions": 0,
+      "source_blob": "d8d38856d6ddd66971bd3531435610bf485e2597",
+      "source_bytes": 956
+    },
+    {
+      "path": "research/codeql-performance/evidence/20261212-type-census/prerequisite-combined-tests.log.gz",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "d3ec6e3fa1442abaf718b4277c66f58bb9bd9a3b",
+      "source_bytes": 1346
+    },
+    {
+      "path": "research/codeql-performance/evidence/20261212-type-census/quality-compile-receipt.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 16,
+      "deletions": 0,
+      "source_blob": "e7886231fc79d6b4fcb56db8ecca18ed5acb9161",
+      "source_bytes": 477
+    },
+    {
+      "path": "research/codeql-performance/evidence/20261212-type-census/quality-compile.json",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": 17,
+      "deletions": 0,
+      "source_blob": "e2daff50fe596344746a1d8c8aff569c69416e4c",
+      "source_bytes": 1008
+    },
+    {
+      "path": "research/codeql-performance/evidence/20261212-type-census/quality-compile.stderr.gz",
+      "status": "A",
+      "category": "codeql_source_bound_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "20bce98d4f1065b4010fa980500ffcbf64dbb513",
+      "source_bytes": 218
+    },
+    {
+      "path": "research/continuity-identity-candidate/evidence/20261212-peer-timeout-diagnostics/README.md",
+      "status": "A",
+      "category": "windows_diagnostic_evidence",
+      "insertions": 51,
+      "deletions": 0,
+      "source_blob": "8abf693fe697b3fe869f894ddfb222e655b0ba62",
+      "source_bytes": 2890
+    },
+    {
+      "path": "research/continuity-identity-candidate/evidence/20261212-peer-timeout-diagnostics/SHA256SUMS",
+      "status": "A",
+      "category": "windows_diagnostic_evidence",
+      "insertions": 14,
+      "deletions": 0,
+      "source_blob": "6d69ed75c9bab7dba84cf47bf294cdff7a938794",
+      "source_bytes": 1327
+    },
+    {
+      "path": "research/continuity-identity-candidate/evidence/20261212-peer-timeout-diagnostics/SOURCES.json",
+      "status": "A",
+      "category": "windows_diagnostic_evidence",
+      "insertions": 79,
+      "deletions": 0,
+      "source_blob": "2ad29ad848f8c4c67a5e0405b9d96376c75e77c8",
+      "source_bytes": 3141
+    },
+    {
+      "path": "research/continuity-identity-candidate/evidence/20261212-peer-timeout-diagnostics/baseline-owned-connection.json",
+      "status": "A",
+      "category": "windows_diagnostic_evidence",
+      "insertions": 21,
+      "deletions": 0,
+      "source_blob": "06ab984b6d00107c321899a04c855de856b297d5",
+      "source_bytes": 486
+    },
+    {
+      "path": "research/continuity-identity-candidate/evidence/20261212-peer-timeout-diagnostics/baseline-owned-connection.log.gz",
+      "status": "A",
+      "category": "windows_diagnostic_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "ba131b7919660f4eeb0d3db9e6b8267357dbb96e",
+      "source_bytes": 2742
+    },
+    {
+      "path": "research/continuity-identity-candidate/evidence/20261212-peer-timeout-diagnostics/patched-clippy.json",
+      "status": "A",
+      "category": "windows_diagnostic_evidence",
+      "insertions": 22,
+      "deletions": 0,
+      "source_blob": "49206b7d8e89608a6656e0cfc4c9ccd56911d3a8",
+      "source_bytes": 495
+    },
+    {
+      "path": "research/continuity-identity-candidate/evidence/20261212-peer-timeout-diagnostics/patched-clippy.log.gz",
+      "status": "A",
+      "category": "windows_diagnostic_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "172f84f9c67fbfc77a65cf493ac444fa351af165",
+      "source_bytes": 1067
+    },
+    {
+      "path": "research/continuity-identity-candidate/evidence/20261212-peer-timeout-diagnostics/patched-owned-connection.json",
+      "status": "A",
+      "category": "windows_diagnostic_evidence",
+      "insertions": 21,
+      "deletions": 0,
+      "source_blob": "aaa7143a38fba7fe64c5163081dff912c57c48d1",
+      "source_bytes": 486
+    },
+    {
+      "path": "research/continuity-identity-candidate/evidence/20261212-peer-timeout-diagnostics/patched-owned-connection.log.gz",
+      "status": "A",
+      "category": "windows_diagnostic_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "4e7819830aa30275a5b50ef2bb61bee105c3ce68",
+      "source_bytes": 850
+    },
+    {
+      "path": "research/continuity-identity-candidate/evidence/20261212-peer-timeout-diagnostics/pr220-release-owned-runtime.json",
+      "status": "A",
+      "category": "windows_diagnostic_evidence",
+      "insertions": 1,
+      "deletions": 0,
+      "source_blob": "dbc1314bdc92dc609214d5a70f4800bb2aae89c1",
+      "source_bytes": 219
+    },
+    {
+      "path": "research/continuity-identity-candidate/evidence/20261212-peer-timeout-diagnostics/pr220-release-owned-runtime.stderr.gz",
+      "status": "A",
+      "category": "windows_diagnostic_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "c513c630f704c1a70f9c04e80619eeb971fc2715",
+      "source_bytes": 486
+    },
+    {
+      "path": "research/continuity-identity-candidate/evidence/20261212-peer-timeout-diagnostics/pr220-release-owned-runtime.stdout.gz",
+      "status": "A",
+      "category": "windows_diagnostic_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "a1378344c8478a277af2d262af64b743002331c9",
+      "source_bytes": 242
+    },
+    {
+      "path": "research/continuity-identity-candidate/evidence/20261212-peer-timeout-diagnostics/pr229-debug-owner-runtime.json",
+      "status": "A",
+      "category": "windows_diagnostic_evidence",
+      "insertions": 1,
+      "deletions": 0,
+      "source_blob": "eec108135636937e80db604d36123e9668d92a3f",
+      "source_bytes": 197
+    },
+    {
+      "path": "research/continuity-identity-candidate/evidence/20261212-peer-timeout-diagnostics/pr229-debug-owner-runtime.stderr.gz",
+      "status": "A",
+      "category": "windows_diagnostic_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "0091c00bcf400fec8c6d483c1e4c5c8ea2ed08ce",
+      "source_bytes": 2210
+    },
+    {
+      "path": "research/continuity-identity-candidate/evidence/20261212-peer-timeout-diagnostics/pr229-debug-owner-runtime.stdout.gz",
+      "status": "A",
+      "category": "windows_diagnostic_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "e7a29df083332b4ed0975ddc4c223cbb67456788",
+      "source_bytes": 475
+    },
+    {
+      "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+      "status": "M",
+      "category": "native_peer_test_diagnostics",
+      "insertions": 42,
+      "deletions": 0,
+      "source_blob": "e18b53a9e688fa2b49c592f9224e439524b0cffd",
+      "source_bytes": 61031
+    },
+    {
+      "path": "research/continuity-identity-candidate/tests/owned_connection/replacement.rs",
+      "status": "M",
+      "category": "native_peer_test_diagnostics",
+      "insertions": 54,
+      "deletions": 27,
+      "source_blob": "6f1017abccaf0de2259914855137988aa01aaf9d",
+      "source_bytes": 32817
+    },
+    {
+      "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+      "status": "M",
+      "category": "native_peer_test_diagnostics",
+      "insertions": 50,
+      "deletions": 15,
+      "source_blob": "2897eab675ca983a377fd8c8eabc0587017fa206",
+      "source_bytes": 27342
+    },
+    {
+      "path": "research/mlkem-backend-comparison/evidence/20261212-hosted-native/16634073536.zip",
+      "status": "A",
+      "category": "hosted_native_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "aed1c3f0421374196d18089a28df12f14efb146f",
+      "source_bytes": 31361
+    },
+    {
+      "path": "research/mlkem-backend-comparison/evidence/20261212-hosted-native/16634586820.zip",
+      "status": "A",
+      "category": "hosted_native_evidence",
+      "insertions": null,
+      "deletions": null,
+      "source_blob": "ae1110186a6f83df570f455ea5b1b2be8640c98a",
+      "source_bytes": 34409
+    },
+    {
+      "path": "research/mlkem-backend-comparison/evidence/20261212-hosted-native/README.md",
+      "status": "A",
+      "category": "hosted_native_evidence",
+      "insertions": 93,
+      "deletions": 0,
+      "source_blob": "3247bb97003ca4a5ef7bfeb53aa4894a71f33321",
+      "source_bytes": 5325
+    },
+    {
+      "path": "research/mlkem-backend-comparison/evidence/20261212-hosted-native/SHA256SUMS",
+      "status": "A",
+      "category": "hosted_native_evidence",
+      "insertions": 6,
+      "deletions": 0,
+      "source_blob": "9eafec8e65a06ffc98b06f8f3095df8b5bd9e663",
+      "source_bytes": 504
+    },
+    {
+      "path": "research/mlkem-backend-comparison/evidence/20261212-hosted-native/SOURCE.json",
+      "status": "A",
+      "category": "hosted_native_evidence",
+      "insertions": 128,
+      "deletions": 0,
+      "source_blob": "869517e617be4e5a586d98024cfe5913a0eec9bc",
+      "source_bytes": 5429
+    },
+    {
+      "path": "research/mlkem-backend-comparison/evidence/20261212-hosted-native/forward-ntt-artifacts.json",
+      "status": "A",
+      "category": "hosted_native_evidence",
+      "insertions": 38,
+      "deletions": 0,
+      "source_blob": "16d964dae7aab55fcac4e9a6f06db58248da9993",
+      "source_bytes": 1367
+    },
+    {
+      "path": "research/mlkem-backend-comparison/evidence/20261212-hosted-native/native-avx512-summary.json",
+      "status": "A",
+      "category": "hosted_native_evidence",
+      "insertions": 148,
+      "deletions": 0,
+      "source_blob": "1230f8a9b0fa96d52617ffbdb19a04264781095c",
+      "source_bytes": 4720
+    }
+  ],
+  "conflicts_resolved": [
+    {
+      "file": "artifact/CODEQL_RUST_ARCHIVES.md",
+      "choice": "Keep the 0.3 68-snapshot contract; omit a version edit in the main-only latency/experiment archive section."
+    },
+    {
+      "file": "artifact/codeql_consumer_context.py",
+      "choice": "Keep the same-run build_target/build_directory parameters and update the compiler comment to 2.27.6."
+    }
+  ],
+  "branch_specific_integration_fix": {
+    "superseded_source": "ba3a2a8564de7407fcae543ab09d7b35cbb097c1",
+    "published": false,
+    "cause": "The 0.3 macOS policy-maintenance job requests llvm-tools; the main-only wrapper did not admit that exact input.",
+    "fixed_by": "6dfaad4cb748cba84347fb21b25f761a15bd3196"
+  },
+  "main_changes_not_imported": [
+    "Runtime/API differences under crates, services and bindings",
+    "Main CLI SBOM behavior and host-store storage-layout changes",
+    "Main continuity runtime ownership, signing and roster-cache differences",
+    "Main Cargo constraints, including redb 4.3.0; 0.3 retains its existing redb 4.6.0 selection",
+    "Six main-only latency/experiment Rust archive sources, their paper packets, and the main 74-archive/1263-source contract",
+    "Unrelated CI action bump series and main runtime diagnostic/cache changes outside the selected peer-test diagnostics"
+  ],
+  "publication_mapping": {
+    "local_source_commit": "6dfaad4cb748cba84347fb21b25f761a15bd3196",
+    "canonical_source_commit": "bcd20b965525cfe4c2cd7c010b740c7fa290a7b2",
+    "source_tree": "2de31a957e47d0d21a610ad139176ab581257ec7",
+    "origin": "Canonical commit and tree equivalence supplied by the release coordinator; local tree and source preservation verified in these records."
+  }
+}

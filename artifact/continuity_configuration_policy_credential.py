@@ -8,7 +8,7 @@ import continuity_first_account as account
 import continuity_first_configuration as first
 import continuity_configuration_policy as policy
 import rust_sdk_profile as sdk
-from evidence_io import parse_strict_json_bytes
+from evidence_io import fresh_output_directory, parse_strict_json_bytes
 
 TESTS = {carrier + "-" + profile: "managed_policy_credential_" + carrier + "_" + profile
          for carrier in ("signed", "tls") for profile in ("fixed", "recoverable")}
@@ -34,17 +34,48 @@ def _request(data: bytes, byteorder: str) -> tuple:
 def verify_execution(stdout: bytes, evidence: Path, *, language: str, carrier: str, profile: str, byteorder: str = sys.byteorder) -> dict:
     label = carrier + "-" + profile
     sdk.require(language in ("C", "Swift", "Kotlin") and label in TESTS and byteorder in ("little", "big"), "P/G qualification scope")
-    text = stdout.decode()
-    sdk.require(re.findall(r"^test (\S+) \.\.\. ok$", text, re.M) == [TESTS[label]]
-        and len(re.findall(r"^test result: ok\. 1 passed; 0 failed; 0 ignored; 0 measured; 10 filtered out;", text, re.M)) == 1, "P/G native execution incomplete")
+    return _verify_run(stdout, evidence, language, (label,), byteorder)[label]
+
+
+def _phases(language, label):
+    carrier, profile = label.split("-", 1)
     renewal = (f"INDEPENDENT_CONFIGURATION_POLICY_CREDENTIAL_RENEWAL_PASS language={language} carrier={carrier} profile={profile} "
                "original_session=true original_message=true uncertain_before_update=true acknowledged=true effects=1")
     managed = (f"MANAGED_POLICY_CREDENTIAL_CONFIGURATION_PASS language={language} carrier={carrier} profile={profile} "
                "request_before_association=true original_registry=true missing_registry=211 release_qualified=false")
-    expected = {renewal, managed, first.connection_marker(language, carrier, profile), policy.expiry_marker(language, carrier, profile)}
+    return (policy.expiry_marker(language, carrier, profile), renewal,
+            first.connection_marker(language, carrier, profile), managed)
+
+
+def _verify_run(stdout, evidence, language, labels, byteorder=sys.byteorder):
+    # Accept one exact route or the entire four-test catalog. Each route
+    # must still finish its own phases in order, regardless of interleaving.
+    sdk.require(language in ("C", "Swift", "Kotlin") and byteorder in ("little", "big")
+                and (labels == tuple(TESTS) or (len(labels) == 1 and labels[0] in TESTS)), "P/G run scope")
+    text = stdout.decode()
+    passed = re.findall(r"^test (\S+) \.\.\. ok$", text, re.M)
+    summaries = re.findall(r"^test result: .*$", text, re.M)
+    summary = f"test result: ok. {len(labels)} passed; 0 failed; 0 ignored; 0 measured; {11-len(labels)} filtered out;"
+    sdk.require(sorted(passed) == sorted(TESTS[key] for key in labels)
+                and len(summaries) == 1 and summaries[0].startswith(summary), "P/G native execution incomplete")
     markers = re.findall(r"^(?:INDEPENDENT_|MANAGED_).*$", text, re.M)
-    sdk.require(len(markers) == 4 and set(markers) == expected and text.index(policy.expiry_marker(language, carrier, profile)) < text.index(renewal), "P/G phase order or markers")
-    sdk.require({p.name for p in evidence.iterdir()} == {label}, "P/G scenario set")
+    expected = [_phases(language, key) for key in labels]
+    sdk.require(sorted(markers) == sorted(item for row in expected for item in row), "P/G marker set")
+    for row in expected:
+        positions = [markers.index(item) for item in row]
+        sdk.require(positions == sorted(positions), "P/G phase order")
+    # Select directory names from the fixed catalog, never from a client marker.
+    selected = tuple(key for key in TESTS if key in labels)
+    sdk.require(not evidence.is_symlink() and evidence.is_dir(), "P/G evidence directory")
+    entries = {path.name: path for path in evidence.iterdir()}
+    sdk.require(set(entries) == set(selected)
+                and all(not path.is_symlink() and path.is_dir() for path in entries.values()),
+                "P/G scenario set")
+    return {key: _read_route(evidence, language, key, byteorder) for key in selected}
+
+
+def _read_route(evidence, language, label, byteorder):
+    carrier, profile = label.split("-", 1)
     folder = evidence / label
     commands = dict(account.COMMANDS)
     lifetime = {"registry-closed": "REGISTRY_CLOSED", "registry-released": "REGISTRY_RELEASED"} if language in ("Swift", "Kotlin") else {}
@@ -69,7 +100,8 @@ def verify_execution(stdout: bytes, evidence: Path, *, language: str, carrier: s
             "P/G Kotlin registry collection or slot reclamation was not observed")
     directory = folder / "credential"
     members = set(COMMANDS) | {n + "." + ext for n in COMMANDS for ext in ("stdout", "stderr")} | {n + ".bin" for n in INPUTS} | set(RECORDS)
-    sdk.require({p.name for p in directory.iterdir()} == members, "G public inventory")
+    sdk.require(not directory.is_symlink() and directory.is_dir()
+                and {p.name for p in directory.iterdir()} == members, "G public inventory")
     g = {name: sdk.snapshot(directory / name, maximum=1024 * 1024).data for name in members}
     for name in COMMANDS:
         marker = b"QPC_CONFIGURATION_CREDENTIAL_OPERATION\n" if name == "credential-original-identity" else b"QPC_CONFIGURATION_POLICY_CREDENTIAL_OPERATION\n"
@@ -114,22 +146,41 @@ def verify_execution(stdout: bytes, evidence: Path, *, language: str, carrier: s
 
 def qualify(outside, output, profile, runtime, helper, client, receiver, run, *, language: str, collector: str = "") -> dict:
     sdk.require(language in ("C", "Swift", "Kotlin"), "qualified P/G client language")
+    if profile not in ("debug", "release"):
+        raise ValueError("P/G build profile must be debug or release")
+    sdk.require(output.is_dir() and not output.is_symlink(), "P/G output directory")
+    output = output.resolve(strict=True)
     sdk.require(collector in ("Serial", "G1") if language == "Kotlin" else collector == "", "P/G collector differs")
     binaries = {str(path): sdk.snapshot(Path(path), maximum=256 * 1024**2).sha256 for path in (helper, client, receiver)}
     results = {}
-    for label, test in TESTS.items():
-        carrier, trust = label.split("-", 1)
+    # Let libtest own concurrency. The bounded Python process runner
+    # installs signal handlers and must remain on its main thread.
+    groups = [tuple(TESTS)] if sys.platform == "darwin" else [(key,) for key in TESTS]
+    for labels in groups:
+        batch = len(labels) > 1
+        label = "matrix" if batch else labels[0]
         evidence = Path(tempfile.mkdtemp(prefix="policy-credential-", dir=outside)).resolve()
         env = dict(runtime, QPC_CONFIGURATION_CLIENT=str(client), QPC_CONFIGURATION_LANGUAGE=language,
                    QPC_CONFIGURATION_RECEIVER=str(receiver), QPERIAPT_MANAGED_CONFIGURATION_EVIDENCE=str(evidence))
         env.pop("QPERIAPT_PUBLIC_SERVICE_EVIDENCE", None); env.pop("QPERIAPT_CONFIGURATION_EVIDENCE", None)
         name = "policy-credential-" + language.lower() + "-" + profile + ("-" + collector.lower() if collector else "") + "-" + label
-        stdout = run([str(helper), "--exact", test, "--nocapture"], name, runtime=env)
-        results[label] = verify_execution(stdout, evidence, language=language, carrier=carrier, profile=trust)
-        exported = output / (name + "-public")
-        for relative, digest in results[label]["public_readbacks"].items():
-            sdk.require(sdk.snapshot(evidence / relative).sha256 == digest, "P/G public input drift")
-            sdk.copy(evidence / relative, exported / relative)
-        sdk.require(verify_execution(stdout, exported, language=language, carrier=carrier, profile=trust) == results[label], "P/G exported readback differs")
+        argv = [str(helper), "--exact", *(TESTS[key] for key in labels)]
+        if batch:
+            # libtest writes status fragments concurrently with uncaptured
+            # println! output. Retain complete per-test output after joining.
+            argv.extend(("--show-output", "--test-threads=4"))
+        else:
+            argv.append("--nocapture")
+        stdout = run(argv, name, runtime=env)
+        current = _verify_run(stdout, evidence, language, labels)
+        exported = fresh_output_directory(output / (name + "-public"), within=output,
+                                          label="P/G public export")
+        exported.mkdir(mode=0o700)
+        for route in current.values():
+            for relative, digest in route["public_readbacks"].items():
+                sdk.require(sdk.snapshot(evidence / relative).sha256 == digest, "P/G public input drift")
+                sdk.copy(evidence / relative, exported / relative)
+        sdk.require(_verify_run(stdout, exported, language, labels) == current, "P/G exported readback differs")
+        results.update(current)
     sdk.require(all(sdk.snapshot(Path(path), maximum=256 * 1024**2).sha256 == digest for path, digest in binaries.items()), "P/G executable drift")
     return dict(completed=True, release_claim_eligible=False, language=language, collector=collector, routes=results, binaries=binaries)

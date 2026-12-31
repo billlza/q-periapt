@@ -1,0 +1,23 @@
+{
+  "annotation_head": "5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f",
+  "annotation_count": 34,
+  "scope": "34 check annotations; full SARIF also includes historical results",
+  "inputs": {
+    "pr228-annotations.json": {
+      "sha256": "d11b10c03923b161db78cdd3f8f33184a2da778669711aa4580d39a057da16e4",
+      "bytes": 16259
+    },
+    "16687955092/results.sarif": {
+      "sha256": "0879f749ef6d050a4077b59e3e1255dae1b24265f83c5b063213a5b71f7d2f5d",
+      "bytes": 13549711
+    },
+    "16687476738/results.sarif": {
+      "sha256": "df1c9f5f47b95d4b4501cc5b808c638093689aae540db8a67bbcbe70229b9262",
+      "bytes": 17491487
+    },
+    "pr228-selected-flows.json": {
+      "sha256": "8283f7a3d5f69c61d1f845203b6b35b90c2869bac8ecc66097427298751611fb",
+      "bytes": 1911783
+    }
+  }
+}

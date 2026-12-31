@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "local_implementation_commit": "5458845c496717b12fac1fbc98818a5ca0991233",
+  "implementation_tree": "a7c99e89e8ca871b9cd3e8cd477b850190697d84",
+  "tests": [
+    "test_android_sdk_package",
+    "test_android_bounded_command.AndroidBoundedCommandTests.test_instrumentation_write_captures_and_bounds_stderr",
+    "test_android_bounded_command.AndroidBoundedCommandTests.test_operation_table_has_only_fixed_modes_and_outputs",
+    "test_android_bounded_command.AndroidBoundedCommandTests.test_capture_run_and_write_dispatch_preserve_fixed_limits",
+    "test_bounded_process.BoundedProcessTests.test_diagnostic_write_keeps_failure_without_changing_status_or_bounds",
+    "test_proof_to_byte_release.BoundVerifierWiringTests.test_ci_android_runtime_matrix_consumes_same_run_aar_fail_closed"
+  ],
+  "tests_run": 18,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "elapsed_seconds": 1.3531453709999823,
+  "warnings_options": [
+    "error"
+  ],
+  "python_version": "3.12.16",
+  "success": true,
+  "output_sha256": "b46f5b37f88f1507732c8fa22e5d9a80389c0dd17050d86e6687b9d8485162f8"
+}

@@ -20,6 +20,11 @@ downgrade. Its Linux distribution selects `kbkdf` 0.1.0-rc.1 and
 lack the standalone license texts required by the existing service package
 verifier. [Service package evidence requirements](continuity/SERVICE_DISTRIBUTION_0_2.md)
 
+The 0.3.0 development workspace pins `fips204` 0.5.1 for
+[RUSTSEC-2026-0682](https://rustsec.org/advisories/RUSTSEC-2026-0682.html).
+The workspace, fuzz targets and three native Continuity lockfiles use the
+same registry checksum. Published measurements keep their recorded versions.
+
 The 0.3.0 development workspace and its native reference services select
 `serde_json` 1.0.157 for the fixes to JSON validation and nesting limits.
 [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649.html)
@@ -114,12 +119,12 @@ inside a host process. See the [maintenance command](../crates/q-periapt-cli/REA
 
 ## Deliberate version boundaries
 
-- `fips204` 0.5.0 and `fips205` 0.5.0 retain their upstream SHA3 0.10 and
+- `fips204` 0.5.1 and `fips205` 0.5.0 retain their upstream SHA3 0.10 and
   rand_core 0.6 contracts. Their transitive traits cannot be replaced by forcing
   unrelated major versions. The ML-DSA adapter computes its 32-byte SHAKE128
   pre-hash before calling the 0.5 digest/OID interface, preserving the existing
-  message-based API. All three parameter sets pass the retained NIST pure and
-  HashML-DSA vectors and the independent RustCrypto differential tests.
+  message-based API. Qualification covers all three parameter sets with the retained
+  NIST pure and HashML-DSA vectors and independent RustCrypto differential tests.
   The five live lockfiles advance together; archived paper and release sources
   retain their original dependency identities.
 - The development-only `ml-kem` 0.2.3 oracle compares every expanded secret-key

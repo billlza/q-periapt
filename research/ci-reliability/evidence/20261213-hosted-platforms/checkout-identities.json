@@ -1,0 +1,82 @@
+{
+  "windows": {
+    "sha": "9f2b3db04106f9795f7d8fd5911065e962c3f83d",
+    "node_id": "C_kwDOTD-aVdoAKDlmMmIzZGIwNDEwNmY5Nzk1ZjdkOGZkNTkxMTA2NWU5NjJjM2Y4M2Q",
+    "url": "https://api.github.com/repos/billlza/q-periapt/git/commits/9f2b3db04106f9795f7d8fd5911065e962c3f83d",
+    "html_url": "https://github.com/billlza/q-periapt/commit/9f2b3db04106f9795f7d8fd5911065e962c3f83d",
+    "author": {
+      "name": "月溅星河",
+      "email": "149552943+billlza@users.noreply.github.com",
+      "date": "2026-12-12T21:25:31Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-12-12T21:25:31Z"
+    },
+    "tree": {
+      "sha": "8eadda4cd2157f95c4cf08f43e6402a4231387c3",
+      "url": "https://api.github.com/repos/billlza/q-periapt/git/trees/8eadda4cd2157f95c4cf08f43e6402a4231387c3"
+    },
+    "message": "Merge c3ee37bfed36190e171bcf9d57a420e120d626ce into a0f4d3bccd960288c9c43040a3e429fe04bb6415",
+    "parents": [
+      {
+        "sha": "a0f4d3bccd960288c9c43040a3e429fe04bb6415",
+        "url": "https://api.github.com/repos/billlza/q-periapt/git/commits/a0f4d3bccd960288c9c43040a3e429fe04bb6415",
+        "html_url": "https://github.com/billlza/q-periapt/commit/a0f4d3bccd960288c9c43040a3e429fe04bb6415"
+      },
+      {
+        "sha": "c3ee37bfed36190e171bcf9d57a420e120d626ce",
+        "url": "https://api.github.com/repos/billlza/q-periapt/git/commits/c3ee37bfed36190e171bcf9d57a420e120d626ce",
+        "html_url": "https://github.com/billlza/q-periapt/commit/c3ee37bfed36190e171bcf9d57a420e120d626ce"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHbvLCRC1aQ7uu5UhlAAACQsQABDlCsxlU8WEDvBVbXVLExfE\nOu48odbZAgoKKMWOkfpVYGFvSQa+IE70139wIMHVT05SYiG+PW8M+WfJ5FVyjzvq\ncvG2GVwkIziiaGPdM70ziQEkI8NeCUTZXQL4JkVQQQE/JwWQFnQ3d5qJvh1eq9Wu\nzbgV0XcOPNf7pa0znUPjIvaGJVGIIITuRou1qTezD2GOGwWU92VLheDL1UVMa69H\niAPqtiWyxIx21X/KbjGkqiTYIERrYZx9mC6FHn2DxJx0JEq9V5EnmUG+DEeY8bgV\no/dz6poAdFWpvw9+T1hgq+43OKja9RpwSI1HU15Zg3R03iSqLf+vfqDNqL6+Ynh4\nnMIBWHUPZ9lyNGy5e+W2O0kXnXZS/dn0xRq8oQTkqyHx+ojkNN10LdY52epWTMcg\nUcdGnvlMr9fDMOlfGM9EA6KysugEetyEK9F8nBB88wKTC9Wvh031giDrIneYTkJs\n5kPXPn6BijS5OtZgm3jqfNvGsGaADzUj5QGDJtd0QHECPhw+5oJ6m+cAxyk464RT\nmZ4hcGT3Cntt3cU+1AtJyrlsTgpBKvBT8TVNptFJ6MOgA1vJgq9E7jxPNjsIbSYL\njdfgpzL3MUkhp7grxc13g/VM7SBKHAkBfcp9+/0+OzfF0NEBK5r0mp0hfGbDUGSz\n60/PzFtPEpIgxBKpoiDc\n=1Wyn\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree 8eadda4cd2157f95c4cf08f43e6402a4231387c3\nparent a0f4d3bccd960288c9c43040a3e429fe04bb6415\nparent c3ee37bfed36190e171bcf9d57a420e120d626ce\nauthor 月溅星河 <149552943+billlza@users.noreply.github.com> 1797110731 +0900\ncommitter GitHub <noreply@github.com> 1797110731 +0900\n\nMerge c3ee37bfed36190e171bcf9d57a420e120d626ce into a0f4d3bccd960288c9c43040a3e429fe04bb6415\n",
+      "verified_at": "2026-12-12T21:25:32Z"
+    }
+  },
+  "development030": {
+    "sha": "2997e3ee4a3ea5e613fda12a64a995e24c37e6e1",
+    "node_id": "C_kwDOTD-aVdoAKDI5OTdlM2VlNGEzZWE1ZTYxM2ZkYTEyYTY0YTk5NWUyNGMzN2U2ZTE",
+    "url": "https://api.github.com/repos/billlza/q-periapt/git/commits/2997e3ee4a3ea5e613fda12a64a995e24c37e6e1",
+    "html_url": "https://github.com/billlza/q-periapt/commit/2997e3ee4a3ea5e613fda12a64a995e24c37e6e1",
+    "author": {
+      "name": "月溅星河",
+      "email": "149552943+billlza@users.noreply.github.com",
+      "date": "2026-12-12T21:36:38Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-12-12T21:36:38Z"
+    },
+    "tree": {
+      "sha": "7e0826f17125077d79c59471b31b1e4b08465cd0",
+      "url": "https://api.github.com/repos/billlza/q-periapt/git/trees/7e0826f17125077d79c59471b31b1e4b08465cd0"
+    },
+    "message": "Merge 86b0282f0a6cdd93d2b4f01152d4ba8fe4524a3b into 9708dab50abc86657f44e474d4f2c4e18a4b1101",
+    "parents": [
+      {
+        "sha": "9708dab50abc86657f44e474d4f2c4e18a4b1101",
+        "url": "https://api.github.com/repos/billlza/q-periapt/git/commits/9708dab50abc86657f44e474d4f2c4e18a4b1101",
+        "html_url": "https://github.com/billlza/q-periapt/commit/9708dab50abc86657f44e474d4f2c4e18a4b1101"
+      },
+      {
+        "sha": "86b0282f0a6cdd93d2b4f01152d4ba8fe4524a3b",
+        "url": "https://api.github.com/repos/billlza/q-periapt/git/commits/86b0282f0a6cdd93d2b4f01152d4ba8fe4524a3b",
+        "html_url": "https://github.com/billlza/q-periapt/commit/86b0282f0a6cdd93d2b4f01152d4ba8fe4524a3b"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrHb5mCRC1aQ7uu5UhlAAAtREQABsUFPpzzYWcNNfWX+WktRdk\n6jqNuX4SSlvoImGCTse4rA7mkgzP00T3jqiRxstmBlrjK6V/vqUMtHcsO2/Rl/tc\njaSy1Ftvxf+4n9GqqEstnigV2Q4pYIgMyb9nb0+fnZNY/cbWTnXVnDaAMAsZNi8v\nYFTP76aMJAEiKePg/Zc4upfDYgzoBUzEszbvsh7Nk0cXDOJxKGFDsxCVlUaNUr8e\nQqy9sUGS91ODSFC/H2f++1Rw+DqP5/wWfqhMj1ngHGk1fwAhcT872Pff0YfzkhnG\nlYTIZCK6fLO30+05WLlCtnCB1azhztOfItlwEeMKtcaU7aBv19BRAmEcXoA78dhm\nrzCLOG+H6OT9VM1NVT5DJ9bf7/Eat+MvWJCq1dHb+Z91QAYtV54Wiy3ErYVkpGk4\n9sESPp3W9+79ImHVvxgkB/LawsK6JcmLi/A40/BntiE9qsSF5iUcMSJYdydBAJad\noPxNd3RSI6w6hSXYgg0GZjdRd64sFPN/GwjUFex8D/sfNL0L6kY8mQKTBeeDF4so\n0trEsVFb/uqiMN+QPxAbGCC0Oj4lDa2ODaMFBw/QZ3HRgX7r5k5tA57CIJ+/w7G3\nDR2Ar+pdWdly7ZbNDdzJBG7kQtXkq3DCTWV5dmXmhGwWFpIYL3bjUMGGDp3QmzIl\nyww6WGlAlcQDOfDDXbZn\n=c0Gt\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree 7e0826f17125077d79c59471b31b1e4b08465cd0\nparent 9708dab50abc86657f44e474d4f2c4e18a4b1101\nparent 86b0282f0a6cdd93d2b4f01152d4ba8fe4524a3b\nauthor 月溅星河 <149552943+billlza@users.noreply.github.com> 1797111398 +0000\ncommitter GitHub <noreply@github.com> 1797111398 +0000\n\nMerge 86b0282f0a6cdd93d2b4f01152d4ba8fe4524a3b into 9708dab50abc86657f44e474d4f2c4e18a4b1101\n",
+      "verified_at": "2026-12-12T21:36:38Z"
+    }
+  }
+}

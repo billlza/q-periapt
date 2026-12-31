@@ -1,0 +1,26 @@
+{
+  "additional_workflow_contract_tests": [
+    "test_codeql_covers_all_detected_languages_with_real_builds",
+    "test_rust_codeql_analysis_has_a_fail_closed_database_quality_gate",
+    "test_windows_codeql_target_cannot_be_omitted_or_mapped_to_wasm",
+    "test_rust_codeql_analysis_rejects_publication_authority",
+    "test_rust_codeql_publication_rejects_wrong_target_categories",
+    "test_rust_codeql_targets_and_upload_boundary_are_documented"
+  ],
+  "elapsed_seconds": 18.349305688999948,
+  "errors": 5,
+  "expected_failures": 0,
+  "failures": 0,
+  "implementation_tree": "6895b33c0225e05119f8733cb1caaf03438079dc",
+  "local_implementation_commit": "9c3bac769ce0cc514f62e0b66168988e18cb8d91",
+  "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "schema": 1,
+  "skipped": 0,
+  "success": false,
+  "test_pattern": "test_codeql*.py",
+  "tests_run": 498,
+  "unexpected_successes": 0,
+  "warnings_options": [
+    "error"
+  ]
+}

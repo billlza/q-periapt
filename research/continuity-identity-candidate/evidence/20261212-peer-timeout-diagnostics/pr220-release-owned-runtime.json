@@ -1,0 +1,1 @@
+{"argv": ["cargo", "test", "--locked", "--test", "owned_connection", "--release", "--", "--nocapture"], "cwd": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\qpc-installed-windows-9h1h732i\\consumer", "returncode": 101}

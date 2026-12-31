@@ -1,0 +1,117 @@
+from __future__ import annotations
+
+import argparse
+import collections
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import subprocess
+import sys
+import time
+import unittest
+
+
+def flatten(suite):
+    for item in suite:
+        if isinstance(item, unittest.TestSuite):
+            yield from flatten(item)
+        else:
+            yield item
+
+
+parser = argparse.ArgumentParser()
+parser.add_argument('--expected-commit', required=True)
+parser.add_argument('--expected-tree', required=True)
+parser.add_argument('--output', type=Path, required=True)
+args = parser.parse_args()
+root = Path.cwd()
+assert (root / '.git').is_dir()
+assert 'error' in sys.warnoptions
+assert not (root / '.git/objects/info/alternates').exists()
+
+
+def git(*items):
+    return subprocess.check_output(['git', *items], text=True).strip()
+
+
+assert git('rev-parse', 'HEAD') == args.expected_commit
+assert git('rev-parse', 'HEAD^{tree}') == args.expected_tree
+assert not git('status', '--porcelain=v1')
+sys.path.insert(0, str(root / 'artifact'))
+loader = unittest.TestLoader()
+android_modules = [
+    'test_android_sdk_package',
+    'test_android_agp_collector',
+    'test_android_agp_export',
+    'test_android_agp_consumer',
+    'test_android_sdk_profile',
+    'test_android_sdk_runtime_replay',
+]
+groups = {
+    'android_sdk_and_agp_adjacent': loader.loadTestsFromNames(android_modules),
+    'publication_receipt_io_dependency': loader.loadTestsFromName('test_publication_receipt_io'),
+}
+assert not loader.errors, loader.errors
+selection = {}
+unique = collections.OrderedDict()
+duplicates = []
+for label, suite in groups.items():
+    cases = list(flatten(suite))
+    selection[label] = [case.id() for case in cases]
+    for case in cases:
+        if case.id() in unique:
+            duplicates.append(case.id())
+        else:
+            unique[case.id()] = case
+assert unique
+print(json.dumps({'source_commit': args.expected_commit, 'source_tree': args.expected_tree,
+                  'group_counts': {label: len(ids) for label, ids in selection.items()},
+                  'unique_tests': len(unique), 'duplicate_selections': duplicates}, sort_keys=True), flush=True)
+started = time.monotonic()
+result = unittest.TextTestRunner(verbosity=2).run(unittest.TestSuite(unique.values()))
+elapsed = time.monotonic() - started
+after_commit = git('rev-parse', 'HEAD')
+after_tree = git('rev-parse', 'HEAD^{tree}')
+after_status = git('status', '--porcelain=v1')
+receipt = {
+    'schema': 1,
+    'source_commit': args.expected_commit,
+    'source_tree': args.expected_tree,
+    'source_commit_after': after_commit,
+    'source_tree_after': after_tree,
+    'source_status_after': after_status,
+    'standalone_git_directory': True,
+    'shared_git_alternates': False,
+    'python': sys.version,
+    'platform': platform.platform(),
+    'warning_options': sys.warnoptions,
+    'cargo_version': subprocess.check_output(['cargo', '--version'], text=True).strip(),
+    'javac_version': subprocess.check_output(['javac', '-version'], stderr=subprocess.STDOUT, text=True).strip(),
+    'group_counts': {label: len(ids) for label, ids in selection.items()},
+    'group_test_ids': selection,
+    'duplicate_selections': duplicates,
+    'unique_test_ids': list(unique),
+    'tests_run': result.testsRun,
+    'failures': len(result.failures),
+    'errors': len(result.errors),
+    'skipped': len(result.skipped),
+    'expected_failures': len(result.expectedFailures),
+    'unexpected_successes': len(result.unexpectedSuccesses),
+    'failure_details': [{'test': case.id(), 'traceback': trace} for case, trace in result.failures],
+    'error_details': [{'test': case.id(), 'traceback': trace} for case, trace in result.errors],
+    'skipped_details': [{'test': case.id(), 'reason': reason} for case, reason in result.skipped],
+    'elapsed_seconds': elapsed,
+    'runner_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+}
+success = (result.wasSuccessful() and not result.skipped and not result.expectedFailures
+           and not result.unexpectedSuccesses and result.testsRun == len(unique)
+           and after_commit == args.expected_commit and after_tree == args.expected_tree
+           and not after_status)
+receipt['success'] = success
+args.output.parent.mkdir(parents=True, exist_ok=True)
+args.output.write_text(json.dumps(receipt, indent=2) + '\n')
+print(json.dumps({k: receipt[k] for k in ['source_commit', 'source_tree', 'tests_run', 'failures',
+                                        'errors', 'skipped', 'elapsed_seconds', 'success']}, sort_keys=True))
+raise SystemExit(0 if success else 1)

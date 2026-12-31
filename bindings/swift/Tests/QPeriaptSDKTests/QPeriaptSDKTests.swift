@@ -11,6 +11,17 @@ private struct Fixture: Decodable {
 }
 private enum FixtureError: Error { case invalidHex }
 
+private final class TransferredLifetimeProbe: Sendable {
+    private let released: DispatchSemaphore
+    init(_ released: DispatchSemaphore) { self.released = released }
+    deinit { released.signal() }
+}
+
+private func releaseTransferredProbe(_ transfer: PersistentOperationResult<TransferredLifetimeProbe>) throws {
+    let probe = try transfer.take()
+    withExtendedLifetime(probe) {}
+}
+
 final class QPeriaptSDKTests: XCTestCase {
     func hex(_ value: String) throws -> [UInt8] {
         guard value.count.isMultiple(of: 2) else { throw FixtureError.invalidHex }
@@ -157,6 +168,32 @@ final class QPeriaptSDKTests: XCTestCase {
         let reopened = try await QPeriaptPersistentRuntime.open(at: path, policy: policy, signature: signature, trustRoot: root)
         XCTAssertTrue(try reopened.runtime.isEnabled())
         try await reopened.close()
+    }
+
+    @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
+    func testPersistentWorkerResultReleasesOwnerWhileCompletedTaskIsRetained() async throws {
+        let released = DispatchSemaphore(value: 0)
+        let worker = Task.detached {
+            PersistentOperationResult(TransferredLifetimeProbe(released))
+        }
+        let transfer = await worker.value
+        try releaseTransferredProbe(transfer)
+        // The completed task and its result cell are deliberately still alive.
+        // A transferred owner must be released independently of those references.
+        withExtendedLifetime((worker, transfer)) {
+            XCTAssertEqual(released.wait(timeout: .now()), .success)
+        }
+        XCTAssertThrowsError(try transfer.take()) { error in
+            XCTAssertEqual((error as? QPeriaptSDKError)?.code, -9)
+        }
+    }
+
+    func testPersistentWorkerResultPreservesOptionalNilDuringTransfer() throws {
+        let transfer = PersistentOperationResult<Int?>(nil)
+        XCTAssertNil(try transfer.take())
+        XCTAssertThrowsError(try transfer.take()) { error in
+            XCTAssertEqual((error as? QPeriaptSDKError)?.code, -9)
+        }
     }
 
     func testExpertTransferAndPolicyRevocationRecovery() throws {

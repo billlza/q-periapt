@@ -1,0 +1,20 @@
+[
+  {
+    "provenance": "Official GitHub connector fetch at immutable github/codeql commit ddc0325ff08acb437bfaf503904ab96360fb169a; content compared byte-for-byte with authenticated CodeQL 2.27.7 runtime and original 2.27.6 runtime receipt.",
+    "stored_file": "OFFICIAL_process.model.json",
+    "upstream_modified_date": "2026-11-10T17:35:43Z",
+    "url": "https://github.com/github/codeql/blob/ddc0325ff08acb437bfaf503904ab96360fb169a/rust/ql/lib/codeql/rust/frameworks/stdlib/process.model.json"
+  },
+  {
+    "provenance": "Official GitHub connector fetch at immutable github/codeql commit ddc0325ff08acb437bfaf503904ab96360fb169a; content compared byte-for-byte with authenticated CodeQL 2.27.7 runtime and original 2.27.6 runtime receipt.",
+    "stored_file": "OFFICIAL_CommandInjectionExtensions.qll",
+    "upstream_modified_date": "2026-08-22T22:24:56Z",
+    "url": "https://github.com/github/codeql/blob/ddc0325ff08acb437bfaf503904ab96360fb169a/rust/ql/lib/codeql/rust/security/CommandInjectionExtensions.qll"
+  },
+  {
+    "provenance": "Official GitHub connector fetch from the same immutable source commit.",
+    "stored_file": "OFFICIAL_CODEQL_LICENSE.txt",
+    "upstream_modified_date": "2025-02-06T10:23:37Z",
+    "url": "https://github.com/github/codeql/blob/ddc0325ff08acb437bfaf503904ab96360fb169a/LICENSE"
+  }
+]

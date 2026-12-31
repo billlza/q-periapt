@@ -1,0 +1,21 @@
+{
+  "source_commit": "17015aa96dda4b633d0485ebff8bc4de111f5a20",
+  "source_tree": "164b6cf1264a79f29362f7dcaedbe7bdb7935721",
+  "argv": [
+    "cargo",
+    "+1.98.1",
+    "test",
+    "--manifest-path",
+    "research/continuity-identity-candidate/Cargo.toml",
+    "--locked",
+    "--release",
+    "--features",
+    "connection-tls,control-tls,anchor-tls",
+    "--test",
+    "owned_connection",
+    "--",
+    "--nocapture"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 33.662447349000104
+}

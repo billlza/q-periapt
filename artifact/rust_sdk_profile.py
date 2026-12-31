@@ -31,8 +31,8 @@ from evidence_io import parse_strict_json_bytes, read_regular_snapshot
 from rust_publish_contract import (
     exact_internal_dependency_requirement, inspect_package_source,
     validate_cargo_output, validate_cargo_package_completion,
-    validate_no_registry_credentials, validate_mlkem_native_manifest_features,
-    validate_packaged_mlkem_native_source_contract, validate_rustsec_advisory_database,
+    validate_no_registry_credentials, validate_mlkem_avx512_candidate,
+    validate_rustsec_advisory_database,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -279,9 +279,8 @@ def validate_archive(data: bytes, name: str, package: dict, expected_files: set[
         require(origin.is_relative_to(ROOT), "packaged source points outside the selected repository")
         require(value == snapshot(origin).data, f"crate source member differs: {name}/{relative}")
     if name == "q-periapt-mlkem-native-sys":
-        validate_mlkem_native_manifest_features(manifest.get("features", {}), package_version=VERSION)
         local_sources = {path: data for path, data in files.items() if path == "build.rs" or path.startswith("src/")}
-        validate_packaged_mlkem_native_source_contract(local_sources, package_version=VERSION)
+        validate_mlkem_avx512_candidate(manifest.get("features", {}), local_sources, package_version=VERSION)
     license_files = {"LICENSE", "LICENSES/Apache-2.0.txt", "LICENSES/MIT.txt"} if name == "q-periapt-mlkem-native-sys" \
         else {"LICENSE", "LICENSE-APACHE", "LICENSE-MIT"}
     require(license_files <= files.keys(), f"product license texts missing: {name}")

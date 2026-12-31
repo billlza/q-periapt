@@ -1,0 +1,10 @@
+{
+  "measurement_base_commit": "ba09aa8ab4e2bc70263ba76b43dab71725be5fba",
+  "compiler_input_manifest_sha256": "8049e785f015ed229a2aaf4c899041c8b74828cdffcb36570d9a489ef45100c0",
+  "checked_compiler_and_harness_files": 159,
+  "all_inputs_match_committed_bytes": true,
+  "matching_timing_binary_hashes": true,
+  "notes": "The measured compiler and harness inputs match the immutable implementation tree byte for byte. File hashes bind the measurements independently of commit metadata.",
+  "validated_implementation_tree": "30c90adb44b0938ad95c20d18df8d8357af7e381",
+  "validated_source_commit": "14c3508bf84fe0b893a3daf2d91a14ba0c8824a7"
+}

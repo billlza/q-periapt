@@ -15,10 +15,13 @@ fn foreign_enrollment(
     operation: &str,
     witness: Option<&WitnessFixture>,
     trace: &mut Vec<u8>,
-) -> Result<()> {
+) -> Result<String> {
     let stdout_path = path.join(format!("successor-{label}.stdout"));
     let stderr_path = path.join(format!("successor-{label}.stderr"));
-    let create = create_private_file;
+    // Keep the authenticated files that receive the child's output. Reading
+    // these handles after wait avoids resolving a potentially changed name.
+    let mut stdout_file = open_private_file(&stdout_path, true)?;
+    let mut stderr_file = open_private_file(&stderr_path, true)?;
     let mut command = Command::new(client);
     if let Some(witness) = witness {
         command.arg("--witness").arg(witness.address.to_string());
@@ -29,20 +32,20 @@ fn foreign_enrollment(
     }
     let mut child = OwnedChild(
         command
-            .stdout(Stdio::from(create(&stdout_path)?))
-            .stderr(Stdio::from(create(&stderr_path)?))
+            .stdout(Stdio::from(stdout_file.try_clone()?))
+            .stderr(Stdio::from(stderr_file.try_clone()?))
             .spawn()?,
     );
     let pid = child.0.id();
     let status = wait(&mut child)?;
-    assert!(fs::metadata(&stdout_path)?.len() <= 8192 && fs::metadata(&stderr_path)?.len() <= 8192);
-    let stderr = fs::read(&stderr_path)?;
+    let stdout = read_completed_log(&mut stdout_file, 8192)?;
+    let stderr = read_completed_log(&mut stderr_file, 8192)?;
     assert!(
         status.success() && stderr.is_empty(),
         "foreign successor {label}: {status}; {}",
         String::from_utf8_lossy(&stderr)
     );
-    let stdout = String::from_utf8(fs::read(&stdout_path)?)?;
+    let stdout = String::from_utf8(stdout)?;
     let lines: Vec<_> = stdout.lines().collect();
     let identifier = |line: &str| {
         line.len() == 64
@@ -81,7 +84,7 @@ fn foreign_enrollment(
         _ => return Err("unqualified successor enrollment operation".into()),
     }
     trace.extend_from_slice(format!("{label} {pid}\n").as_bytes());
-    Ok(())
+    Ok(stdout)
 }
 
 fn refuse_before_replacement(
@@ -228,6 +231,9 @@ pub(super) fn prepare_with_client(
         p::DeviceDescription::new(device_id, generation, family, validity)?,
     );
     let mut foreign_trace = Vec::new();
+    // Retain the bounded, original-handle observations across the later
+    // signer and journal checks. A subsequent client may change a pathname.
+    let mut enrollment_outputs = BTreeMap::new();
     let mut enrollment = if let Some(client) = client {
         let mut bytes = device_id.to_vec();
         bytes.extend_from_slice(&generation.to_be_bytes());
@@ -239,7 +245,7 @@ pub(super) fn prepare_with_client(
         policy.close();
         sdk.close();
         for operation in ["key", "create", "request", "request-retry"] {
-            foreign_enrollment(
+            let output = foreign_enrollment(
                 client,
                 &path,
                 operation,
@@ -247,6 +253,7 @@ pub(super) fn prepare_with_client(
                 None,
                 &mut foreign_trace,
             )?;
+            assert!(enrollment_outputs.insert(operation, output).is_none());
         }
         assert_eq!(
             read(&path, "enrollment-request", 8192)?,
@@ -265,7 +272,10 @@ pub(super) fn prepare_with_client(
         assert_eq!(request, read(&path, "enrollment-request", 8192)?);
         for (label, phase) in [("create", 1), ("request", 2), ("request-retry", 2)] {
             assert_eq!(
-                fs::read(path.join(format!("successor-{label}.stdout")))?,
+                enrollment_outputs
+                    .get(label)
+                    .ok_or("missing successor output")?
+                    .as_bytes(),
                 format!(
                     "enrollment-phase:{phase}\n{}\n{}\n",
                     hex(identity.as_bytes()),
@@ -329,7 +339,9 @@ pub(super) fn prepare_with_client(
             ("accept-retry", "accept"),
             ("storage", "storage"),
         ] {
-            foreign_enrollment(client, &path, label, operation, None, &mut foreign_trace)?;
+            let output =
+                foreign_enrollment(client, &path, label, operation, None, &mut foreign_trace)?;
+            assert!(enrollment_outputs.insert(label, output).is_none());
         }
         sdk = super::sdk(&path)?;
         policy = protocol_policy(&path, &sdk)?;
@@ -340,7 +352,10 @@ pub(super) fn prepare_with_client(
     if client.is_some() {
         for label in ["accept", "accept-retry", "storage"] {
             assert_eq!(
-                fs::read(path.join(format!("successor-{label}.stdout")))?,
+                enrollment_outputs
+                    .get(label)
+                    .ok_or("missing successor output")?
+                    .as_bytes(),
                 format!(
                     "enrollment-phase:3\n{}\n{}\n",
                     hex(identity.as_bytes()),
@@ -589,16 +604,23 @@ pub(super) fn exercise() -> Result<()> {
     let endpoint = ConnectionEndpoint::client(&old_context, client.credentials(), tls_limits())?;
     let (mut server, address) = spawn(&s.responder, 0, "bootstrap")?;
     let name = client.peer_name.clone();
-    let established = endpoint.establish(
-        client.actor()?,
-        p::InitiationId::generate()?,
-        Run {
-            address,
-            server_name: &name,
-            limits: limits(),
-            cancel: &Cancellation::default(),
-        },
-        now,
+    let started = Instant::now();
+    let established = peer_result(
+        endpoint.establish(
+            client.actor()?,
+            p::InitiationId::generate()?,
+            Run {
+                address,
+                server_name: &name,
+                limits: limits(),
+                cancel: &Cancellation::default(),
+            },
+            now,
+        ),
+        &mut server,
+        "replacement-original-bootstrap",
+        started,
+        &[s.responder.join("peer-0.log"), s.responder.join("ready-0")],
     )?;
     assert!(wait(&mut server)?.success());
     store(&s.initiator, "session", &established.session)?;
@@ -710,16 +732,26 @@ pub(super) fn exercise() -> Result<()> {
     let endpoint = ConnectionEndpoint::client(&new_context, client.credentials(), tls_limits())?;
     let (mut server, address) = spawn(&replacement.path, 0, "bootstrap")?;
     let name = client.peer_name.clone();
-    let current = endpoint.establish(
-        client.actor()?,
-        p::InitiationId::generate()?,
-        Run {
-            address,
-            server_name: &name,
-            limits: limits(),
-            cancel: &Cancellation::default(),
-        },
-        now,
+    let started = Instant::now();
+    let current = peer_result(
+        endpoint.establish(
+            client.actor()?,
+            p::InitiationId::generate()?,
+            Run {
+                address,
+                server_name: &name,
+                limits: limits(),
+                cancel: &Cancellation::default(),
+            },
+            now,
+        ),
+        &mut server,
+        "replacement-successor-bootstrap",
+        started,
+        &[
+            replacement.path.join("peer-0.log"),
+            replacement.path.join("ready-0"),
+        ],
     )?;
     assert!(wait(&mut server)?.success());
     assert_ne!(current.session, established.session);
@@ -733,13 +765,23 @@ pub(super) fn exercise() -> Result<()> {
         .0
         .next_message_id(&new_context, current.session, now()?)?;
     let (mut server, address) = spawn(&replacement.path, 1, "application")?;
-    let delivered = send(
-        &mut client,
-        &endpoint,
-        address,
-        current.session,
-        next,
-        b"fresh replacement session",
+    let started = Instant::now();
+    let delivered = peer_result(
+        send(
+            &mut client,
+            &endpoint,
+            address,
+            current.session,
+            next,
+            b"fresh replacement session",
+        ),
+        &mut server,
+        "replacement-successor-application",
+        started,
+        &[
+            replacement.path.join("peer-1.log"),
+            replacement.path.join("ready-1"),
+        ],
     )?;
     assert_eq!(delivered.consumption, Consumption::Confirmed);
     assert!(wait(&mut server)?.success());

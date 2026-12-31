@@ -1,0 +1,25 @@
+...............................................................................................................................................................................live invoked at 2026-12-12T19:02:16.335+00:00 (bound 10s)
+live complete
+.clang-targets invoked at 2026-12-12T19:02:16.357+00:00 (bound 900s)
+clang-targets complete
+clang-consumer invoked at 2026-12-12T19:02:16.358+00:00 (bound 900s)
+clang-consumer complete
+.clang-targets invoked at 2026-12-12T19:02:16.361+00:00 (bound 900s)
+clang-targets complete
+clang-consumer invoked at 2026-12-12T19:02:16.364+00:00 (bound 900s)
+clang-consumer complete
+.observe invoked at 2026-12-12T19:02:16.371+00:00 (bound 10s)
+observe complete
+......extract invoked at 2026-12-12T19:02:16.405+00:00 (bound 900s)
+extract complete
+.....interrupted invoked at 2026-12-12T19:02:16.442+00:00 (bound 900s)
+..........failure invoked at 2026-12-12T19:02:16.458+00:00 (bound 900s)
+......timeout invoked at 2026-12-12T19:02:16.472+00:00 (bound 1s)
+................CODEQL_RUST_PAIRED_QUALITY_PASS
+...............CODEQL_RUST_PAIRED_QUALITY_PASS
+....CODEQL_RUST_PAIRED_QUALITY_PASS
+.......................................................................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 503 tests in 17.588s
+
+OK

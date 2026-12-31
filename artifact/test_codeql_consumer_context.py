@@ -131,6 +131,118 @@ class ConsumerContextTests(unittest.TestCase):
                 self.assertFalse(output.exists())
                 cargo.assert_not_called()
 
+    def shared_build_fixture(self):
+        source = self.root / "checkout"
+        source.mkdir()
+        (source / "Cargo.lock").write_text('package = []\n')
+        candidate = source / context.CANDIDATE
+        candidate.mkdir(parents=True)
+        (candidate / "Cargo.lock").write_text('package = []\n')
+        consumer = source / "consumer"
+        (consumer / "fixtures").mkdir(parents=True)
+        run = self.root / "profile-run"
+        run.mkdir()
+        output = run / "consumers"
+        directory = run / "compile"
+        environment = {"RUSTUP_TOOLCHAIN": "1.99.0", "CARGO_TARGET_DIR": str(directory)}
+        return source, output, directory, environment
+
+    def run_consumer_fixture(self, source, output, environment, *, shared=None,
+                             compiler=b"rustc 1.99.0 (test)\nhost: x86_64-unknown-linux-gnu\n"):
+        original = {"name": "consumer", "targets": [{"name": "main", "src_path": str(source / "consumer/main.rs")}]}
+        manifest = source / "provider/Cargo.toml"
+        provider = {"name": "q-periapt-core", "source": None, "manifest_path": str(manifest), "version": "0.2.1"}
+        observed = []
+
+        def command(argv, prefix, cwd, *, environment):
+            observed.append((argv, prefix, cwd, dict(environment)))
+            if argv[0] == "rustc":
+                return compiler
+            if "metadata" in argv:
+                return json.dumps({"packages": [original] if "--no-deps" in argv else [original, provider]}).encode()
+            self.assertIn("check", argv)
+            self.assertIn("--locked", argv)
+            self.assertIn("--offline", argv)
+            if shared:
+                self.assertTrue(Path(environment["CARGO_TARGET_DIR"]).is_dir())
+            return b""
+
+        with mock.patch.object(context, "CONSUMERS", {"sdk-rust": "consumer"}), \
+             mock.patch.object(context, "allowed_paths", return_value={
+                 "consumer/.cargo", "consumer/.cargo/config.toml", "consumer/Cargo.lock",
+                 "consumer/fixtures/policy.toml"}), \
+             mock.patch.object(context, "git_commit", return_value="a" * 40), \
+             mock.patch.object(context, "run_git_bytes", return_value=b""), \
+             mock.patch.object(context, "providers", return_value={"q-periapt-core": (manifest, "0.2.1")}), \
+             mock.patch.object(sdk, "policy_fixture_inputs", return_value={"policy.toml": b"policy"}), \
+             mock.patch.object(sdk, "command", side_effect=command):
+            context.prepare(source, output, ["1.99.0"], environment=environment,
+                            **({"build_target": shared, "build_directory": output.parent / "compile"} if shared else {}))
+        return observed, json.loads((output / "STATE.json").read_text())
+
+    def test_native_context_reuses_only_its_fresh_profile_directory_and_records_compiler(self):
+        source, output, directory, environment = self.shared_build_fixture()
+        observed, state = self.run_consumer_fixture(source, output, environment, shared="x86_64-unknown-linux-gnu")
+        self.assertTrue(state["prepared"])
+        self.assertEqual(state["build_context"], {
+            "target": "x86_64-unknown-linux-gnu", "toolchain": "1.99.0",
+            "directory": str(directory), "source_commit": "a" * 40,
+            "compiler": "rustc 1.99.0 (test)\nhost: x86_64-unknown-linux-gnu\n",
+        })
+        builds = [call for call in observed if "check" in call[0]]
+        self.assertEqual(len(builds), 1)
+        self.assertEqual(builds[0][0][-2:], ["--target", "x86_64-unknown-linux-gnu"])
+        self.assertTrue(all(call[3]["CARGO_TARGET_DIR"] == str(directory) for call in observed))
+        self.assertFalse((output / "build").exists())
+        self.assertEqual(state["consumers"]["sdk-rust"]["toolchains"], ["1.99.0"])
+
+    def test_independent_context_keeps_its_host_check_and_separate_directory(self):
+        source, output, directory, environment = self.shared_build_fixture()
+        observed, state = self.run_consumer_fixture(source, output, environment)
+        self.assertTrue(state["prepared"])
+        self.assertNotIn("build_context", state)
+        self.assertFalse(directory.exists())
+        self.assertTrue(all(call[0][0] == "cargo" and "--target" not in call[0] for call in observed))
+        self.assertTrue(all(call[3]["CARGO_TARGET_DIR"] == str(output / "build") for call in observed))
+
+    def test_shared_context_rejects_compiler_or_host_mismatch_before_consumer_inputs(self):
+        source, output, directory, environment = self.shared_build_fixture()
+        with self.assertRaisesRegex(ValueError, "target or compiler differs"):
+            self.run_consumer_fixture(source, output, environment, shared="x86_64-unknown-linux-gnu",
+                                      compiler=b"rustc 1.99.0 (test)\nhost: aarch64-apple-darwin\n")
+        state = json.loads((output / "STATE.json").read_text())
+        self.assertFalse(state["prepared"])
+        self.assertEqual(state["owned"], {})
+        self.assertTrue(state["cleanup_completed"])
+        self.assertFalse(directory.exists())
+
+    def test_shared_context_refuses_reuse_or_environment_rebinding_before_commands(self):
+        source, output, directory, environment = self.shared_build_fixture()
+        variants = [
+            ({}, {"build_target": "x86_64-unknown-linux-gnu"}),
+            ({"RUSTUP_TOOLCHAIN": "1.98.1"}, {}),
+            ({"CARGO_TARGET_DIR": str(directory.parent / "previous-run")}, {}),
+            ({"CARGO_BUILD_TARGET": "wasm32-unknown-unknown"}, {}),
+            ({"CARGO_BUILD_BUILD_DIR": str(directory.parent / "previous-intermediates")}, {}),
+            ({}, {"build_target": "wasm32-unknown-unknown", "build_directory": directory}),
+            ({}, {"build_target": "x86_64-unknown-linux-gnu", "build_directory": source / "target"}),
+        ]
+        for changes, options in variants:
+            with self.subTest(changes=changes, options=options), mock.patch.object(sdk, "command") as command:
+                supplied = options or {"build_target": "x86_64-unknown-linux-gnu", "build_directory": directory}
+                with self.assertRaises(ValueError):
+                    context.prepare(source, output, ["1.99.0"], environment=dict(environment, **changes), **supplied)
+                command.assert_not_called()
+                self.assertFalse(output.exists())
+        directory.mkdir()
+        retained = directory / "old-object"
+        retained.write_bytes(b"preserve")
+        with mock.patch.object(sdk, "command") as command, self.assertRaisesRegex(ValueError, "must be fresh"):
+            context.prepare(source, output, ["1.99.0"], environment=environment,
+                            build_target="x86_64-unknown-linux-gnu", build_directory=directory)
+        command.assert_not_called()
+        self.assertEqual(retained.read_bytes(), b"preserve")
+
     def test_workflow_runs_profile_preparation_before_queries_and_publication(self):
         source = (context.ROOT / ".github/workflows/codeql.yml").read_text()
         prepare = source.index("codeql_rust_profile.py prepare")

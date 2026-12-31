@@ -1,0 +1,28 @@
+{
+  "added_query_paths": [
+    "queries/security/CWE-502/UnsafeDeserialization.ql"
+  ],
+  "archive_bytes": 98453434,
+  "archive_sha256": "f414638c092843f32185745676a9f737aa7bfbb47606f7756668e94cdad30896",
+  "cli_sha": "94ad80683a0316b5828a349df81edfda8805d15a",
+  "cli_version": "2.27.6",
+  "extracted_tree_matches_archive_before_and_after_resolution": true,
+  "kind": "qperiapt.codeql_upgrade_derivation",
+  "launcher_sha256": "63a1703830e5c322eac4df1f911cbb6e2bf43bebadb94193a40f71a01a4a2b98",
+  "official_manifest_sha256": "22792904439460f9ccfe230d09d1c720a65381ff846213ab79a8a56c262e8a30",
+  "previous_query_count": 39,
+  "query_count": 40,
+  "removed_query_paths": [],
+  "resolution": [
+    "codeql",
+    "resolve",
+    "queries",
+    "qlpacks/codeql/rust-queries/0.1.48/codeql-suites/rust-security-extended.qls",
+    "--format=json"
+  ],
+  "retained_previous_query_paths": 39,
+  "runtime_file_count": 2298,
+  "runtime_inventory_sha256": "55a63746828c5c18bdb06a48273d3170203bf14b69596db4149612ddff8213df",
+  "runtime_total_bytes": 231832538,
+  "schema": 1
+}

@@ -252,7 +252,11 @@ jobs:
           python-version: "3.14.7"
           check-latest: false
           update-environment: false
-      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
+      - name: Verify the pinned Rust setup action
+        shell: bash
+        run: test "$(shasum -a 256 .github/actions/rust-toolchain-retry/action.yml | cut -d ' ' -f1)" = c036fbd446f19ee83c62489ed704f11d3c4cb57d564caeb8aaf0ff58a255a672
+      - uses: ./.github/actions/rust-toolchain-retry
+        timeout-minutes: 10
         with:
           toolchain: 1.98.1
           components: ${{ runner.os == 'macOS' && 'llvm-tools' || '' }}
@@ -591,6 +595,14 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Verify source checkout exclusions
+        run: bash artifact/ci_source_checkout.sh
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
         with:
           toolchain: 1.98.1
@@ -617,6 +629,14 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Verify source checkout exclusions
+        run: bash artifact/ci_source_checkout.sh
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
         with:
           toolchain: 1.98.1
@@ -650,6 +670,14 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Verify source checkout exclusions
+        run: bash artifact/ci_source_checkout.sh
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
         with:
           toolchain: 1.98.1
@@ -680,6 +708,14 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Verify source checkout exclusions
+        run: bash artifact/ci_source_checkout.sh
       - uses: dtolnay/rust-toolchain@fa04a1451ff1842e2626ccb99004d0195b455a88 # master
         with:
           toolchain: ${{ matrix.toolchain }}
@@ -699,6 +735,14 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Verify source checkout exclusions
+        run: bash artifact/ci_source_checkout.sh
       - uses: dtolnay/rust-toolchain@fa04a1451ff1842e2626ccb99004d0195b455a88 # explicit minimum
         with:
           toolchain: 1.90.0
@@ -719,6 +763,14 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Verify source checkout exclusions
+        run: bash artifact/ci_source_checkout.sh
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
         with:
           toolchain: 1.98.1
@@ -756,6 +808,14 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Verify source checkout exclusions
+        run: bash artifact/ci_source_checkout.sh
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
         with:
           toolchain: 1.98.1
@@ -772,20 +832,37 @@ jobs:
           esac
           test "$(rustc -vV | sed -n 's/^host: //p')" = "$EXPECTED_RUST_HOST"
           test "$(uname -m)" = "$EXPECTED_UNAME_MACHINE"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir "$RUNNER_TEMP/binary-ct"
+          {
+            printf 'commit=%s\ntree=%s\n' "$GITHUB_SHA" "$(git rev-parse 'HEAD^{tree}')"
+            printf 'run=%s\nattempt=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            uname -srm
+            rustc -vV
+          } > "$RUNNER_TEMP/binary-ct/environment.txt"
       - name: Install Valgrind (provides valgrind/memcheck.h for the shim)
         run: bash artifact/ci_apt.sh valgrind
       - name: Build the ct_verify harness (real Memcheck client requests)
         run: cargo build --locked --release -p q-periapt-ctstats --bin ct_verify --features valgrind
       - name: Memcheck — no secret-dependent control flow (hard gate)
-        run: valgrind --error-exitcode=1 --leak-check=no --track-origins=yes ./target/release/ct_verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/binary-ct"
+          valgrind --version >> "$out/environment.txt"
+          sha256sum ./target/release/ct_verify > "$out/binaries.sha256"
+          valgrind --error-exitcode=1 --leak-check=no --track-origins=yes ./target/release/ct_verify 2>&1 | tee "$out/composition.log"
       - name: Build the shipped-backend binary CT probes
         run: cargo build --locked --release -p q-periapt-ctstats --bin ct_decaps_gap --features valgrind
       - name: Memcheck — shipped ML-KEM provider probes (self-validating)
         run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/binary-ct"
           BIN=./target/release/ct_decaps_gap
+          sha256sum "$BIN" >> "$out/binaries.sha256"
           for parameter in 512 768 1024; do
-            control_log="control-$parameter.memcheck.log"
-            probe_log="probe-$parameter.memcheck.log"
+            control_log="$out/control-$parameter.log"
+            probe_log="$out/probe-$parameter.log"
 
             # Negative control: accept only Valgrind's dedicated sentinel plus a positive
             # summary. A crash, tool startup failure, or unrelated exit must fail the gate.
@@ -816,9 +893,27 @@ jobs:
 
             grep 'ERROR SUMMARY' "$control_log" | tail -1
             grep 'ERROR SUMMARY' "$probe_log" | tail -1
-            rm -f "$control_log" "$probe_log"
             echo "ML-KEM-$parameter shipped-provider CT probe passed on ${{ matrix.runner }}"
           done
+          sha256sum --check --strict "$out/binaries.sha256"
+      - name: Verify the active implementations and seal the complete transcript
+        env:
+          GATE_IDENTITY: ${{ matrix.gate_identity }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/binary-ct"
+          sh artifact/verify-binary-ct-record.sh "$out" "$GATE_IDENTITY" | tee "$out/scope.txt"
+          cd "$out"
+          printf 'BINARY_CT_PASS %s\n' "$GATE_IDENTITY" > result.txt
+          sha256sum environment.txt binaries.sha256 scope.txt composition.log control-*.log probe-*.log result.txt > SHA256SUMS
+          sha256sum --check --strict SHA256SUMS
+          cat result.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: binary-ct-${{ matrix.gate_identity }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/binary-ct/
+          if-no-files-found: error
 
   # Candidate evidence is independent of the default portable x86-64 release lane.
   x86-avx2-candidate:
@@ -831,6 +926,14 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Verify source checkout exclusions
+        run: bash artifact/ci_source_checkout.sh
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
         with:
           toolchain: 1.98.1
@@ -872,6 +975,14 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Verify source checkout exclusions
+        run: bash artifact/ci_source_checkout.sh
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
         with:
           toolchain: 1.98.1
@@ -896,6 +1007,14 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Verify source checkout exclusions
+        run: bash artifact/ci_source_checkout.sh
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
         with:
           toolchain: 1.98.1
@@ -1075,6 +1194,14 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Verify source checkout exclusions
+        run: bash artifact/ci_source_checkout.sh
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
         with:
           toolchain: 1.98.1
@@ -1519,6 +1646,125 @@ jobs:
             target/qperiapt-android-aar/q-periapt-android-0.2.1/SHA256SUMS
           if-no-files-found: error
 
+  # Resolve the Maven classpath once without adding a network dependency to the AAR gate.
+  bindings-android-gradle:
+    needs: bindings-android-aar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      modules_id: ${{ steps.upload_modules.outputs.artifact-id }}
+      modules_sha256: ${{ steps.upload_modules.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: main
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify checkout provenance
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: |
+          actual_commit=$(git rev-parse --verify 'HEAD^{commit}')
+          test "$actual_commit" = "$EXPECTED_COMMIT"
+      - name: Provision hardened proof Python
+        id: proof_python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.14.7"
+          check-latest: false
+          update-environment: false
+      - name: Verify hardened proof Python
+        env:
+          QPERIAPT_PYTHON: ${{ steps.proof_python.outputs.python-path }}
+        run: |
+          case "$QPERIAPT_PYTHON" in /*) ;; *) exit 2 ;; esac
+          "$QPERIAPT_PYTHON" -I -S -c 'import sys; raise SystemExit(0 if sys.implementation.name == "cpython" and sys.version_info[:3] == (3, 14, 7) else 2)'
+      - name: Set up Java 21 LTS
+        id: android_java
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Verify Java 21 LTS
+        run: |
+          test "$(command -v java)" = "$JAVA_HOME/bin/java"
+          test "$(command -v javac)" = "$JAVA_HOME/bin/javac"
+          java -version
+          javac -version
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: platform-tools
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: abi2-android-sdk-021-aar
+          path: target/workflow-artifact/raw
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Strictly extract the same-run Android AAR artifact
+        env:
+          QPERIAPT_PYTHON: ${{ steps.proof_python.outputs.python-path }}
+        run: sh artifact/python-run.sh artifact/workflow_artifact.py android-sdk-021-aar
+      - name: Install pinned Android SDK inputs for installed consumers
+        run: |
+          license_answers=$(printf 'y\n%.0s' {1..64})
+          sdkmanager --licenses <<< "$license_answers" >/dev/null
+          unset license_answers
+          sdkmanager "platforms;android-35" "build-tools;36.0.0" "ndk;29.0.14206865"
+      - name: Qualify the installed SDK and stage only its resolved Gradle modules
+        env:
+          QPERIAPT_PYTHON: ${{ steps.proof_python.outputs.python-path }}
+          SETUP_JAVA_HOME: ${{ steps.android_java.outputs.path }}
+          EXPECTED_AAR_SHA256: ${{ needs.bindings-android-aar.outputs.aar_sha256 }}
+          EXPECTED_MANIFEST_SHA256: ${{ needs.bindings-android-aar.outputs.manifest_sha256 }}
+        run: |
+          test "$JAVA_HOME" = "$SETUP_JAVA_HOME"
+          # The hosted tool cache can link x64 to the packaged Temurin directory.
+          selected_java_home=$(realpath -e -- "$SETUP_JAVA_HOME")
+          export SETUP_JAVA_HOME="$selected_java_home"
+          export JAVA_HOME="$selected_java_home"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          aar="$GITHUB_WORKSPACE/target/qperiapt-android-aar/q-periapt-android-0.2.1/q-periapt-android-0.2.1.aar"
+          manifest="$GITHUB_WORKSPACE/target/qperiapt-android-aar/q-periapt-android-0.2.1/MANIFEST.json"
+          wrapper="$GITHUB_WORKSPACE/artifact/android-agp-consumer/gradlew"
+          sh artifact/python-run.sh artifact/android_gradle_cache.py preflight
+          "$wrapper" --version
+          sh artifact/python-run.sh artifact/android_sdk_package.py \
+            --aar "$aar" --manifest "$manifest" \
+            --aar-sha256 "$EXPECTED_AAR_SHA256" \
+            --manifest-sha256 "$EXPECTED_MANIFEST_SHA256" \
+            --sdk "$ANDROID_HOME" --gradle "$wrapper" \
+            --output "$GITHUB_WORKSPACE/target/sdk-android-package"
+          sh artifact/python-run.sh artifact/android_gradle_cache.py produce
+      - name: Transfer only the same-run dependency archive
+        id: upload_modules
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: target/android-gradle-seed/android-sdk-021-modules.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 7
+      - name: Verify the uploaded dependency identity
+        env:
+          MODULES_ID: ${{ steps.upload_modules.outputs.artifact-id }}
+          MODULES_SHA256: ${{ steps.upload_modules.outputs.artifact-digest }}
+        run: |
+          [[ "$MODULES_ID" =~ ^[1-9][0-9]*$ ]]
+          test "$(sha256sum target/android-gradle-seed/android-sdk-021-modules.zip | cut -d' ' -f1)" = "$MODULES_SHA256"
+      - name: Preserve the online SDK preparation logs and dependency receipt
+        if: always() && hashFiles('target/sdk-android-package/*.stdout') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-sdk-021-gradle-preparation
+          path: |
+            target/sdk-android-package/*.stdout
+            target/sdk-android-package/*.stderr
+            target/sdk-android-package/*.json
+            target/android-gradle-seed/android-sdk-021-modules/SEED.json
+          if-no-files-found: error
+
   # Execute the same four-ABI AAR at the API 23 floor and on API 35 / 16 KiB.
   # Both targets run full and minimal minified AGP consumers on x86_64 ART.
   # The canonical arm64 runtime and physical-device gates remain separate.
@@ -1544,7 +1790,7 @@ jobs:
       QPERIAPT_ANDROID_RUNTIME_PROFILE: ${{ matrix.profile }}
       ANDROID_RUNTIME_IMAGE: ${{ matrix.image }}
       ANDROID_RUNTIME_AVD: ${{ matrix.avd }}
-    needs: bindings-android-aar
+    needs: [bindings-android-aar, bindings-android-gradle]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -1584,6 +1830,7 @@ jobs:
           test "$(rustc --version)" = "rustc 1.98.1 (48a229cea 2026-09-01)"
           test "$(cargo --version)" = "cargo 1.98.1 (797e8a9bc 2026-08-05)"
       - name: Set up Java 21 LTS
+        id: android_java
         uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         with:
           distribution: temurin
@@ -1615,30 +1862,76 @@ jobs:
           license_answers=$(printf 'y\n%.0s' {1..64})
           sdkmanager --licenses <<< "$license_answers" >/dev/null
           unset license_answers
-          sdkmanager \
-            "platform-tools" \
-            "emulator" \
-            "platforms;android-35" \
-            "build-tools;36.0.0" \
-            "ndk;29.0.14206865" \
-            "$ANDROID_RUNTIME_IMAGE"
+          set -euo pipefail
+          install_log=$(mktemp "$RUNNER_TEMP/android-sdk-install.XXXXXXXX")
+          trap 'rm -f -- "$install_log"' EXIT
+          for attempt in 1 2 3; do
+            if sdkmanager \
+                "platform-tools" \
+                "emulator" \
+                "platforms;android-35" \
+                "build-tools;36.0.0" \
+                "ndk;29.0.14206865" \
+                "$ANDROID_RUNTIME_IMAGE" 2>&1 | tee "$install_log"; then
+              break
+            else
+              status=("${PIPESTATUS[@]}")
+            fi
+            if (( status[1] != 0 )); then exit "${status[1]}"; fi
+            if (( status[0] != 1 || attempt == 3 )); then exit "${status[0]}"; fi
+
+            # Retry only the observed emulator archive read failure, with no
+            # other diagnostic. sdkmanager uses carriage returns for progress.
+            LC_ALL=C awk '
+              BEGIN { RS = "[\r\n]" }
+              { sub(/^[[:space:]]+/, ""); sub(/[[:space:]]+$/, "") }
+              !length || /^Loading (package information|local repository)\.\.\.$/ { next }
+              $0 == "Warning: An error occurred while preparing SDK package Android Emulator: Error reading Zip content from a SeekableByteChannel." { seen++; next }
+              /^\[[= ]+\] +[0-9]+% +(Loading|Fetch|Computing|Installing|Downloading|Unzipping)/ && !/(Warning:|Error:|Exception)/ { next }
+              { other = 1 }
+              END { exit !(seen == 1 && !other) }
+            ' "$install_log"
+            echo "Android Emulator archive read failed on attempt $attempt/3, retrying the same SDK packages" >&2
+            sleep "$((10 * attempt))"
+          done
           test -c /dev/kvm
-      - name: Qualify the installed Maven SDK and prepare the offline AGP toolchain
+      - name: Require the producing job's exact artifact ID and digest
+        env:
+          MODULES_ID: ${{ needs.bindings-android-gradle.outputs.modules_id }}
+          MODULES_SHA256: ${{ needs.bindings-android-gradle.outputs.modules_sha256 }}
+        run: |
+          [[ "$MODULES_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$MODULES_SHA256" =~ ^[0-9a-f]{64}$ ]]
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.bindings-android-gradle.outputs.modules_id }}
+          path: target/android-gradle-incoming
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Restore the verified dependency seed and qualify both Maven SDK consumers offline
         env:
           QPERIAPT_PYTHON: ${{ steps.proof_python.outputs.python-path }}
+          SETUP_JAVA_HOME: ${{ steps.android_java.outputs.path }}
+          EXPECTED_AAR_SHA256: ${{ needs.bindings-android-aar.outputs.aar_sha256 }}
+          EXPECTED_MANIFEST_SHA256: ${{ needs.bindings-android-aar.outputs.manifest_sha256 }}
+          EXPECTED_MODULES_SHA256: ${{ needs.bindings-android-gradle.outputs.modules_sha256 }}
         run: |
-          canonical_java_home=$(realpath -e "$JAVA_HOME")
-          export JAVA_HOME="$canonical_java_home"
+          test "$JAVA_HOME" = "$SETUP_JAVA_HOME"
+          # The hosted tool cache can link x64 to the packaged Temurin directory.
+          selected_java_home=$(realpath -e -- "$SETUP_JAVA_HOME")
+          export SETUP_JAVA_HOME="$selected_java_home"
+          export JAVA_HOME="$selected_java_home"
           export PATH="$JAVA_HOME/bin:$PATH"
           aar="$GITHUB_WORKSPACE/target/qperiapt-android-aar/q-periapt-android-0.2.1/q-periapt-android-0.2.1.aar"
           manifest="$GITHUB_WORKSPACE/target/qperiapt-android-aar/q-periapt-android-0.2.1/MANIFEST.json"
           wrapper="$GITHUB_WORKSPACE/artifact/android-agp-consumer/gradlew"
+          sh artifact/python-run.sh artifact/android_gradle_cache.py restore
           "$wrapper" --version
           sh artifact/python-run.sh artifact/android_sdk_package.py \
             --aar "$aar" --manifest "$manifest" \
-            --aar-sha256 "$(sha256sum "$aar" | cut -d' ' -f1)" \
-            --manifest-sha256 "$(sha256sum "$manifest" | cut -d' ' -f1)" \
-            --sdk "$ANDROID_HOME" --gradle "$wrapper" \
+            --aar-sha256 "$EXPECTED_AAR_SHA256" \
+            --manifest-sha256 "$EXPECTED_MANIFEST_SHA256" \
+            --sdk "$ANDROID_HOME" --gradle "$wrapper" --offline \
             --output "$GITHUB_WORKSPACE/target/sdk-android-package"
       - name: Create private Android identities and the selected cold AVD
         env:
@@ -2053,6 +2346,14 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Verify source checkout exclusions
+        run: bash artifact/ci_source_checkout.sh
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
         with:
           toolchain: 1.98.1
@@ -2105,6 +2406,14 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Verify source checkout exclusions
+        run: bash artifact/ci_source_checkout.sh
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
           toolchain: 1.98.1
@@ -2751,6 +3060,14 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Verify source checkout exclusions
+        run: bash artifact/ci_source_checkout.sh
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         if: matrix.toolchain == '1.98.1'
         with:
@@ -2975,6 +3292,14 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Verify source checkout exclusions
+        run: bash artifact/ci_source_checkout.sh
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
         with:
           toolchain: 1.98.1
@@ -3002,6 +3327,14 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Verify source checkout exclusions
+        run: bash artifact/ci_source_checkout.sh
       - name: No admits/sorry in the mechanized proofs (hard gate)
         run: "! grep -rnEw 'admit|sorry' --include='*.ec' formal/easycrypt/"
       # The FULL proof re-check (BindingViaCR.ec + seven proof-dependency regression controls
@@ -3024,13 +3357,23 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Verify source checkout exclusions
+        run: bash artifact/ci_source_checkout.sh
       - name: Verify binding proof assumptions and statements
         run: sh artifact/python-run.sh artifact/easycrypt_binding_contract.py
-      - uses: docker/setup-buildx-action@bb05f3f5519dd87d3ba754cc423b652a5edd6d2c # v4.2.0
+      - name: Inspect the runner's built-in Docker builder
+        run: docker buildx inspect default
       - name: Build the pinned EasyCrypt image (layer-cached)
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
+          builder: default
           file: formal/Dockerfile
           tags: q-periapt-ec:ci
           load: true
@@ -3208,6 +3551,14 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Verify source checkout exclusions
+        run: bash artifact/ci_source_checkout.sh
       - name: Handshake events + six queries present (hard gate)
         run: |
           for e in ServerDone ClientFinish RevealSig RevealPQ RevealTrad; do

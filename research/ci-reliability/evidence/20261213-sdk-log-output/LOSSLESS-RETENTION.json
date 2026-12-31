@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "original_path": "main-integration/Cargo.lock.diff",
+      "original_bytes": 3537,
+      "original_sha256": "dd60e3cddfb3063209f682520b17183cc626997d011bf15bbb216dc6ebdea702",
+      "retained_path": "main-integration/Cargo.lock.diff.gz",
+      "retained_bytes": 1087,
+      "retained_sha256": "6a8acfed48da27224422fea102ed52ddfb9f0c057174bfd652fe363f22effe79",
+      "encoding": "gzip"
+    },
+    {
+      "original_path": "validation/030-bundle-verify.txt",
+      "original_bytes": 321,
+      "original_sha256": "ce84f749b86261c97252b4b04bbd286d02f84154d070ee2a66fe66999c1814cf",
+      "retained_path": "validation/030-bundle-verify.txt.gz",
+      "retained_bytes": 235,
+      "retained_sha256": "5fb6c28880a251d5d21c98561338d2e2b53c567f2065a23f5b51c5df4faad731",
+      "encoding": "gzip"
+    },
+    {
+      "original_path": "validation/main-bundle-verify.txt",
+      "original_bytes": 322,
+      "original_sha256": "fb8a6926cb6aa7aa692f379f381fdaacd8466ca33b99addb47e6450622ebe4ca",
+      "retained_path": "validation/main-bundle-verify.txt.gz",
+      "retained_bytes": 236,
+      "retained_sha256": "c4be60fe304dd958618ac425f9ceba0954468b346f7bf31875fb2b6b4f2eb15d",
+      "encoding": "gzip"
+    }
+  ]
+}

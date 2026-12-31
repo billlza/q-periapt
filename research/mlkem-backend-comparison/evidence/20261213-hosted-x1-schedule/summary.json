@@ -1,0 +1,1427 @@
+{
+  "workflow_run": 49129469539,
+  "head_sha": "5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f",
+  "checkout": {
+    "merge_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+    "merge_parents": [
+      "9708dab50abc86657f44e474d4f2c4e18a4b1101",
+      "5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f"
+    ],
+    "tree": "d1583e9449d64e75e6ba724d90d2e73492fb5b35",
+    "tree_equals_published_head": true,
+    "published_head": "5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f"
+  },
+  "method": {
+    "ratio": "baseline time / target time within the same paired block",
+    "bootstrap": "paired percentile 95% interval",
+    "bootstrap_seed": 20261213,
+    "bootstrap_replicates": 20000,
+    "bootstrap_sorted_indices": [
+      499,
+      19499
+    ],
+    "cohorts_pooled": false
+  },
+  "cohorts": {
+    "native-avx512": {
+      "artifact_file": "forward-ntt-native-avx512-1.zip",
+      "artifact_sha256": "8ab87aa43179e42fdca58b80e10e66b752e136cbdc525d67b39519a14111f488",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "cpu_affinity": [
+        0
+      ],
+      "backend_order": [
+        "upstream-avx2",
+        "upstream-arith-keccak-avx512",
+        "upstream-avx512-x4",
+        "upstream-avx512-x1-x4",
+        "research-transpose",
+        "research-inplace",
+        "research-transpose-inplace",
+        "research-scheduled-upstream-x1"
+      ],
+      "target_profile": "research-scheduled-upstream-x1",
+      "pairs": 31,
+      "calls_per_batch": 512,
+      "source_checks": {
+        "original_input_count": 156,
+        "original_input_map_matches_prior": true,
+        "timing_and_ubsan_inputs_match": true,
+        "input_manifest_sha256": "8049e785f015ed229a2aaf4c899041c8b74828cdffcb36570d9a489ef45100c0",
+        "comparison_input_map_matches_prior": true,
+        "x1_call_counts_match_upstream": true,
+        "x4_call_counts_match_scheduled": true
+      },
+      "acvp_cases_per_backend": 180,
+      "shake_boundary_cases_per_backend": 154,
+      "library_sha256": {
+        "upstream-avx2": "671cc51c7c4bca7b3bca2235c260e25987e9f7373a5e9d4c5dd4b57efe711bc0",
+        "upstream-arith-keccak-avx512": "5a3ae60fe8828b4984fddb052a0ad3f0c64d6ba74adac97ff773a8cb5f51736e",
+        "upstream-avx512-x4": "1b173d89328b540628777d12bc170834c355c054685c0cb7da3be212c1840777",
+        "upstream-avx512-x1-x4": "0ab1a58c81bf51107f7e9d309a5b62daed8e8642a8f315f55650c3de4d036e10",
+        "research-transpose": "0cc41dad196104706b813706fb99145b747a68eb8b126bd067720c8abb129db7",
+        "research-inplace": "dd1e58c9f0f7ed803e4e22dc1dca7acd8403a6ec2253d0d09a610f604a163833",
+        "research-transpose-inplace": "58c924f22aae336601dffe9ebfd3e0f0ef2b945402e2f478868fe5aba18ef6fe",
+        "research-scheduled-upstream-x1": "3b9c357a60c4008a501be75b59071e9da72f5fa4e5f50643014bc49bc2e6d8cd"
+      },
+      "operations": {
+        "512-keyGen": {
+          "median_ns_per_call": {
+            "upstream-avx2": 7162.021484375,
+            "upstream-arith-keccak-avx512": 7050.037109375,
+            "upstream-avx512-x4": 6409.892578125,
+            "upstream-avx512-x1-x4": 6086.40625,
+            "research-transpose": 6499.671875,
+            "research-inplace": 7056.220703125,
+            "research-transpose-inplace": 6410.8125,
+            "research-scheduled-upstream-x1": 6106.572265625
+          },
+          "comparisons": {
+            "upstream-avx2": {
+              "median_baseline_over_target": 1.172748015860331,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1700628778409816,
+                1.1737972480788683
+              ],
+              "latency_reduction_pct": 14.730190418067135
+            },
+            "upstream-arith-keccak-avx512": {
+              "median_baseline_over_target": 1.1543328557622474,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1523432117328185,
+                1.156582383542322
+              ],
+              "latency_reduction_pct": 13.369874641602909
+            },
+            "upstream-avx512-x4": {
+              "median_baseline_over_target": 1.050382705923053,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0476468584532865,
+                1.0517035225708318
+              ],
+              "latency_reduction_pct": 4.796604669797744
+            },
+            "upstream-avx512-x1-x4": {
+              "median_baseline_over_target": 0.9966640792429962,
+              "paired_wins": 8,
+              "bootstrap_95pct_ci": [
+                0.9952233863414185,
+                0.9978641715579379
+              ],
+              "latency_reduction_pct": -0.3347086371907393
+            },
+            "research-transpose": {
+              "median_baseline_over_target": 1.06414383031726,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0638397895752858,
+                1.066396632031185
+              ],
+              "latency_reduction_pct": 6.027740657777092
+            },
+            "research-inplace": {
+              "median_baseline_over_target": 1.1558935932641725,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1538026306872597,
+                1.1566395175305668
+              ],
+              "latency_reduction_pct": 13.486846382108464
+            },
+            "research-transpose-inplace": {
+              "median_baseline_over_target": 1.0494149401402941,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0485020125369477,
+                1.0508079448470666
+              ],
+              "latency_reduction_pct": 4.708808522745822
+            }
+          }
+        },
+        "512-encap": {
+          "median_ns_per_call": {
+            "upstream-avx2": 7947.283203125,
+            "upstream-arith-keccak-avx512": 7817.306640625,
+            "upstream-avx512-x4": 7204.544921875,
+            "upstream-avx512-x1-x4": 6845.498046875,
+            "research-transpose": 7301.71875,
+            "research-inplace": 7818.44140625,
+            "research-transpose-inplace": 7217.826171875,
+            "research-scheduled-upstream-x1": 6858.564453125
+          },
+          "comparisons": {
+            "upstream-avx2": {
+              "median_baseline_over_target": 1.1594715776494091,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1568890717703895,
+                1.1613717670601449
+              ],
+              "latency_reduction_pct": 13.753815162309113
+            },
+            "upstream-arith-keccak-avx512": {
+              "median_baseline_over_target": 1.1397584016887543,
+              "paired_wins": 30,
+              "bootstrap_95pct_ci": [
+                1.1385983822120211,
+                1.1415591340209132
+              ],
+              "latency_reduction_pct": 12.26210760821569
+            },
+            "upstream-avx512-x4": {
+              "median_baseline_over_target": 1.051035481452553,
+              "paired_wins": 30,
+              "bootstrap_95pct_ci": [
+                1.0482867101566862,
+                1.054027731523633
+              ],
+              "latency_reduction_pct": 4.855733450789024
+            },
+            "upstream-avx512-x1-x4": {
+              "median_baseline_over_target": 0.9989281157099803,
+              "paired_wins": 11,
+              "bootstrap_95pct_ci": [
+                0.9966043273351081,
+                1.0004434596131935
+              ],
+              "latency_reduction_pct": -0.1073034458798805
+            },
+            "research-transpose": {
+              "median_baseline_over_target": 1.0637179507259542,
+              "paired_wins": 30,
+              "bootstrap_95pct_ci": [
+                1.0629717642670113,
+                1.0666693688553157
+              ],
+              "latency_reduction_pct": 5.9901170871910825
+            },
+            "research-inplace": {
+              "median_baseline_over_target": 1.13983801698763,
+              "paired_wins": 30,
+              "bootstrap_95pct_ci": [
+                1.138996184135562,
+                1.1407485386059504
+              ],
+              "latency_reduction_pct": 12.26823591629228
+            },
+            "research-transpose-inplace": {
+              "median_baseline_over_target": 1.0519875266344696,
+              "paired_wins": 30,
+              "bootstrap_95pct_ci": [
+                1.050623550878343,
+                1.053948009806234
+              ],
+              "latency_reduction_pct": 4.941838692782663
+            }
+          }
+        },
+        "512-decap": {
+          "median_ns_per_call": {
+            "upstream-avx2": 10048.810546875,
+            "upstream-arith-keccak-avx512": 9949.6796875,
+            "upstream-avx512-x4": 9393.330078125,
+            "upstream-avx512-x1-x4": 8726.69921875,
+            "research-transpose": 9437.9453125,
+            "research-inplace": 9959.185546875,
+            "research-transpose-inplace": 9364.869140625,
+            "research-scheduled-upstream-x1": 8740.68359375
+          },
+          "comparisons": {
+            "upstream-avx2": {
+              "median_baseline_over_target": 1.1494212848439147,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1472717603341058,
+                1.1516906493633048
+              ],
+              "latency_reduction_pct": 12.999697048780966
+            },
+            "upstream-arith-keccak-avx512": {
+              "median_baseline_over_target": 1.138143537766425,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1372158349962866,
+                1.1399482325467218
+              ],
+              "latency_reduction_pct": 12.137620008591178
+            },
+            "upstream-avx512-x4": {
+              "median_baseline_over_target": 1.0757732431140745,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0730217244955718,
+                1.0769139672743604
+              ],
+              "latency_reduction_pct": 7.043607340031189
+            },
+            "upstream-avx512-x1-x4": {
+              "median_baseline_over_target": 0.9980786983214631,
+              "paired_wins": 11,
+              "bootstrap_95pct_ci": [
+                0.997034328833905,
+                1.0002217582182007
+              ],
+              "latency_reduction_pct": -0.1925000184622716
+            },
+            "research-transpose": {
+              "median_baseline_over_target": 1.0801081420830083,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0792648212674822,
+                1.0813762544626857
+              ],
+              "latency_reduction_pct": 7.416677919723691
+            },
+            "research-inplace": {
+              "median_baseline_over_target": 1.1394540894126208,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1387043005770796,
+                1.1419109781998595
+              ],
+              "latency_reduction_pct": 12.238675582314007
+            },
+            "research-transpose-inplace": {
+              "median_baseline_over_target": 1.071206594036184,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0697001231215153,
+                1.0729808794136348
+              ],
+              "latency_reduction_pct": 6.647325962388417
+            }
+          }
+        },
+        "768-keyGen": {
+          "median_ns_per_call": {
+            "upstream-avx2": 10824.41015625,
+            "upstream-arith-keccak-avx512": 10610.970703125,
+            "upstream-avx512-x4": 9617.3515625,
+            "upstream-avx512-x1-x4": 9035.142578125,
+            "research-transpose": 9840.962890625,
+            "research-inplace": 10601.97265625,
+            "research-transpose-inplace": 9664.39453125,
+            "research-scheduled-upstream-x1": 9041.265625
+          },
+          "comparisons": {
+            "upstream-avx2": {
+              "median_baseline_over_target": 1.1967578062290374,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1946111741638268,
+                1.1986510821959273
+              ],
+              "latency_reduction_pct": 16.440904350481556
+            },
+            "upstream-arith-keccak-avx512": {
+              "median_baseline_over_target": 1.172979280357724,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1709249591906001,
+                1.1750577264259687
+              ],
+              "latency_reduction_pct": 14.747002206634917
+            },
+            "upstream-avx512-x4": {
+              "median_baseline_over_target": 1.0644393713535658,
+              "paired_wins": 30,
+              "bootstrap_95pct_ci": [
+                1.0624517716673292,
+                1.0653401057576497
+              ],
+              "latency_reduction_pct": 6.053832006572923
+            },
+            "upstream-avx512-x1-x4": {
+              "median_baseline_over_target": 0.9987606646333403,
+              "paired_wins": 11,
+              "bootstrap_95pct_ci": [
+                0.9974060103265207,
+                1.000285469412417
+              ],
+              "latency_reduction_pct": -0.12408732247326526
+            },
+            "research-transpose": {
+              "median_baseline_over_target": 1.0880691743395925,
+              "paired_wins": 30,
+              "bootstrap_95pct_ci": [
+                1.0861052247601604,
+                1.0901168457383985
+              ],
+              "latency_reduction_pct": 8.09407861343433
+            },
+            "research-inplace": {
+              "median_baseline_over_target": 1.172912305508931,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1707514894373583,
+                1.1745272629681305
+              ],
+              "latency_reduction_pct": 14.742134147352449
+            },
+            "research-transpose-inplace": {
+              "median_baseline_over_target": 1.0688497580910583,
+              "paired_wins": 30,
+              "bootstrap_95pct_ci": [
+                1.0679822359495512,
+                1.0699073559681234
+              ],
+              "latency_reduction_pct": 6.441481374709057
+            }
+          }
+        },
+        "768-encap": {
+          "median_ns_per_call": {
+            "upstream-avx2": 11608.892578125,
+            "upstream-arith-keccak-avx512": 11424.048828125,
+            "upstream-avx512-x4": 10434.244140625,
+            "upstream-avx512-x1-x4": 9805.482421875,
+            "research-transpose": 10582.94140625,
+            "research-inplace": 11438.8359375,
+            "research-transpose-inplace": 10426.712890625,
+            "research-scheduled-upstream-x1": 9812.66015625
+          },
+          "comparisons": {
+            "upstream-avx2": {
+              "median_baseline_over_target": 1.1838800927816535,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1825559577477907,
+                1.1850340474673462
+              ],
+              "latency_reduction_pct": 15.531986212354287
+            },
+            "upstream-arith-keccak-avx512": {
+              "median_baseline_over_target": 1.165083251168413,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.163575460665785,
+                1.1671564783512531
+              ],
+              "latency_reduction_pct": 14.169223615810978
+            },
+            "upstream-avx512-x4": {
+              "median_baseline_over_target": 1.062773911700681,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0615294433754123,
+                1.064169609085968
+              ],
+              "latency_reduction_pct": 5.906610146294266
+            },
+            "upstream-avx512-x1-x4": {
+              "median_baseline_over_target": 0.9994613402031051,
+              "paired_wins": 11,
+              "bootstrap_95pct_ci": [
+                0.998182899898957,
+                1.0002510751831795
+              ],
+              "latency_reduction_pct": -0.05389501076504821
+            },
+            "research-transpose": {
+              "median_baseline_over_target": 1.078847961134119,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.078051992881394,
+                1.0809507724284515
+              ],
+              "latency_reduction_pct": 7.308533173778409
+            },
+            "research-inplace": {
+              "median_baseline_over_target": 1.166355442044632,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1653754048745282,
+                1.1669919002118199
+              ],
+              "latency_reduction_pct": 14.262842701964795
+            },
+            "research-transpose-inplace": {
+              "median_baseline_over_target": 1.0630598852953839,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0624398331851717,
+                1.0633609534520234
+              ],
+              "latency_reduction_pct": 5.931922196261031
+            }
+          }
+        },
+        "768-decap": {
+          "median_ns_per_call": {
+            "upstream-avx2": 14771.849609375,
+            "upstream-arith-keccak-avx512": 14579.279296875,
+            "upstream-avx512-x4": 13547.345703125,
+            "upstream-avx512-x1-x4": 12556.03515625,
+            "research-transpose": 13720.3359375,
+            "research-inplace": 14585.50390625,
+            "research-transpose-inplace": 13598.572265625,
+            "research-scheduled-upstream-x1": 12569.099609375
+          },
+          "comparisons": {
+            "upstream-avx2": {
+              "median_baseline_over_target": 1.1752201909371425,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1748929046281344,
+                1.1764183947596434
+              ],
+              "latency_reduction_pct": 14.909562675009747
+            },
+            "upstream-arith-keccak-avx512": {
+              "median_baseline_over_target": 1.1599894893525307,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1586126884677237,
+                1.1608582423522051
+              ],
+              "latency_reduction_pct": 13.792322328871421
+            },
+            "upstream-avx512-x4": {
+              "median_baseline_over_target": 1.0782159721926403,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0766073739665096,
+                1.0789982951342518
+              ],
+              "latency_reduction_pct": 7.254202702412371
+            },
+            "upstream-avx512-x1-x4": {
+              "median_baseline_over_target": 0.9986245087559013,
+              "paired_wins": 9,
+              "bootstrap_95pct_ci": [
+                0.9979995551110122,
+                0.9991932512638884
+              ],
+              "latency_reduction_pct": -0.1377385826242472
+            },
+            "research-transpose": {
+              "median_baseline_over_target": 1.091830606853922,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.090779620340873,
+                1.092959984032411
+              ],
+              "latency_reduction_pct": 8.410700916191505
+            },
+            "research-inplace": {
+              "median_baseline_over_target": 1.1612267125215159,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1599285915327564,
+                1.162132026574825
+              ],
+              "latency_reduction_pct": 13.88417186609704
+            },
+            "research-transpose-inplace": {
+              "median_baseline_over_target": 1.081676951483767,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.080924019306659,
+                1.0828033767963343
+              ],
+              "latency_reduction_pct": 7.5509560753539535
+            }
+          }
+        },
+        "1024-keyGen": {
+          "median_ns_per_call": {
+            "upstream-avx2": 14539.96484375,
+            "upstream-arith-keccak-avx512": 14126.24609375,
+            "upstream-avx512-x4": 12416.470703125,
+            "upstream-avx512-x1-x4": 11838.3125,
+            "research-transpose": 12757.072265625,
+            "research-inplace": 14143.712890625,
+            "research-transpose-inplace": 12474.544921875,
+            "research-scheduled-upstream-x1": 11886.859375
+          },
+          "comparisons": {
+            "upstream-avx2": {
+              "median_baseline_over_target": 1.2224981823211554,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.2214435709037834,
+                1.2241471009969582
+              ],
+              "latency_reduction_pct": 18.20028737373649
+            },
+            "upstream-arith-keccak-avx512": {
+              "median_baseline_over_target": 1.1888184556292658,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1857314150452851,
+                1.1905553489688399
+              ],
+              "latency_reduction_pct": 15.882867121987964
+            },
+            "upstream-avx512-x4": {
+              "median_baseline_over_target": 1.0442617665915765,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.042349826022212,
+                1.0468036189980463
+              ],
+              "latency_reduction_pct": 4.238570060459546
+            },
+            "upstream-avx512-x1-x4": {
+              "median_baseline_over_target": 0.9956150598425041,
+              "paired_wins": 4,
+              "bootstrap_95pct_ci": [
+                0.9949794724568464,
+                0.9973456363382106
+              ],
+              "latency_reduction_pct": -0.44042525413281464
+            },
+            "research-transpose": {
+              "median_baseline_over_target": 1.071743143019616,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0710346330533427,
+                1.073573160280942
+              ],
+              "latency_reduction_pct": 6.6940613044167545
+            },
+            "research-inplace": {
+              "median_baseline_over_target": 1.190980346895317,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1889894166123987,
+                1.191285351940937
+              ],
+              "latency_reduction_pct": 16.035558218334188
+            },
+            "research-transpose-inplace": {
+              "median_baseline_over_target": 1.0492051330659191,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0481893607550865,
+                1.0503897381870313
+              ],
+              "latency_reduction_pct": 4.689753368069704
+            }
+          }
+        },
+        "1024-encap": {
+          "median_ns_per_call": {
+            "upstream-avx2": 15716.3125,
+            "upstream-arith-keccak-avx512": 15339.369140625,
+            "upstream-avx512-x4": 13671.765625,
+            "upstream-avx512-x1-x4": 13050.240234375,
+            "research-transpose": 13995.056640625,
+            "research-inplace": 15376.298828125,
+            "research-transpose-inplace": 13730.09375,
+            "research-scheduled-upstream-x1": 13055.248046875
+          },
+          "comparisons": {
+            "upstream-avx2": {
+              "median_baseline_over_target": 1.2039244222405667,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.2025396276371736,
+                1.2057348547613669
+              ],
+              "latency_reduction_pct": 16.938307627405102
+            },
+            "upstream-arith-keccak-avx512": {
+              "median_baseline_over_target": 1.175450222555429,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.173632581196223,
+                1.1767441742129867
+              ],
+              "latency_reduction_pct": 14.92621458474016
+            },
+            "upstream-avx512-x4": {
+              "median_baseline_over_target": 1.0477185107775044,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0458101797108525,
+                1.0486160582080992
+              ],
+              "latency_reduction_pct": 4.554516340662229
+            },
+            "upstream-avx512-x1-x4": {
+              "median_baseline_over_target": 0.9999715650293561,
+              "paired_wins": 13,
+              "bootstrap_95pct_ci": [
+                0.9980371871439501,
+                1.0002126658449375
+              ],
+              "latency_reduction_pct": -0.002843577921440854
+            },
+            "research-transpose": {
+              "median_baseline_over_target": 1.0719600570109329,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.07086768603313,
+                1.073960272044663
+              ],
+              "latency_reduction_pct": 6.712942011252476
+            },
+            "research-inplace": {
+              "median_baseline_over_target": 1.1782052534955185,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1772893653429304,
+                1.1797740096060902
+              ],
+              "latency_reduction_pct": 15.125145043006405
+            },
+            "research-transpose-inplace": {
+              "median_baseline_over_target": 1.050600393405241,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.048912836175341,
+                1.0529248638380813
+              ],
+              "latency_reduction_pct": 4.816331092474979
+            }
+          }
+        },
+        "1024-decap": {
+          "median_ns_per_call": {
+            "upstream-avx2": 19699.7265625,
+            "upstream-arith-keccak-avx512": 19442.763671875,
+            "upstream-avx512-x4": 17672.56640625,
+            "upstream-avx512-x1-x4": 16554.48828125,
+            "research-transpose": 17992.962890625,
+            "research-inplace": 19457.296875,
+            "research-transpose-inplace": 17731.01171875,
+            "research-scheduled-upstream-x1": 16540.48046875
+          },
+          "comparisons": {
+            "upstream-avx2": {
+              "median_baseline_over_target": 1.1915131107346042,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1905530456744535,
+                1.1926759916458658
+              ],
+              "latency_reduction_pct": 16.073101421144287
+            },
+            "upstream-arith-keccak-avx512": {
+              "median_baseline_over_target": 1.1754319323525355,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1746836480748142,
+                1.177799546379822
+              ],
+              "latency_reduction_pct": 14.924890801751678
+            },
+            "upstream-avx512-x4": {
+              "median_baseline_over_target": 1.0684079281818777,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.067909578973378,
+                1.0703304255662693
+              ],
+              "latency_reduction_pct": 6.402791141609021
+            },
+            "upstream-avx512-x1-x4": {
+              "median_baseline_over_target": 1.0010159951268012,
+              "paired_wins": 21,
+              "bootstrap_95pct_ci": [
+                1.000095764109029,
+                1.0017047916201836
+              ],
+              "latency_reduction_pct": 0.10149639283960621
+            },
+            "research-transpose": {
+              "median_baseline_over_target": 1.0884630001603097,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0868575376437404,
+                1.0897001407583564
+              ],
+              "latency_reduction_pct": 8.127331856689734
+            },
+            "research-inplace": {
+              "median_baseline_over_target": 1.1759609414686458,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1753863767268178,
+                1.1771659113217816
+              ],
+              "latency_reduction_pct": 14.963162062924473
+            },
+            "research-transpose-inplace": {
+              "median_baseline_over_target": 1.0724119542892283,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.071128749664345,
+                1.0731165969235825
+              ],
+              "latency_reduction_pct": 6.752251688318922
+            }
+          }
+        }
+      },
+      "four_state_cases_per_research_or_upstream_avx512_profile": 1634,
+      "native_features": {
+        "avx2": 1,
+        "bmi2": 1,
+        "popcnt": 1,
+        "ssse3": 1,
+        "sse4.1": 1,
+        "avx512f": 1,
+        "avx512vl": 1,
+        "avx512dq": 1,
+        "native_admitted": 1
+      },
+      "retained_ratios_recomputed": 63
+    },
+    "portable": {
+      "artifact_file": "forward-ntt-linux-x86-64.zip",
+      "artifact_sha256": "ee94852cdf22251e2e0f27c4e177f0d5054c6694f8900421fe828d6a468a7a9f",
+      "cpu": "Intel(R) Xeon(R) 6973P-C",
+      "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "backend_order": [
+        "portable",
+        "candidate",
+        "upstream-avx2",
+        "three-layer",
+        "montgomery",
+        "keccak-sse2",
+        "combined-sse2"
+      ],
+      "target_profile": "combined-sse2",
+      "pairs": 31,
+      "calls_per_batch": 512,
+      "source_checks": {
+        "original_input_count": 156,
+        "original_input_map_matches_prior": true,
+        "timing_and_ubsan_inputs_match": true,
+        "input_manifest_sha256": "8049e785f015ed229a2aaf4c899041c8b74828cdffcb36570d9a489ef45100c0"
+      },
+      "acvp_cases_per_backend": 180,
+      "shake_boundary_cases_per_backend": 154,
+      "library_sha256": {
+        "portable": "b1105349b193d73b9133c7466f38bef16d8350ce8652a3ff239a2bb9bddff4cd",
+        "candidate": "5bcecb17dc0e1a29ad4f74b5f5af371eb72481e6df73e632fbafc62bf34c260f",
+        "upstream-avx2": "671cc51c7c4bca7b3bca2235c260e25987e9f7373a5e9d4c5dd4b57efe711bc0",
+        "three-layer": "c3029e71a0c3f519c5f4bf1385840cc09e43210ca668c21d8653ef7c6898ff80",
+        "montgomery": "4c8095cc97645fdd0f1097669a834ad7e7328cbc648ba15011e16ccfe90dc1d5",
+        "keccak-sse2": "1f4a121ba4f9a788adb35ed263045e1510157defc86aab1d656fd3d22ae9e37b",
+        "combined-sse2": "fafbd40ad298de58d9106f7da4cd486440fcf0daeafc753783662f8b5ec68f9a"
+      },
+      "operations": {
+        "512-keyGen": {
+          "median_ns_per_call": {
+            "portable": 17257.919921875,
+            "candidate": 15486.349609375,
+            "upstream-avx2": 7342.748046875,
+            "three-layer": 15600.1171875,
+            "montgomery": 15340.537109375,
+            "keccak-sse2": 16212.123046875,
+            "combined-sse2": 14052.896484375
+          },
+          "comparisons": {
+            "portable": {
+              "median_baseline_over_target": 1.2263241547147716,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.2219400731451369,
+                1.2313590356122013
+              ],
+              "latency_reduction_pct": 18.45549187338742
+            },
+            "candidate": {
+              "median_baseline_over_target": 1.1031933224906696,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0913003839709405,
+                1.104055551511441
+              ],
+              "latency_reduction_pct": 9.354056119347332
+            },
+            "upstream-avx2": {
+              "median_baseline_over_target": 0.5227790964574579,
+              "paired_wins": 0,
+              "bootstrap_95pct_ci": [
+                0.5199473432695862,
+                0.5239980794166786
+              ],
+              "latency_reduction_pct": -91.28538359248968
+            },
+            "three-layer": {
+              "median_baseline_over_target": 1.1094440268224306,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1073288664759704,
+                1.117920697243914
+              ],
+              "latency_reduction_pct": 9.864763266686861
+            },
+            "montgomery": {
+              "median_baseline_over_target": 1.0915848404235864,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0857927479591307,
+                1.1015336471652184
+              ],
+              "latency_reduction_pct": 8.390079912436965
+            },
+            "keccak-sse2": {
+              "median_baseline_over_target": 1.1556660860984824,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1485184058943456,
+                1.1618457956813286
+              ],
+              "latency_reduction_pct": 13.46981519757231
+            }
+          }
+        },
+        "512-encap": {
+          "median_ns_per_call": {
+            "portable": 21245.0859375,
+            "candidate": 20530.0390625,
+            "upstream-avx2": 8407.349609375,
+            "three-layer": 20579.03125,
+            "montgomery": 20437.755859375,
+            "keccak-sse2": 19650.728515625,
+            "combined-sse2": 18871.19140625
+          },
+          "comparisons": {
+            "portable": {
+              "median_baseline_over_target": 1.124702241689715,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1220952057728562,
+                1.1291958789954493
+              ],
+              "latency_reduction_pct": 11.087578300045575
+            },
+            "candidate": {
+              "median_baseline_over_target": 1.090223954251589,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0867717969214954,
+                1.0946484167641042
+              ],
+              "latency_reduction_pct": 8.275726643112103
+            },
+            "upstream-avx2": {
+              "median_baseline_over_target": 0.44583570687931134,
+              "paired_wins": 0,
+              "bootstrap_95pct_ci": [
+                0.4441754585532423,
+                0.4464257300258357
+              ],
+              "latency_reduction_pct": -124.29787129425729
+            },
+            "three-layer": {
+              "median_baseline_over_target": 1.090928225181777,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0879295628848997,
+                1.0953623961627634
+              ],
+              "latency_reduction_pct": 8.334941115546435
+            },
+            "montgomery": {
+              "median_baseline_over_target": 1.0820554967225702,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0773777591188192,
+                1.0894419221382847
+              ],
+              "latency_reduction_pct": 7.583298358643109
+            },
+            "keccak-sse2": {
+              "median_baseline_over_target": 1.0422378933647793,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.039195103123167,
+                1.0440141168676007
+              ],
+              "latency_reduction_pct": 4.052615399390036
+            }
+          }
+        },
+        "512-decap": {
+          "median_ns_per_call": {
+            "portable": 24586.708984375,
+            "candidate": 23042.923828125,
+            "upstream-avx2": 10407.796875,
+            "three-layer": 22907.5234375,
+            "montgomery": 22567.048828125,
+            "keccak-sse2": 23463.01171875,
+            "combined-sse2": 21487.42578125
+          },
+          "comparisons": {
+            "portable": {
+              "median_baseline_over_target": 1.1431860173163317,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1408640078940817,
+                1.1460767116524
+              ],
+              "latency_reduction_pct": 12.525172207097658
+            },
+            "candidate": {
+              "median_baseline_over_target": 1.0705387815900307,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0675058508926807,
+                1.0742391490783414
+              ],
+              "latency_reduction_pct": 6.589091661421376
+            },
+            "upstream-avx2": {
+              "median_baseline_over_target": 0.4835681906485256,
+              "paired_wins": 0,
+              "bootstrap_95pct_ci": [
+                0.4823290631285652,
+                0.4862918187296758
+              ],
+              "latency_reduction_pct": -106.79606709839095
+            },
+            "three-layer": {
+              "median_baseline_over_target": 1.0650808531075142,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.063744482608409,
+                1.0670208556273522
+              ],
+              "latency_reduction_pct": 6.110414333112102
+            },
+            "montgomery": {
+              "median_baseline_over_target": 1.0486587978015598,
+              "paired_wins": 30,
+              "bootstrap_95pct_ci": [
+                1.0471948770190385,
+                1.05202898182197
+              ],
+              "latency_reduction_pct": 4.640098180987906
+            },
+            "keccak-sse2": {
+              "median_baseline_over_target": 1.0903484022644239,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0875076420844498,
+                1.092931258306775
+              ],
+              "latency_reduction_pct": 8.2861956854148
+            }
+          }
+        },
+        "768-keyGen": {
+          "median_ns_per_call": {
+            "portable": 29010.837890625,
+            "candidate": 25974.931640625,
+            "upstream-avx2": 11207.40625,
+            "three-layer": 26144.185546875,
+            "montgomery": 25883.01171875,
+            "keccak-sse2": 27125.876953125,
+            "combined-sse2": 24067.52734375
+          },
+          "comparisons": {
+            "portable": {
+              "median_baseline_over_target": 1.2053933699241732,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1933416547648446,
+                1.2146373164176592
+              ],
+              "latency_reduction_pct": 17.039530417949265
+            },
+            "candidate": {
+              "median_baseline_over_target": 1.0838372392114017,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.073399215691352,
+                1.0888275432044012
+              ],
+              "latency_reduction_pct": 7.735224088849502
+            },
+            "upstream-avx2": {
+              "median_baseline_over_target": 0.4648482621129254,
+              "paired_wins": 0,
+              "bootstrap_95pct_ci": [
+                0.46248722366405104,
+                0.46799143487549494
+              ],
+              "latency_reduction_pct": -115.12396226987947
+            },
+            "three-layer": {
+              "median_baseline_over_target": 1.0804290162094201,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0715705693935793,
+                1.0954323088910292
+              ],
+              "latency_reduction_pct": 7.444174027424544
+            },
+            "montgomery": {
+              "median_baseline_over_target": 1.075500959364676,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0631375086061015,
+                1.0814796871993624
+              ],
+              "latency_reduction_pct": 7.02007364170798
+            },
+            "keccak-sse2": {
+              "median_baseline_over_target": 1.1343591081556548,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1264388880709635,
+                1.1390250713779453
+              ],
+              "latency_reduction_pct": 11.844495027161916
+            }
+          }
+        },
+        "768-encap": {
+          "median_ns_per_call": {
+            "portable": 33481.353515625,
+            "candidate": 32459.49609375,
+            "upstream-avx2": 12378.2265625,
+            "three-layer": 32344.783203125,
+            "montgomery": 31823.578125,
+            "keccak-sse2": 30995.314453125,
+            "combined-sse2": 29608.96875
+          },
+          "comparisons": {
+            "portable": {
+              "median_baseline_over_target": 1.133977684105398,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1275646997758952,
+                1.139081147382927
+              ],
+              "latency_reduction_pct": 11.814843094649941
+            },
+            "candidate": {
+              "median_baseline_over_target": 1.1012796704031478,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0904467323308744,
+                1.109877752538741
+              ],
+              "latency_reduction_pct": 9.196544086396518
+            },
+            "upstream-avx2": {
+              "median_baseline_over_target": 0.41979792678504424,
+              "paired_wins": 0,
+              "bootstrap_95pct_ci": [
+                0.4162714310346906,
+                0.42228516439829694
+              ],
+              "latency_reduction_pct": -138.20984721347747
+            },
+            "three-layer": {
+              "median_baseline_over_target": 1.0945190535025577,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0825099505463422,
+                1.1035949043020454
+              ],
+              "latency_reduction_pct": 8.635669995884342
+            },
+            "montgomery": {
+              "median_baseline_over_target": 1.0773470261755376,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0718237385361353,
+                1.089365104330146
+              ],
+              "latency_reduction_pct": 7.179397566085177
+            },
+            "keccak-sse2": {
+              "median_baseline_over_target": 1.0519296381516519,
+              "paired_wins": 30,
+              "bootstrap_95pct_ci": [
+                1.0429776345216346,
+                1.0600007414446488
+              ],
+              "latency_reduction_pct": 4.93660757034069
+            }
+          }
+        },
+        "768-decap": {
+          "median_ns_per_call": {
+            "portable": 35991.24609375,
+            "candidate": 33580.380859375,
+            "upstream-avx2": 15055.541015625,
+            "three-layer": 33682.73828125,
+            "montgomery": 33261.41796875,
+            "keccak-sse2": 34792.9296875,
+            "combined-sse2": 31339.375
+          },
+          "comparisons": {
+            "portable": {
+              "median_baseline_over_target": 1.145964419361045,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1423430714736846,
+                1.152327069935786
+              ],
+              "latency_reduction_pct": 12.737255790404934
+            },
+            "candidate": {
+              "median_baseline_over_target": 1.07399089484288,
+              "paired_wins": 30,
+              "bootstrap_95pct_ci": [
+                1.0691318454220928,
+                1.07839996818708
+              ],
+              "latency_reduction_pct": 6.8893409802794014
+            },
+            "upstream-avx2": {
+              "median_baseline_over_target": 0.4762758167073049,
+              "paired_wins": 0,
+              "bootstrap_95pct_ci": [
+                0.4747073246274336,
+                0.48039736749948503
+              ],
+              "latency_reduction_pct": -109.96237157565983
+            },
+            "three-layer": {
+              "median_baseline_over_target": 1.0739582945958321,
+              "paired_wins": 30,
+              "bootstrap_95pct_ci": [
+                1.0675581516000006,
+                1.079010210604288
+              ],
+              "latency_reduction_pct": 6.886514585155767
+            },
+            "montgomery": {
+              "median_baseline_over_target": 1.0608995863103678,
+              "paired_wins": 30,
+              "bootstrap_95pct_ci": [
+                1.0569113093357982,
+                1.0651652937221137
+              ],
+              "latency_reduction_pct": 5.74037233082223
+            },
+            "keccak-sse2": {
+              "median_baseline_over_target": 1.1041929585841643,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.100680354298373,
+                1.1096209335424316
+              ],
+              "latency_reduction_pct": 9.43611873034984
+            }
+          }
+        },
+        "1024-keyGen": {
+          "median_ns_per_call": {
+            "portable": 44477.06640625,
+            "candidate": 40474.748046875,
+            "upstream-avx2": 15319.541015625,
+            "three-layer": 40344.244140625,
+            "montgomery": 40130.130859375,
+            "keccak-sse2": 41417.478515625,
+            "combined-sse2": 36456.7734375
+          },
+          "comparisons": {
+            "portable": {
+              "median_baseline_over_target": 1.2197158432237514,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.2092787701255558,
+                1.2261606685000161
+              ],
+              "latency_reduction_pct": 18.01369101208318
+            },
+            "candidate": {
+              "median_baseline_over_target": 1.1092849570013823,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1011386978389777,
+                1.1128025498240133
+              ],
+              "latency_reduction_pct": 9.851838007143021
+            },
+            "upstream-avx2": {
+              "median_baseline_over_target": 0.4198287677256315,
+              "paired_wins": 0,
+              "bootstrap_95pct_ci": [
+                0.4180177160182287,
+                0.4216545331847132
+              ],
+              "latency_reduction_pct": -138.19234813692538
+            },
+            "three-layer": {
+              "median_baseline_over_target": 1.104275887860052,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0963851517143677,
+                1.1130081530938636
+              ],
+              "latency_reduction_pct": 9.442919926661231
+            },
+            "montgomery": {
+              "median_baseline_over_target": 1.097665743005137,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0904100812864979,
+                1.1060059765636248
+              ],
+              "latency_reduction_pct": 8.897585046040746
+            },
+            "keccak-sse2": {
+              "median_baseline_over_target": 1.1346539428826021,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1279854587232603,
+                1.1381275687422259
+              ],
+              "latency_reduction_pct": 11.867401838882452
+            }
+          }
+        },
+        "1024-encap": {
+          "median_ns_per_call": {
+            "portable": 49726.166015625,
+            "candidate": 47650.458984375,
+            "upstream-avx2": 16759.1640625,
+            "three-layer": 48357.01953125,
+            "montgomery": 48845.72265625,
+            "keccak-sse2": 45290.654296875,
+            "combined-sse2": 44224.58203125
+          },
+          "comparisons": {
+            "portable": {
+              "median_baseline_over_target": 1.126786237077095,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1182161323590492,
+                1.1327029960006176
+              ],
+              "latency_reduction_pct": 11.252022158699848
+            },
+            "candidate": {
+              "median_baseline_over_target": 1.080266800429745,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.074395315871465,
+                1.083682286944825
+              ],
+              "latency_reduction_pct": 7.430275594678449
+            },
+            "upstream-avx2": {
+              "median_baseline_over_target": 0.3793656620884525,
+              "paired_wins": 0,
+              "bootstrap_95pct_ci": [
+                0.37767745697311117,
+                0.3814659138911921
+              ],
+              "latency_reduction_pct": -163.59792146049347
+            },
+            "three-layer": {
+              "median_baseline_over_target": 1.0945820192883058,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0896348770521966,
+                1.0978713671961395
+              ],
+              "latency_reduction_pct": 8.640925725219084
+            },
+            "montgomery": {
+              "median_baseline_over_target": 1.103378624527465,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1002147887625258,
+                1.105708202870228
+              ],
+              "latency_reduction_pct": 9.369279250967743
+            },
+            "keccak-sse2": {
+              "median_baseline_over_target": 1.0262174095172782,
+              "paired_wins": 28,
+              "bootstrap_95pct_ci": [
+                1.0219932688643256,
+                1.0301071366434507
+              ],
+              "latency_reduction_pct": 2.554761717559506
+            }
+          }
+        },
+        "1024-decap": {
+          "median_ns_per_call": {
+            "portable": 54524.7578125,
+            "candidate": 51173.7421875,
+            "upstream-avx2": 20837.55859375,
+            "three-layer": 51680.279296875,
+            "montgomery": 51574.37109375,
+            "keccak-sse2": 51697.0390625,
+            "combined-sse2": 48236.466796875
+          },
+          "comparisons": {
+            "portable": {
+              "median_baseline_over_target": 1.1306554692422788,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.1256251158053114,
+                1.134193214805692
+              ],
+              "latency_reduction_pct": 11.555727876135336
+            },
+            "candidate": {
+              "median_baseline_over_target": 1.0598122089848196,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.056096416426932,
+                1.0695420614816524
+              ],
+              "latency_reduction_pct": 5.643661063511718
+            },
+            "upstream-avx2": {
+              "median_baseline_over_target": 0.43188611267954824,
+              "paired_wins": 0,
+              "bootstrap_95pct_ci": [
+                0.43090787140490533,
+                0.4330682339690896
+              ],
+              "latency_reduction_pct": -131.5425225867316
+            },
+            "three-layer": {
+              "median_baseline_over_target": 1.0698371308403454,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0656870037098387,
+                1.0751353983908718
+              ],
+              "latency_reduction_pct": 6.527828285926951
+            },
+            "montgomery": {
+              "median_baseline_over_target": 1.0700868159619126,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.0651409641720644,
+                1.071842454379644
+              ],
+              "latency_reduction_pct": 6.5496383019083115
+            },
+            "keccak-sse2": {
+              "median_baseline_over_target": 1.0693114946634463,
+              "paired_wins": 31,
+              "bootstrap_95pct_ci": [
+                1.066822829150788,
+                1.0740913218202555
+              ],
+              "latency_reduction_pct": 6.481880631542392
+            }
+          }
+        }
+      },
+      "polynomial_cases": 324,
+      "exhaustive_twiddle_products": 8323072,
+      "retained_ratios_recomputed": 36
+    }
+  }
+}

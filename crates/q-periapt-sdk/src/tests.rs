@@ -1263,3 +1263,427 @@ fn public_wire_framing_still_rejects_short_and_long_inputs() {
         ));
     }
 }
+
+#[cfg(feature = "prepared-peer")]
+mod prepared_peer {
+    use super::*;
+    use q_periapt_core::Xof256;
+
+    fn check_pair(a: &Encapsulation, b: &Encapsulation) {
+        assert!(a.ciphertext.to_bytes() == b.ciphertext.to_bytes());
+        assert!(bytes(&a.secret).as_bytes() == bytes(&b.secret).as_bytes());
+    }
+
+    #[test]
+    fn peer_digest_matches_streaming_at_rate_boundaries() {
+        for n in [0, 1, 7, 8, 135, 136, 137, 271, 272, 273, 2521, 65536, 68114] {
+            let data: Vec<_> = (0..n).map(|i| (i % 251) as u8).collect();
+            let mut control = StreamingSha3_256Xof::new();
+            control.absorb(&data);
+            let expected = control.squeeze32();
+            for step in [1, 7, 32, 135, 136, 137, 3200] {
+                let mut d = prepared::Digest256::new();
+                d.absorb(&[]);
+                for chunk in data.chunks(step) {
+                    d.absorb(chunk);
+                }
+                assert!(expected == d.squeeze32());
+            }
+        }
+    }
+
+    #[test]
+    fn prepared_peer_equality_and_roundtrip() {
+        let rt = runtime(Limits::default());
+        for i in 1..=8 {
+            let key = rt.generate_with(coins(i)).expect("key");
+            let peer = key.public_key().expect("key");
+            let mut fast = rt.prepare_peer(peer).expect("prepare");
+            let ctx = vec![i; 136 * usize::from(i)];
+            let direct = rt.encapsulate_with(peer, &ctx, coins(123)).expect("direct");
+            check_pair(
+                &direct,
+                &fast.encapsulate_with(&ctx, coins(123)).expect("prepared"),
+            );
+            assert!(fast.precompute_x25519().expect("table"));
+            assert!(fast.precompute_x25519().expect("repeated"));
+            for len in [0, 1, 135, 136, 137, 2048, MAX_APPLICATION_CONTEXT_BYTES] {
+                let ctx = vec![i; len];
+                let x = rt
+                    .encapsulate_with(peer, &ctx, coins(i + 63))
+                    .expect("direct");
+                let y = fast.encapsulate_with(&ctx, coins(i + 63)).expect("table");
+                check_pair(&x, &y);
+                check_pair(
+                    &x,
+                    &fast.rust_hash(&ctx, coins(i + 63)).expect("rust digest"),
+                );
+                let z = key.decapsulate(&y.ciphertext, &ctx).expect("decap");
+                assert!(bytes(&z).as_bytes() == bytes(&y.secret).as_bytes());
+            }
+            let a = fast.encapsulate(&ctx).expect("platform entropy");
+            let b = fast.encapsulate(&ctx).expect("platform entropy");
+            assert!(a.ciphertext.to_bytes() != b.ciphertext.to_bytes());
+        }
+    }
+
+    #[test]
+    fn prepared_peer_rechecks_limits_close_and_entropy() {
+        let rt = runtime(Limits {
+            max_live_keys: 1,
+            max_in_flight: 1,
+        });
+        let key = rt.generate_with(coins(8)).expect("key");
+        let pk = key.public_key().expect("key");
+        let mut fast = rt.prepare_peer(pk).expect("prepare");
+        let busy = rt.state.begin().expect("lease");
+        assert!(matches!(rt.prepare_peer(pk), Err(Error::ResourceLimit)));
+        assert!(matches!(
+            fast.encapsulate(b"busy"),
+            Err(Error::ResourceLimit)
+        ));
+        assert_eq!(fast.precompute_x25519(), Err(Error::ResourceLimit));
+        drop(busy);
+        assert!(matches!(
+            fast.encapsulate_with(&vec![0; MAX_APPLICATION_CONTEXT_BYTES + 1], |_| Err(
+                Error::Entropy
+            )),
+            Err(Error::InvalidLength)
+        ));
+        let mut draws = 0;
+        assert!(matches!(
+            fast.encapsulate_with(b"test", |out| {
+                draws += 1;
+                out.fill(42);
+                if draws == 2 {
+                    Err(Error::Entropy)
+                } else {
+                    Ok(())
+                }
+            }),
+            Err(Error::Entropy)
+        ));
+        assert_eq!(draws, 2);
+        rt.close();
+        assert!(matches!(rt.prepare_peer(pk), Err(Error::Closed)));
+        assert!(matches!(
+            fast.encapsulate_with(b"closed", |_| Err(Error::Entropy)),
+            Err(Error::Closed)
+        ));
+        assert_eq!(fast.precompute_x25519(), Err(Error::Closed));
+    }
+
+    #[test]
+    fn prepared_peer_requires_rebinding_after_policy_activation() -> Result<(), Error> {
+        use X25519Precomputation::{Compact, Full};
+
+        fn prepare_recipient<'a>(
+            rt: &'a Runtime,
+            key: &'a PublicKey,
+            table: Option<X25519Precomputation>,
+        ) -> Result<PreparedPeer<'a>, Error> {
+            let mut peer = rt.prepare_peer(key)?;
+            if let Some(choice) = table {
+                // Accept ordinary X25519 on Ok(false) and propagate errors.
+                peer.precompute_x25519_with(choice)?;
+            }
+            Ok(peer)
+        }
+
+        let rt = runtime(Limits::default());
+        let key = rt.generate_with(coins(31))?;
+        let encoded = key.public_key()?.to_bytes();
+        let pk = PublicKey::from_bytes(&encoded)?;
+        let mut peer = prepare_recipient(&rt, &pk, Some(Compact))?;
+        assert_eq!(peer.x25519_precomputation(), Some(Compact));
+
+        let (policy, signature) = signed_update(3, 42, "");
+        let update = rt.prepare_policy_update(&policy, &signature)?;
+        let sent = peer.encapsulate(b"app/first")?;
+        let opened = key.decapsulate(&sent.ciphertext, b"app/first")?;
+        assert!(bytes(&opened).as_bytes() == bytes(&sent.secret).as_bytes());
+
+        // Simulate the host's atomic state comparison and commit.
+        let mut stored = rt.trusted_state();
+        let (previous, next) = update.states()?;
+        assert_eq!(stored, previous);
+        stored = next;
+        let successor = update.activate_after_persist()?;
+        assert_eq!(successor.trusted_state(), stored);
+        let ctx = b"app/second";
+        assert!(matches!(peer.encapsulate(ctx), Err(Error::Closed)));
+        assert_eq!(peer.precompute_x25519_with(Compact), Err(Error::Closed));
+        assert_eq!(peer.precompute_x25519_with(Full), Err(Error::Closed));
+
+        // Keep the public bytes fixed to isolate the runtime change.
+        let direct = successor.encapsulate_with(&pk, ctx, coins(73))?;
+        for choice in [None, Some(Compact), Some(Full)] {
+            let rebound = prepare_recipient(&successor, &pk, choice)?;
+            assert_eq!(rebound.x25519_precomputation(), choice);
+            let sent = rebound.encapsulate_with(ctx, coins(73))?;
+            check_pair(&direct, &sent);
+        }
+        Ok(())
+    }
+
+    #[test]
+    fn prepared_peer_checks_public_inputs_and_twists() {
+        let rt = runtime(Limits::default());
+        let key = rt.generate_with(coins(11)).expect("key");
+        let mut pk = key.public_key().expect("key").clone();
+        let original = pk.traditional;
+        pk.traditional = [0; 32];
+        let mut zero = rt.prepare_peer(&pk).expect("pq");
+        assert_eq!(zero.precompute_x25519(), Err(Error::InvalidKeyShare));
+        assert!(matches!(
+            zero.encapsulate_with(b"zero", coins(1)),
+            Err(Error::InvalidKeyShare)
+        ));
+        let mut lifts = 0;
+        let mut twists = 0;
+        for i in 2..=33 {
+            pk.traditional = [0; 32];
+            pk.traditional[0] = i;
+            let mut p = rt.prepare_peer(&pk).expect("pq");
+            if p.precompute_x25519().expect("not small order") {
+                lifts += 1;
+            } else {
+                twists += 1;
+            }
+            let a = rt.encapsulate_with(&pk, b"u", coins(i)).expect("direct");
+            let b = p.encapsulate_with(b"u", coins(i)).expect("peer");
+            check_pair(&a, &b);
+        }
+        assert!(lifts > 0 && twists > 0);
+        pk.traditional = original;
+        pk.traditional[31] |= 128;
+        let mut high = rt.prepare_peer(&pk).expect("pq");
+        assert!(high.precompute_x25519().expect("table"));
+        check_pair(
+            &rt.encapsulate_with(&pk, b"bit", coins(11)).expect("direct"),
+            &high.encapsulate_with(b"bit", coins(11)).expect("peer"),
+        );
+        pk.pq[0] = 1;
+        pk.pq[1] = (pk.pq[1] & 0xf0) | 0x0d;
+        assert!(matches!(rt.prepare_peer(&pk), Err(Error::InvalidKeyShare)));
+    }
+
+    #[test]
+    fn compact_matches_full_and_one_shot_across_table_changes() {
+        use X25519Precomputation::{Compact, Full};
+        let rt = runtime(Limits::default());
+        let key = rt.generate_with(coins(31)).expect("key");
+        let mut pk = key.public_key().expect("peer").clone();
+        for u in 0..=34u8 {
+            pk.traditional = [0; 32];
+            pk.traditional[0] = u;
+            let mut p = rt.prepare_peer(&pk).expect("pq");
+            assert_eq!(p.x25519_precomputation(), None);
+            assert_eq!(
+                p.ml_kem_implementation_id(),
+                q_periapt_backends::ml_kem_active_implementation_id()
+            );
+            if u < 2 {
+                assert_eq!(
+                    p.precompute_x25519_with(Compact),
+                    Err(Error::InvalidKeyShare)
+                );
+                continue;
+            }
+            let installed = p.precompute_x25519_with(Compact).expect("prepare");
+            for mode in [Compact, Full, Compact] {
+                assert_eq!(p.precompute_x25519_with(mode), Ok(installed));
+                assert_eq!(p.x25519_precomputation(), installed.then_some(mode));
+                for seed in [0, 1, 0x77, 0x80, 0x88, 0xff] {
+                    let fill = |out: &mut [u8]| {
+                        out.fill(seed);
+                        Ok(())
+                    };
+                    check_pair(
+                        &rt.encapsulate_with(&pk, b"table", fill).expect("direct"),
+                        &p.encapsulate_with(b"table", fill).expect("prepared"),
+                    );
+                }
+            }
+        }
+        rt.close();
+        assert!(matches!(rt.prepare_peer(&pk), Err(Error::Closed)));
+    }
+
+    #[test]
+    fn compact_release_roundtrip_identifies_bound_provider() {
+        let rt = runtime(Limits::default());
+        let key = rt.generate_key().expect("key");
+        let pk = key.public_key().expect("public");
+        let mut peer = rt.prepare_peer(pk).expect("peer");
+        let provider = peer.ml_kem_implementation_id();
+        assert_eq!(
+            provider,
+            q_periapt_backends::ml_kem_active_implementation_id()
+        );
+        assert_eq!(peer.x25519_precomputation(), None);
+        use X25519Precomputation::{Compact, Full};
+        for mode in [Compact, Full, Compact] {
+            assert!(peer.precompute_x25519_with(mode).expect("install"));
+            assert_eq!(peer.x25519_precomputation(), Some(mode));
+            for i in 0..16u8 {
+                let context = [0x46, i];
+                let encapsulated = peer.encapsulate(&context).expect("encapsulate");
+                let plain = key
+                    .decapsulate(&encapsulated.ciphertext, &context)
+                    .expect("decapsulate");
+                assert!(bytes(&encapsulated.secret).as_bytes() == bytes(&plain).as_bytes());
+            }
+            assert_eq!(peer.ml_kem_implementation_id(), provider);
+        }
+        println!("QP_BOUND,{provider},Compact-Full-Compact,48");
+    }
+
+    #[test]
+    fn shared_prepared_peer_is_read_only_across_threads() {
+        let rt = runtime(Limits::default());
+        let key = rt.generate_with(coins(31)).expect("key");
+        let pk = key.public_key().expect("pk");
+        let mut peer = rt.prepare_peer(pk).expect("prepared");
+        assert!(peer.precompute_x25519().expect("table"));
+        let p = &peer;
+        std::thread::scope(|scope| {
+            for i in 0..4u8 {
+                let r = &rt;
+                scope.spawn(move || {
+                    for j in 0..16u8 {
+                        let m = 16 * i + j;
+                        check_pair(
+                            &r.encapsulate_with(pk, b"share", coins(m)).expect("direct"),
+                            &p.encapsulate_with(b"share", coins(m)).expect("prepared"),
+                        );
+                    }
+                });
+            }
+        });
+    }
+}
+
+#[cfg(all(feature = "prepared-peer", qperiapt_performance_evidence))]
+#[test]
+fn prepared_peer_measurements() {
+    use std::{hint::black_box, time::Instant};
+    let rt = runtime(Limits::default());
+    let key = rt.generate_with(coins(113)).expect("key");
+    let pk = key.public_key().expect("peer");
+    let basic = rt.prepare_peer(pk).expect("prepare");
+    let mut table = rt.prepare_peer(pk).expect("prepare");
+    let (choice, tbytes) = match std::env::var("QP_TABLE").as_deref() {
+        Ok("compact") => (
+            X25519Precomputation::Compact,
+            std::mem::size_of::<prepared::CompactRows>(),
+        ),
+        Ok("full") | Err(std::env::VarError::NotPresent) => (
+            X25519Precomputation::Full,
+            std::mem::size_of::<curve25519_dalek::edwards::EdwardsBasepointTable>(),
+        ),
+        _ => unreachable!("unknown X25519 benchmark table"),
+    };
+    assert!(table.precompute_x25519_with(choice).expect("table"));
+    assert_eq!(table.x25519_precomputation(), Some(choice));
+    println!("QP_TABLE,{choice:?}");
+    let seed = std::env::var("QP_PUBLIC_ORDER")
+        .unwrap_or_else(|_| "203040".into())
+        .parse::<u64>()
+        .expect("seed");
+    let mut order = seed;
+    let mut counter = 0u64;
+    println!(
+        "QP_SIZES,{},{}",
+        std::mem::size_of::<q_periapt_backends::prepared_peer::PreparedPublicKey768>(),
+        tbytes
+    );
+    assert_eq!(
+        table.ml_kem_implementation_id(),
+        q_periapt_backends::ml_kem_active_implementation_id()
+    );
+    println!("QP_BACKEND,{}", table.ml_kem_implementation_id());
+    for (label, n, a, b) in [
+        ("pq", 64, 0, 1),
+        ("digest", 64, 1, 2),
+        ("x25519", 64, 2, 3),
+        ("warm", 64, 0, 3),
+        ("two", 2, 0, 4),
+        ("short", 8, 0, 5),
+        ("medium", 32, 0, 5),
+        ("long", 128, 0, 5),
+        ("extended", 512, 0, 5),
+    ] {
+        let mut sides = [false; 32];
+        for flag in sides.iter_mut().take(16) {
+            *flag = true;
+        }
+        for idx in (1..32).rev() {
+            order ^= order << 13;
+            order ^= order >> 7;
+            order ^= order << 17;
+            sides.swap(idx, (order as usize) % (idx + 1));
+        }
+        for (block, first) in sides.into_iter().enumerate() {
+            let mut buffers = Vec::with_capacity(n);
+            for _ in 0..n {
+                counter += 1;
+                let mut hash = sha2::Sha512::new();
+                hash.update(b"public-sdk-peer-030");
+                hash.update(seed.to_be_bytes());
+                hash.update(counter.to_be_bytes());
+                buffers.push(<[u8; 64]>::from(hash.finalize()));
+            }
+            let timed = |mode| {
+                let mut outputs = Vec::with_capacity(n);
+                let start = Instant::now();
+                let scoped = if mode >= 4 {
+                    let mut obj = rt.prepare_peer(black_box(pk)).expect("key");
+                    if mode == 5 {
+                        assert!(obj.precompute_x25519_with(choice).expect("table"));
+                    }
+                    Some(obj)
+                } else {
+                    None
+                };
+                for data in &buffers {
+                    let mut remain = black_box(data.as_slice());
+                    let fill = |out: &mut [u8]| {
+                        let (item, rest) = remain.split_at(out.len());
+                        out.copy_from_slice(item);
+                        remain = rest;
+                        Ok(())
+                    };
+                    let context = black_box(b"app/encapsulation/v1");
+                    let result = match mode {
+                        0 => rt.encapsulate_with(black_box(pk), context, fill),
+                        1 => black_box(&basic).rust_hash(context, fill),
+                        2 => black_box(&basic).encapsulate_with(context, fill),
+                        3 => black_box(&table).encapsulate_with(context, fill),
+                        _ => black_box(scoped.as_ref().expect("scoped"))
+                            .encapsulate_with(context, fill),
+                    }
+                    .expect("operation");
+                    assert!(remain.is_empty());
+                    outputs.push(black_box(result));
+                }
+                drop(scoped);
+                (start.elapsed().as_nanos(), outputs)
+            };
+            let (left, right) = if first {
+                let y = timed(b);
+                (timed(a), y)
+            } else {
+                (timed(a), timed(b))
+            };
+            for (x, y) in left.1.iter().zip(&right.1) {
+                assert!(x.ciphertext.to_bytes() == y.ciphertext.to_bytes());
+                assert!(bytes(&x.secret).as_bytes() == bytes(&y.secret).as_bytes());
+            }
+            println!(
+                "QP_ROW,{seed},{label},{n},{block},{first},{},{}",
+                left.0, right.0
+            );
+        }
+    }
+}

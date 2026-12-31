@@ -1,0 +1,10 @@
+exit_code=2
+stdout:
+
+stderr:
+gpg: keybox '/tmp/qperiapt-gpg-diagnostic-1p9sr32e/gnupg/pubring.kbx' created
+gpg: error running '/usr/bin/gpg-agent': exit status 2
+gpg: failed to start gpg-agent '/usr/bin/gpg-agent': General error
+gpg: can't connect to the gpg-agent: General error
+gpg: agent_genkey failed: No agent running
+gpg: key generation failed: No agent running

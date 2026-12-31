@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/workspace/scratch/b667f0d3d636/toolchains/rust-1.98.1/bin/rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "--target",
+    "x86_64-pc-windows-gnu",
+    "--emit=metadata",
+    "-D",
+    "warnings",
+    "/workspace/scratch/b667f0d3d636/taint-validation/read_completed_log_windows.rs",
+    "-o",
+    "/workspace/scratch/b667f0d3d636/taint-validation/read_completed_log_windows.rmeta"
+  ],
+  "returncode": 0,
+  "helper_sha256": "856b001d99015315a6b5ccf84fd13593587ad16ad2d95a9a42e4f8f7400a17d7",
+  "scope": "Windows std-only metadata typecheck of the exact reader helper body with public visibility in this probe, not a native Windows run or full dependency check."
+}
