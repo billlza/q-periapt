@@ -465,11 +465,21 @@ impl Runtime {
         peer: &PublicKey,
         application_context: &[u8],
     ) -> Result<Encapsulation, Error> {
-        self.encapsulate_with(peer, application_context, |out| {
+        self.encapsulate_from_entropy(peer, application_context, |out| {
             getrandom::fill(out).map_err(|_| Error::Entropy)
         })
     }
 
+    fn encapsulate_from_entropy(
+        &self,
+        peer: &PublicKey,
+        context: &[u8],
+        fill: impl FnOnce(&mut [u8]) -> Result<(), Error>,
+    ) -> Result<Encapsulation, Error> {
+        self.encapsulate_using_fill::<_, _, DirectHash>(peer, context, fill, &MlKem768, &X25519)
+    }
+
+    #[cfg(any(test, feature = "sealed-operations"))]
     fn encapsulate_with(
         &self,
         peer: &PublicKey,
@@ -479,6 +489,7 @@ impl Runtime {
         self.encapsulate_using::<_, _, DirectHash>(peer, context, rng, &MlKem768, &X25519)
     }
 
+    #[cfg(any(test, feature = "sealed-operations"))]
     fn encapsulate_using<
         P: q_periapt_core::Kem,
         T: q_periapt_core::Kem,
@@ -491,18 +502,47 @@ impl Runtime {
         pq: &P,
         traditional: &T,
     ) -> Result<Encapsulation, Error> {
+        self.encapsulate_using_fill::<_, _, H>(
+            peer,
+            context,
+            |out| {
+                // Replay and fault injection retain two independent requests.
+                let (coins, scalar) = out.split_at_mut(32);
+                rng(coins)?;
+                rng(scalar)
+            },
+            pq,
+            traditional,
+        )
+    }
+
+    fn encapsulate_using_fill<
+        P: q_periapt_core::Kem,
+        T: q_periapt_core::Kem,
+        H: q_periapt_core::Xof256,
+    >(
+        &self,
+        peer: &PublicKey,
+        context: &[u8],
+        fill: impl FnOnce(&mut [u8]) -> Result<(), Error>,
+        pq: &P,
+        traditional: &T,
+    ) -> Result<Encapsulation, Error> {
         let _operation = self.state.begin()?;
         check_context(context)?;
-        let mut coins = ZeroizingBytes::<32>::zeroed();
-        let mut scalar = ZeroizingBytes::<32>::zeroed();
-        rng(coins.as_mut_bytes())?;
-        rng(scalar.as_mut_bytes())?;
+        let Configuration::Enabled(decision) = self.state.configuration else {
+            return Err(Error::PolicyDenied);
+        };
+        let mut entropy = ZeroizingBytes::<64>::zeroed();
+        fill(entropy.as_mut_bytes())?;
+        let (coins, rest) = entropy
+            .as_bytes()
+            .split_first_chunk::<32>()
+            .ok_or(Error::Backend)?;
+        let scalar = rest.first_chunk::<32>().ok_or(Error::Backend)?;
         let mut ciphertext = Ciphertext {
             pq: [0; ML_KEM_768_CT_LEN],
             traditional: [0; 32],
-        };
-        let Configuration::Enabled(decision) = self.state.configuration else {
-            return Err(Error::PolicyDenied);
         };
         let secret = HybridKem::<P, T, H>::new_policy_bound(
             pq,
@@ -515,8 +555,8 @@ impl Runtime {
             &peer.pq,
             &peer.traditional,
             context,
-            coins.as_bytes(),
-            scalar.as_bytes(),
+            coins,
+            scalar,
             &mut ciphertext.pq,
             &mut ciphertext.traditional,
         )?;
@@ -1041,11 +1081,26 @@ mod prepared {
         /// Encapsulate under the bound runtime with fresh platform randomness.
         /// Each call independently checks admission, quotas and context length.
         pub fn encapsulate(&self, application_context: &[u8]) -> Result<Encapsulation, Error> {
-            self.encapsulate_with(application_context, |out| {
+            self.encapsulate_from_entropy(application_context, |out| {
                 getrandom::fill(out).map_err(|_| Error::Entropy)
             })
         }
 
+        pub(super) fn encapsulate_from_entropy(
+            &self,
+            context: &[u8],
+            fill: impl FnOnce(&mut [u8]) -> Result<(), Error>,
+        ) -> Result<Encapsulation, Error> {
+            self.runtime.encapsulate_using_fill::<_, _, Digest256>(
+                self.peer,
+                context,
+                fill,
+                &self.pq,
+                &self.traditional,
+            )
+        }
+
+        #[cfg(test)]
         pub(super) fn encapsulate_with(
             &self,
             context: &[u8],
