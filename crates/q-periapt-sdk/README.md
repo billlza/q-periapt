@@ -184,6 +184,28 @@ to an existing peer, compare its setup cost with the time saved over the
 remaining calls. Warm timings alone omit setup. Keep the protocol's key
 lifetime unchanged.
 
+### Plan a finite batch on the experimental split profile
+
+With both `linux-x86_64-split` and `prepared-peer`, call
+`runtime.batch_sender(peer, expected_uses)?` for one fixed recipient.
+A zero count returns `Error::InvalidLength`. One send uses Direct.
+Two sends share ML-KEM preparation and retain ordinary X25519.
+At three or more, setup requests Compact. Handle `None` explicitly when
+the table cannot be installed. On `Some(sender)`, inspect
+`sender.uses_prepared_peer()` and `sender.uses_compact()` to identify
+the route. Call `sender.encapsulate(context)?` for
+each message. Drop the sender after the batch. Every call still checks
+runtime admission and draws fresh randomness. The count is a hint and
+never extends the protocol's permitted key lifetime.
+
+[Run 52183444885](https://github.com/billlza/q-periapt/actions/runs/52183444885)
+found consistent Compact savings starting at three sends on Xeon 8573C
+and EPYC 9V74. In [run 52192251618](https://github.com/billlza/q-periapt/actions/runs/52192251618),
+two sends with Compact were slower than Direct on Xeon 8573C and faster
+on EPYC 9V45. ML-KEM-only preparation beat Direct on both with both C
+compilers. Check the crossover on your own hardware. The existing Direct
+and explicit table APIs are unchanged.
+
 ### Check your build
 
 Run the SDK tests from the checkout root.
@@ -200,11 +222,42 @@ used a different Compact kernel. The
 cover the selected scalar kernel in instrumented Linux release builds.
 Hardware timing depends on the target.
 
-On Linux x86-64, enabling `prepared-peer` also selects the incremental
-peer SHA3-256 implementation for direct encapsulation. Decapsulation
-continues to use RustCrypto SHA3-256. With both `prepared-peer` and
-`portable-one-shot` on x86-64 Linux GNU, the portable build checks BMI1
-at runtime before using a separately compiled scalar Keccak permutation.
-This specialization requires no AVX or BMI2. Enabling the AVX dispatch
-features keeps their existing build selection. The transcript, policy
-binding, wire format and public API are unchanged.
+On x86-64 Linux GNU without the AVX dispatch features, `portable-one-shot`
+selects the bridge's incremental SHA3-256 for both direct encapsulation and
+decapsulation. The bridge checks BMI1 at runtime. The SDK does not require a
+recipient cache or the `prepared-peer` feature to use this path.
+
+The experimental `linux-x86_64-split` profile on x86-64 Linux GNU pairs this
+sender and digest with the existing AVX2 key generation and decapsulation
+when the runtime admits AVX2. ML-KEM-768 prepared keys, if requested, use
+the same portable public expansion and encryption as the one-shot sender.
+That implementation can use AVX-512VL for public work on capable CPUs.
+On machines without the native tier, the runtime reports portable one-shot.
+The AVX-512 dispatch feature takes precedence over split. Combining the old
+AVX2 and one-shot flags without the split flag retains the old behavior.
+
+On Linux x86-64, `prepared-peer` alone selects the incremental digest for
+direct encapsulation. Other decapsulation configurations retain RustCrypto
+SHA3-256. The default build, transcript fields, policy binding, entropy source,
+wire encoding and key lifetime stay unchanged.
+
+### Optional Linux x86-64 GNU deployment profile
+
+For a dedicated Linux GNU x86-64 application, measure the following combination
+against your usual release build. In a multi-target application, put the
+additional feature requests under the GNU target only.
+
+```toml
+[target.x86_64-unknown-linux-gnu.dependencies]
+q-periapt-sdk = { path = "crates/q-periapt-sdk", features = ["linux-x86_64-split", "aws-lc-policy", "aws-lc-x25519"] }
+```
+
+Adjust the path relative to the application manifest. These features require
+this development source. The published 0.2.1 package predates them. The policy
+verifier checks every signature. Ordinary X25519 operations use aws-lc-rs.
+This combination adds a native dependency. For a smaller executable, compare
+`AWS_LC_SYS_SMALL=1 cargo build --locked --release` to the same application
+with `AWS_LC_SYS_SMALL=0`. Apply this setting in the application build.
+It affects other users of the same aws-lc-sys library in that build, so also
+measure any unrelated TLS or bulk encryption workloads before adopting it.
+The SDK does not set this variable or enable these features by default.

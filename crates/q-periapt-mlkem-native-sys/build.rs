@@ -419,7 +419,13 @@ fn main() -> Result<(), Box<dyn Error>> {
             target.as_str(),
             "x86_64-unknown-linux-gnu" | "aarch64-unknown-linux-musl"
         );
-    let peer_bmi = portable_one_shot && target == "x86_64-unknown-linux-gnu";
+    // The split profile must be requested explicitly. Ordinary feature
+    // unification and the chained AVX-512 tier keep their existing selection.
+    let split = cfg!(feature = "linux-x86_64-split")
+        && !cfg!(feature = "linux-x86_64-avx512")
+        && target == "x86_64-unknown-linux-gnu";
+    println!("cargo:rustc-check-cfg=cfg(qpn_mlkem_x86_split)");
+    let peer_bmi = (portable_one_shot || split) && target == "x86_64-unknown-linux-gnu";
     #[cfg(feature = "prepared-peer")]
     {
         println!("cargo:rerun-if-changed=src/prepared_peer.h");
@@ -434,12 +440,16 @@ fn main() -> Result<(), Box<dyn Error>> {
         if scu.matches(marker).count() != 1 {
             return Err("unexpected mlkem-native SCU layout".into());
         }
-        let peer_config = if peer_bmi {
+        let peer_config = if split {
+            "#if defined(QPN_MLKEM_BUILD_PORTABLE)\n#define QPN_MLKEM_PEER_BMI 1\n#endif\n"
+        } else if peer_bmi {
             "#define QPN_MLKEM_PEER_BMI 1\n"
         } else {
             ""
         };
-        let extra = if arm_one_shot {
+        let extra = if split {
+            "#if defined(QPN_MLKEM_BUILD_PORTABLE)\n#include \"portable_one_shot.h\"\n#endif\n"
+        } else if arm_one_shot {
             "#include \"aarch64_one_shot.h\"\n"
         } else if portable_one_shot {
             "#include \"portable_one_shot.h\"\n"
@@ -458,12 +468,20 @@ fn main() -> Result<(), Box<dyn Error>> {
                 arm_one_shot,
                 portable_one_shot,
                 peer_bmi,
+                split,
                 Some(directory),
             )
         })
     }
     #[cfg(not(feature = "prepared-peer"))]
-    compile(&target, arm_one_shot, portable_one_shot, peer_bmi, None)
+    compile(
+        &target,
+        arm_one_shot,
+        portable_one_shot,
+        peer_bmi,
+        split,
+        None,
+    )
 }
 
 // Cargo may reuse OUT_DIR across builds. Only expose this invocation's
@@ -509,6 +527,7 @@ fn compile(
     arm_one_shot: bool,
     portable_one_shot: bool,
     peer_bmi: bool,
+    split: bool,
     prepared: Option<&Path>,
 ) -> Result<(), Box<dyn Error>> {
     println!("cargo:rerun-if-changed={NATIVE_C_WRAPPER}");
@@ -564,6 +583,12 @@ fn compile(
             return Err("one-shot candidate requires the portable C provider".into());
         }
         "mlkem-native-2.1.0/portable-c+qp-768-one-shot"
+    } else if split {
+        if implementation != build_support::MlKemImplementation::X86_64Dispatch {
+            return Err("split mode requires the x86 dispatcher".into());
+        }
+        println!("cargo:rustc-cfg=qpn_mlkem_x86_split");
+        "mlkem-native-2.1.0/x86_64-avx2+qp-768-one-shot-dispatch"
     } else if chained {
         "mlkem-native-2.1.0/x86_64-chained+avx2+portable-dispatch"
     } else {

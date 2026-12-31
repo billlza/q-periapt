@@ -1,0 +1,96 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+//! Signed-policy verification and SDK operation cost. No key material is logged.
+#![forbid(unsafe_code)]
+use q_periapt_backends::{ml_kem_active_implementation_id, MlDsa65, ML_DSA_65_SIG_LEN};
+use q_periapt_policy::policy_signature_message;
+use q_periapt_sdk::{Ciphertext, HybridKey, Limits, PublicKey, Runtime};
+use q_periapt_sig::{Signer, Verifier};
+use std::{hint::black_box, time::Instant};
+
+const CTX: &[u8] = b"q-periapt-sdk-version-comparison";
+const POLICY: &[u8] = b"schema_version = 1\npolicy_version = 2\nmin_nist_level = 3\ndefault_profile = \"ContextBound\"\nallowed_kems = [\"ML-KEM-768\", \"X25519\"]\nallowed_sigs = [\"ML-DSA-65\"]\ndeprecated = []\n";
+
+// One fixed policy is signed outside the timed operations.
+fn signed_fixture() -> (Vec<u8>, Vec<u8>) {
+    let (sk, vk) = MlDsa65::generate([42; 32]);
+    let mut signature = vec![0; ML_DSA_65_SIG_LEN];
+    MlDsa65
+        .sign(&sk, &policy_signature_message(POLICY), &[0; 32], &mut signature)
+        .expect("fixture signature");
+    (signature, vk.to_vec())
+}
+
+fn round_trip(rt: &Runtime, key: &HybridKey) {
+    let pk = black_box(key.public_key().expect("public").to_bytes());
+    let peer = PublicKey::from_bytes(&pk).expect("decode key");
+    let result = rt.encapsulate(&peer, CTX).expect("encapsulate");
+    let wire = black_box(result.ciphertext.to_bytes());
+    let ct = Ciphertext::from_bytes(&wire).expect("decode ciphertext");
+    let opened = key.decapsulate(&ct, CTX).expect("decapsulate");
+    let left = result.secret.export_for_protocol().expect("sender export");
+    let right = opened.export_for_protocol().expect("recipient export");
+    assert!(left.as_bytes() == right.as_bytes(), "round trip");
+}
+
+fn measure(name: &str, repeats: usize, uses: usize, mut run: impl FnMut()) {
+    run();
+    let start = Instant::now();
+    for _ in 0..repeats {
+        run();
+    }
+    let elapsed = start.elapsed().as_nanos();
+    println!("{name},{repeats},{uses},{elapsed}");
+}
+
+fn main() {
+    let (signature, root) = signed_fixture();
+    let runtime = || {
+        Runtime::from_signed_policy(POLICY, &signature, &root, None, Limits::default())
+            .expect("verify policy")
+    };
+    let rt = runtime();
+    let key = rt.generate_key().expect("recipient");
+    let pk = key.public_key().expect("public");
+    println!("provider,{}", ml_kem_active_implementation_id());
+    round_trip(&rt, &key);
+    let mut pool = Vec::with_capacity(32);
+    for _ in 0..32 {
+        let result = rt.encapsulate(pk, CTX).expect("direct input");
+        let opened = key.decapsulate(&result.ciphertext, CTX).expect("input check");
+        assert!(result.secret.export_for_protocol().expect("sender").as_bytes()
+            == opened.export_for_protocol().expect("receiver").as_bytes());
+        pool.push(result.ciphertext);
+    }
+
+    let message = policy_signature_message(POLICY);
+    println!("route,PROFILE_NAME");
+    measure("verify", 24, 1, || {
+        q_periapt_backends::POLICY_VERIFIER
+            .verify(black_box(&root), &message, black_box(&signature))
+            .expect("verify");
+    });
+    measure("runtime", 24, 1, || drop(black_box(runtime())));
+    // This isolated public-key microbenchmark uses a public fixture.
+    // All hybrid key generation and all sends below take fresh OS randomness.
+    measure("x25519_public", 128, 1, || {
+        black_box(q_periapt_backends::X_BACKEND::public_key(black_box(&[73; 32]))X_RESULT);
+    });
+    measure("keygen", 64, 1, || {
+        drop(black_box(rt.generate_key().expect("keygen")));
+    });
+    measure("encap", 64, 1, || {
+        drop(black_box(rt.encapsulate(pk, CTX).expect("encapsulation")));
+    });
+    let mut index = 0;
+    measure("decap", 64, 1, || {
+        let ct = &pool[index % pool.len()];
+        index += 1;
+        drop(black_box(key.decapsulate(ct, CTX).expect("decapsulation")));
+    });
+    measure("reuse", 32, 1, || round_trip(&rt, &key));
+    measure("fresh", 16, 1, || {
+        let fresh = runtime();
+        let owner = fresh.generate_key().expect("fresh key");
+        round_trip(&fresh, &owner);
+    });
+}

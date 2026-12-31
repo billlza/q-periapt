@@ -200,6 +200,13 @@ fn acvp_ml_dsa_65_conformance() {
             accepted, t.test_passed,
             "ACVP ML-DSA sigVer verdict mismatch"
         );
+        #[cfg(feature = "aws-lc-policy")]
+        assert_eq!(
+            crate::AwsLcPolicyVerifier
+                .verify(&hex(&t.pk), &hex(&t.message), &hex(&t.signature))
+                .is_ok(),
+            t.test_passed
+        );
     }
 }
 

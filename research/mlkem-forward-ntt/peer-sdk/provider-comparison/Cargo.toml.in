@@ -8,11 +8,18 @@ edition="2021"
 publish=false
 
 [lints.rust]
-unexpected_cfgs = {level="warn", check-cfg=["cfg(qperiapt_performance_evidence)"]}
+# This isolated comparison compiles SDK sources without either AWS-LC path.
+unexpected_cfgs = {level="warn", check-cfg=[
+    "cfg(qperiapt_performance_evidence)",
+    'cfg(feature, values("aws-lc-policy", "aws-lc-x25519"))',
+]}
 
 [features]
+portable-one-shot = ["q-periapt-backends/portable-one-shot"]
+aarch64-one-shot = ["q-periapt-backends/aarch64-one-shot"]
 prepared-peer = ["q-periapt-backends/prepared-peer", "dep:curve25519-dalek", "dep:subtle"]
 linux-x86_64-avx2 = ["q-periapt-backends/linux-x86_64-avx2"]
+linux-x86_64-split = ["linux-x86_64-avx2", "portable-one-shot", "q-periapt-backends/linux-x86_64-split"]
 linux-x86_64-avx512 = ["q-periapt-backends/linux-x86_64-avx512"]
 sealed-operations = ["dep:chacha20poly1305"]
 

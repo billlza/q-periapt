@@ -26,10 +26,17 @@ pub mod expert;
 mod policy_update;
 pub use policy_update::{OwnedPolicyUpdate, PolicyOwner, PolicyUpdate};
 
+#[cfg(feature = "aws-lc-policy")]
+use q_periapt_backends::AwsLcPolicyVerifier as PolicyVerifier;
+#[cfg(feature = "aws-lc-x25519")]
+use q_periapt_backends::AwsLcX25519 as X25519;
+#[cfg(not(feature = "aws-lc-policy"))]
+use q_periapt_backends::MlDsa65 as PolicyVerifier;
+#[cfg(not(feature = "aws-lc-x25519"))]
+use q_periapt_backends::X25519;
 use q_periapt_backends::{
-    MlDsa65, MlKem768, PreparedMlKem768Key, StreamingSha3_256Xof, DEFAULT_SUITE_ID,
-    ML_DSA_65_SIG_LEN, ML_DSA_65_VK_LEN, ML_KEM_768_CT_LEN, ML_KEM_768_KEYGEN_SEED_LEN,
-    ML_KEM_768_PK_LEN, X25519,
+    MlKem768, PreparedMlKem768Key, DEFAULT_SUITE_ID, ML_DSA_65_SIG_LEN, ML_DSA_65_VK_LEN,
+    ML_KEM_768_CT_LEN, ML_KEM_768_KEYGEN_SEED_LEN, ML_KEM_768_PK_LEN,
 };
 use q_periapt_core::{Profile, Secret, ZeroizingBytes, MAX_APPLICATION_CONTEXT_BYTES};
 use q_periapt_kem::{HybridKem, PqCiphertext, TradCiphertext, TradPublicKey, TradSecretKey};
@@ -46,12 +53,67 @@ use std::{
     },
 };
 
-// Reuse the prepared provider's incremental SHA3-256 when it is
-// already linked. Decapsulation stays on the independent Rust hash.
+// The one-shot bridge already links the incremental permutation. Share the
+// adapter without requiring recipient tables or changing the default build.
+#[cfg(any(
+    feature = "prepared-peer",
+    all(
+        feature = "portable-one-shot",
+        target_arch = "x86_64",
+        target_os = "linux",
+        target_env = "gnu",
+        target_vendor = "unknown",
+        target_pointer_width = "64",
+        any(not(feature = "linux-x86_64-avx2"), feature = "linux-x86_64-split"),
+        not(feature = "linux-x86_64-avx512")
+    )
+))]
+mod transcript {
+    use q_periapt_backends::prepared_peer::PeerSha3;
+    use q_periapt_core::Xof256;
+
+    #[derive(Default)]
+    pub(super) struct Digest256(PeerSha3);
+    impl Xof256 for Digest256 {
+        fn new() -> Self {
+            Self::default()
+        }
+        fn absorb(&mut self, data: &[u8]) {
+            self.0.update(data);
+        }
+        fn squeeze32(self) -> [u8; 32] {
+            self.0.finalize()
+        }
+    }
+}
+
+#[cfg(all(
+    feature = "portable-one-shot",
+    target_arch = "x86_64",
+    target_os = "linux",
+    target_env = "gnu",
+    target_vendor = "unknown",
+    target_pointer_width = "64",
+    any(not(feature = "linux-x86_64-avx2"), feature = "linux-x86_64-split"),
+    not(feature = "linux-x86_64-avx512")
+))]
+type OneShotHash = transcript::Digest256;
+#[cfg(not(all(
+    feature = "portable-one-shot",
+    target_arch = "x86_64",
+    target_os = "linux",
+    target_env = "gnu",
+    target_vendor = "unknown",
+    target_pointer_width = "64",
+    any(not(feature = "linux-x86_64-avx2"), feature = "linux-x86_64-split"),
+    not(feature = "linux-x86_64-avx512")
+)))]
+type OneShotHash = q_periapt_backends::StreamingSha3_256Xof;
+
 #[cfg(all(feature = "prepared-peer", target_arch = "x86_64", target_os = "linux"))]
 type DirectHash = prepared::Digest256;
 #[cfg(not(all(feature = "prepared-peer", target_arch = "x86_64", target_os = "linux")))]
-type DirectHash = StreamingSha3_256Xof;
+type DirectHash = OneShotHash;
 
 /// Canonical public-key encoding: ML-KEM-768 public key followed by X25519.
 pub const PUBLIC_KEY_LEN: usize = ML_KEM_768_PK_LEN + 32;
@@ -210,7 +272,7 @@ impl State {
         }
         Ok(lease)
     }
-    fn kem(&self) -> Result<HybridKem<'_, MlKem768, X25519, StreamingSha3_256Xof>, Error> {
+    fn kem(&self) -> Result<HybridKem<'_, MlKem768, X25519, OneShotHash>, Error> {
         let Configuration::Enabled(decision) = self.configuration else {
             return Err(Error::PolicyDenied);
         };
@@ -223,6 +285,16 @@ impl State {
         )
         .map_err(Into::into)
     }
+}
+
+#[cfg(not(feature = "aws-lc-x25519"))]
+fn x25519_public(scalar: &[u8; 32]) -> Result<[u8; 32], q_periapt_core::Error> {
+    Ok(X25519::public_key(scalar))
+}
+
+#[cfg(feature = "aws-lc-x25519")]
+fn x25519_public(scalar: &[u8; 32]) -> Result<[u8; 32], q_periapt_core::Error> {
+    X25519::public_key(scalar)
 }
 
 /// Immutable verified configuration and resource/lifecycle owner.
@@ -273,9 +345,14 @@ impl Runtime {
         {
             return Err(Error::InvalidLimits);
         }
-        let policy =
-            Policy::load_signed_monotonic(&MlDsa65, trust_root, toml, signature, last_trusted)
-                .map_err(|_| Error::PolicyDenied)?;
+        let policy = Policy::load_signed_monotonic(
+            &PolicyVerifier,
+            trust_root,
+            toml,
+            signature,
+            last_trusted,
+        )
+        .map_err(|_| Error::PolicyDenied)?;
         let configuration = match policy.resolve_suite(&[HybridSuite::MlKem768X25519]) {
             Ok(decision) if decision.resolved().profile() == Profile::ContextBound => {
                 Configuration::Enabled(decision)
@@ -356,7 +433,7 @@ impl Runtime {
         let pq = MlKem768::prepare(seed.as_bytes())?;
         let public = PublicKey {
             pq: *pq.encapsulation_key(),
-            traditional: X25519::public_key(traditional.as_bytes()),
+            traditional: x25519_public(traditional.as_bytes())?,
         };
         Ok(HybridKey {
             material: Some(KeyMaterial {
@@ -618,14 +695,18 @@ mod tests;
 #[cfg(feature = "prepared-peer")]
 pub use prepared::{PreparedPeer, X25519Precomputation};
 
+#[cfg(all(feature = "prepared-peer", feature = "linux-x86_64-split"))]
+pub use prepared::BatchSender;
+
 #[cfg(feature = "prepared-peer")]
 mod prepared {
+    pub(super) use super::transcript::Digest256;
     use super::*;
     use curve25519_dalek::{
         edwards::EdwardsBasepointTable, montgomery::MontgomeryPoint, traits::BasepointTable,
     };
-    use q_periapt_backends::prepared_peer::{NativeError, PeerSha3, PreparedPublicKey768};
-    use q_periapt_core::{Error as CoreError, Kem, Xof256};
+    use q_periapt_backends::prepared_peer::{NativeError, PreparedPublicKey768};
+    use q_periapt_core::{Error as CoreError, Kem};
     use zeroize::Zeroizing;
 
     fn native_error(status: NativeError) -> CoreError {
@@ -734,26 +815,12 @@ mod prepared {
             if *shared == MontgomeryPoint::default() {
                 return Err(CoreError::InvalidKeyShare);
             }
-            ct.copy_from_slice(&X25519::public_key(scalar));
+            ct.copy_from_slice(&x25519_public(scalar)?);
             ss.copy_from_slice(shared.as_bytes());
             Ok(())
         }
         fn decapsulate(&self, sk: &[u8], ct: &[u8], ss: &mut [u8]) -> Result<(), CoreError> {
             X25519.decapsulate(sk, ct, ss)
-        }
-    }
-
-    #[derive(Default)]
-    pub(super) struct Digest256(PeerSha3);
-    impl Xof256 for Digest256 {
-        fn new() -> Self {
-            Self::default()
-        }
-        fn absorb(&mut self, data: &[u8]) {
-            self.0.update(data);
-        }
-        fn squeeze32(self) -> [u8; 32] {
-            self.0.finalize()
         }
     }
 
@@ -834,6 +901,74 @@ mod prepared {
                     table: None,
                 },
             })
+        }
+    }
+
+    #[cfg(feature = "linux-x86_64-split")]
+    enum Route<'a> {
+        Direct(&'a Runtime, &'a PublicKey),
+        Prepared(PreparedPeer<'a>),
+    }
+
+    /// An opt-in sending plan for one immutable, reusable recipient.
+    /// It holds no quota lease, application context, entropy or shared secret.
+    #[cfg(feature = "linux-x86_64-split")]
+    pub struct BatchSender<'a>(Route<'a>);
+
+    #[cfg(feature = "linux-x86_64-split")]
+    impl Runtime {
+        /// Plan a nonempty batch for a protocol that permits recipient reuse.
+        /// The count is a public performance hint, never an authorization limit.
+        /// A single send uses Direct and checks the peer at send time.
+        /// Two sends share ML-KEM preparation with ordinary X25519.
+        /// Three or more request Compact up front. As with precomputation,
+        /// a peer without an Edwards lift returns `Ok(None)` in this case.
+        /// No message is sent and no alternative route is selected on failure.
+        pub fn batch_sender<'a>(
+            &'a self,
+            peer: &'a PublicKey,
+            expected_uses: usize,
+        ) -> Result<Option<BatchSender<'a>>, Error> {
+            match expected_uses {
+                0 => Err(Error::InvalidLength),
+                1 => {
+                    let _operation = self.state.begin()?;
+                    Ok(Some(BatchSender(Route::Direct(self, peer))))
+                }
+                _ => {
+                    let mut prepared = self.prepare_peer(peer)?;
+                    if expected_uses >= 3
+                        && !prepared.precompute_x25519_with(X25519Precomputation::Compact)?
+                    {
+                        return Ok(None);
+                    }
+                    Ok(Some(BatchSender(Route::Prepared(prepared))))
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "linux-x86_64-split")]
+    impl BatchSender<'_> {
+        /// Whether this plan shares ML-KEM preparation across sends.
+        pub fn uses_prepared_peer(&self) -> bool {
+            matches!(&self.0, Route::Prepared(_))
+        }
+
+        /// Whether this plan installed a Compact table for the bound peer.
+        pub fn uses_compact(&self) -> bool {
+            match &self.0 {
+                Route::Direct(..) => false,
+                Route::Prepared(peer) => peer.x25519_precomputation().is_some(),
+            }
+        }
+
+        /// Send once with fresh platform randomness and normal SDK admission.
+        pub fn encapsulate(&self, context: &[u8]) -> Result<Encapsulation, Error> {
+            match &self.0 {
+                Route::Direct(rt, peer) => rt.encapsulate(peer, context),
+                Route::Prepared(peer) => peer.encapsulate(context),
+            }
         }
     }
 
@@ -918,7 +1053,7 @@ mod prepared {
             rng: impl FnMut(&mut [u8]) -> Result<(), Error>,
         ) -> Result<Encapsulation, Error> {
             self.runtime
-                .encapsulate_using::<_, _, StreamingSha3_256Xof>(
+                .encapsulate_using::<_, _, q_periapt_backends::StreamingSha3_256Xof>(
                     self.peer,
                     context,
                     rng,

@@ -2951,7 +2951,7 @@ _SDK_021_LOCAL_SOURCE_SHA256 = {
 # separate opt-in profile does not change any released source identity.
 _SDK_AVX512_LOCAL_SOURCE_SHA256 = {
     **_SDK_021_LOCAL_SOURCE_SHA256,
-    "build.rs": "c8189b60483bb90765c5174e4aa320d311ea59fd01e9edf34d16f87c97ea593f",
+    "build.rs": "4b84635ae0f59514128991604f05bfb5470707af245ec90211d5dd28d3d86d42",
     "src/aarch64_one_shot.h": "af8a685c889d474ddf21cabe44ed940b15d86284ec571ddaad6ead24946fedc7",
     "src/chained/arithmetic.c": "78ce4aa494da693871fb54095867d586df774a4dc718a5a71cde0a3832c6737c",
     "src/chained/arithmetic.h": "22d6a01b34e8e7fbcff3ee2429359f2c7f9133ec240bc9ad6010c926e0b92328",
@@ -2965,7 +2965,7 @@ _SDK_AVX512_LOCAL_SOURCE_SHA256 = {
     "src/chained/registers.S": "8aa401b9cf29320b446e01593235f0da66e1af0cd264c0f335536ac8c7f3e5d3",
     "src/chained/sampler.c": "359d2bb0db4bcd4472a2e079925463aea338174c5a859c46fa64656730e13e13",
     "src/chained/sampler.h": "48db10acfac7547f66dbf5cb25f022a1d798a4e9c967412a27023a6a60992182",
-    "src/lib.rs": "39f1529f752122a11f20976482a06f7831d055457b6207c58c87122b28e97a27",
+    "src/lib.rs": "863f43125bd3cce7a5dc4d99829f2453059f2adfaecc4cc51782cc2c885bc4e1",
     "src/mlkem_bridge.c": "815408823daa654fe5714e4c8cfd74c6b656f0b3567a90b6e4e890996175874f",
     "src/mlkem_bridge.h": "5ed91c66358fcc1976293f7bc4098ba358eedde6818071499a94f8f5e14a4ab9",
     "src/peer_bmi.c": "f291f9e2f0a8050549c93e41eab28cb8bff0f3045fa92713fe4f60798080d537",
@@ -2973,8 +2973,8 @@ _SDK_AVX512_LOCAL_SOURCE_SHA256 = {
     "src/peer_pack.h": "489c1adcded75991569f9dcab9fade5f8cb72e54d58e3827b8c2d43ffd0624a0",
     "src/portable_one_shot.h": "6167d1e601d00538d03369f293b7c72a7bc1805d6b52a750ebde54412e638032",
     "src/prepared_peer.h": "5effbb27ad0ee9240d3a0bfe6b64871ece3ac784ea25458340e6fb2bfa07a1fc",
-    "src/raw.rs": "1e25f9a2c9d59b5bb30f6428976fd4c9aaa1f404b3077a9981870ef493456c8b",
-    "src/tests.rs": "51930eff9e0c0e919c8be30b1150c68592deb45f27f4e2a425462368a6bcc059",
+    "src/raw.rs": "f0734c1ac3807d7724f79dbc9b0621c4d47e62ebf3b4f0def3e64888942a3272",
+    "src/tests.rs": "2ca9ceb09487ec7fb48e43795f887163751731e88fca66cf23ea8236c09476ea",
     "src/x86_cpu.rs": "534cb10be1d3a8091089c9006e4d087ea802312df1c11b4518d2efa6907386ec",
 }
 
@@ -2995,6 +2995,7 @@ def validate_mlkem_avx512_candidate(
         "linux-x86_64-avx512": ["linux-x86_64-avx2"],
         "prepared-peer": ["dep:tempfile"],
         "portable-one-shot": ["prepared-peer"],
+        "linux-x86_64-split": ["linux-x86_64-avx2", "portable-one-shot"],
         "aarch64-one-shot": ["prepared-peer"],
     }
     if features != expected:

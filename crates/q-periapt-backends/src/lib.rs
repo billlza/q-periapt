@@ -42,11 +42,20 @@ use shake::{
 use x25519_dalek::{PublicKey, StaticSecret};
 
 // Keep the SDK on the existing backend boundary, including for optional operations.
-#[cfg(feature = "prepared-peer")]
+#[cfg(any(feature = "prepared-peer", feature = "portable-one-shot"))]
 #[doc(hidden)]
 pub mod prepared_peer {
-    pub use q_periapt_mlkem_native_sys::{Error as NativeError, PeerSha3, PreparedPublicKey768};
+    pub use q_periapt_mlkem_native_sys::PeerSha3;
+    #[cfg(feature = "prepared-peer")]
+    pub use q_periapt_mlkem_native_sys::{Error as NativeError, PreparedPublicKey768};
 }
+
+#[cfg(any(feature = "aws-lc-policy", feature = "aws-lc-x25519"))]
+mod aws_lc;
+#[cfg(feature = "aws-lc-policy")]
+pub use aws_lc::AwsLcPolicyVerifier;
+#[cfg(feature = "aws-lc-x25519")]
+pub use aws_lc::AwsLcX25519;
 
 mod contextbound_key;
 pub use contextbound_key::{ExpandedKeyImportError, PreparedMlKem768Key};

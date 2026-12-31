@@ -1,5 +1,5 @@
 use super::*;
-use q_periapt_backends::{Sha3_256Xof, ML_DSA_65_SIG_LEN};
+use q_periapt_backends::{MlDsa65, Sha3_256Xof, ML_DSA_65_SIG_LEN, X25519};
 use q_periapt_core::{encode_policy_bound_context, policy_bound_context_len};
 use q_periapt_policy::policy_signature_message;
 use q_periapt_sig::Signer;
@@ -1264,6 +1264,46 @@ fn public_wire_framing_still_rejects_short_and_long_inputs() {
     }
 }
 
+#[cfg(all(
+    feature = "portable-one-shot",
+    target_arch = "x86_64",
+    target_os = "linux",
+    target_env = "gnu",
+    target_vendor = "unknown",
+    target_pointer_width = "64",
+    any(not(feature = "linux-x86_64-avx2"), feature = "linux-x86_64-split"),
+    not(feature = "linux-x86_64-avx512")
+))]
+#[test]
+fn one_shot_context_matches_independent_streaming_hash() {
+    use q_periapt_backends::StreamingSha3_256Xof;
+
+    let rt = runtime(Limits::default());
+    let key = rt.generate_with(coins(23)).expect("key");
+    let peer = key.public_key().expect("peer");
+    for n in [0, 1, 135, 136, 137, 4096, MAX_APPLICATION_CONTEXT_BYTES] {
+        let context = vec![73; n];
+        let expected = rt
+            .encapsulate_using::<_, _, StreamingSha3_256Xof>(
+                peer,
+                &context,
+                coins(81),
+                &MlKem768,
+                &X25519,
+            )
+            .expect("Rust transcript");
+        let sent = rt
+            .encapsulate_with(peer, &context, coins(81))
+            .expect("one-shot");
+        let opened = key
+            .decapsulate(&expected.ciphertext, &context)
+            .expect("decapsulate");
+        assert!(sent.ciphertext.to_bytes() == expected.ciphertext.to_bytes());
+        assert!(bytes(&sent.secret).as_bytes() == bytes(&expected.secret).as_bytes());
+        assert!(bytes(&opened).as_bytes() == bytes(&expected.secret).as_bytes());
+    }
+}
+
 #[cfg(feature = "prepared-peer")]
 mod prepared_peer {
     use super::*;
@@ -1278,7 +1318,7 @@ mod prepared_peer {
     fn peer_digest_matches_streaming_at_rate_boundaries() {
         for n in [0, 1, 7, 8, 135, 136, 137, 271, 272, 273, 2521, 65536, 68114] {
             let data: Vec<_> = (0..n).map(|i| (i % 251) as u8).collect();
-            let mut control = StreamingSha3_256Xof::new();
+            let mut control = q_periapt_backends::StreamingSha3_256Xof::new();
             control.absorb(&data);
             let expected = control.squeeze32();
             for step in [1, 7, 32, 135, 136, 137, 3200] {
@@ -1290,6 +1330,87 @@ mod prepared_peer {
                 assert!(expected == d.squeeze32());
             }
         }
+    }
+
+    #[cfg(feature = "linux-x86_64-split")]
+    #[test]
+    fn batch_plan_keeps_per_send_admission() -> Result<(), Error> {
+        let rt = runtime(Limits {
+            max_live_keys: 1,
+            max_in_flight: 1,
+        });
+        let key = rt.generate_with(coins(9))?;
+        let pk = key.public_key()?;
+        assert!(matches!(rt.batch_sender(pk, 0), Err(Error::InvalidLength)));
+        let oversized = vec![0; MAX_APPLICATION_CONTEXT_BYTES + 1];
+        for n in [1, 2, 3, 8] {
+            let sender = rt.batch_sender(pk, n)?.expect("generated recipient");
+            assert_eq!(sender.uses_prepared_peer(), n >= 2);
+            assert_eq!(sender.uses_compact(), n >= 3);
+            let busy = rt.state.begin()?;
+            assert!(matches!(rt.batch_sender(pk, n), Err(Error::ResourceLimit)));
+            assert!(matches!(
+                sender.encapsulate(b"x"),
+                Err(Error::ResourceLimit)
+            ));
+            drop(busy);
+            assert!(matches!(
+                sender.encapsulate(&oversized),
+                Err(Error::InvalidLength)
+            ));
+            let first = sender.encapsulate(b"first")?;
+            let again = sender.encapsulate(b"first")?;
+            assert!(first.ciphertext.to_bytes() != again.ciphertext.to_bytes());
+            for i in 0..n {
+                let context = i.to_le_bytes();
+                let sent = sender.encapsulate(&context)?;
+                let got = key.decapsulate(&sent.ciphertext, &context)?;
+                assert!(bytes(&got).as_bytes() == bytes(&sent.secret).as_bytes());
+            }
+        }
+        let direct = rt.batch_sender(pk, 1)?.expect("direct");
+        let prepared = rt.batch_sender(pk, 2)?.expect("prepared");
+        let compact = rt.batch_sender(pk, 3)?.expect("compact");
+        rt.close();
+        for sender in [direct, prepared, compact] {
+            assert!(matches!(sender.encapsulate(b"x"), Err(Error::Closed)));
+        }
+        Ok(())
+    }
+
+    #[cfg(feature = "linux-x86_64-split")]
+    #[test]
+    fn batch_plan_never_substitutes_a_missing_table() -> Result<(), Error> {
+        let rt = runtime(Limits::default());
+        let key = rt.generate_with(coins(11))?;
+        let mut pk = key.public_key()?.clone();
+        pk.traditional = [0; 32];
+        assert!(matches!(
+            rt.batch_sender(&pk, 3),
+            Err(Error::InvalidKeyShare)
+        ));
+        let sender = rt.batch_sender(&pk, 1)?.expect("direct");
+        assert!(matches!(
+            sender.encapsulate(b"zero"),
+            Err(Error::InvalidKeyShare)
+        ));
+        let mut unsupported = 0;
+        for i in 2..=33 {
+            pk.traditional[0] = i;
+            let mut prepared = rt.prepare_peer(&pk)?;
+            let installed = prepared.precompute_x25519_with(X25519Precomputation::Compact)?;
+            let plan = rt.batch_sender(&pk, 3)?;
+            assert_eq!(plan.is_some(), installed);
+            if !installed {
+                let pair = rt.batch_sender(&pk, 2)?.expect("no table requested");
+                assert!(pair.uses_prepared_peer());
+                assert!(!pair.uses_compact());
+                pair.encapsulate(b"ordinary")?;
+                unsupported += 1;
+            }
+        }
+        assert!(unsupported > 0);
+        Ok(())
     }
 
     #[test]
@@ -1685,5 +1806,79 @@ fn prepared_peer_measurements() {
                 left.0, right.0
             );
         }
+    }
+}
+
+#[test]
+fn contextbound_bytes_match_portable_sdk_fixture() -> Result<(), Error> {
+    // The default Linux x86-64 SDK at db9ba902 supplies one answer for every
+    // profile. Comparing two operations in the same build alone would miss
+    // a provider changing both ends of the exchange in the same way.
+    let rt = runtime(Limits::default());
+    let mut digest = Sha256::new();
+    for (seed, len) in [
+        (17, 0),
+        (29, 135),
+        (41, 136),
+        (53, 137),
+        (65, MAX_APPLICATION_CONTEXT_BYTES),
+    ] {
+        let key = rt.generate_with(coins(seed))?;
+        let public = key.public_key()?.to_vec();
+        let peer = PublicKey::from_bytes(&public)?;
+        let context = vec![seed; len];
+        let sent = rt.encapsulate_with(&peer, &context, coins(seed + 80))?;
+        let wire = sent.ciphertext.to_vec();
+        let received = key.decapsulate(&Ciphertext::from_bytes(&wire)?, &context)?;
+        let shared = bytes(&sent.secret);
+        assert!(bytes(&received).as_bytes() == shared.as_bytes());
+        digest.update(public);
+        digest.update(wire);
+        digest.update(shared.as_bytes());
+    }
+    let observed: [u8; 32] = digest.finalize().into();
+    assert_eq!(
+        observed,
+        [
+            0x58, 0x1d, 0xae, 0xc4, 0x65, 0x30, 0x91, 0xfb, 0xb7, 0xbe, 0xf3, 0xa4, 0xf4, 0x95,
+            0xc5, 0xdf, 0x1c, 0xc6, 0x2c, 0x28, 0x57, 0xc8, 0x4d, 0x67, 0x70, 0xcc, 0x58, 0xeb,
+            0xf5, 0xad, 0x47, 0x4c
+        ]
+    );
+    Ok(())
+}
+
+#[test]
+fn reapplying_policy_rechecks_signature_and_root_bytes_in_reused_buffers() {
+    let (policy, signature, root) = fixture();
+    let (_, other_root) = MlDsa65::generate([43; 32]);
+    let (_, other_signature) = signed_update(2, 43, "");
+    let mut pin = root.clone();
+    let mut signed = signature.clone();
+    let current = runtime(Limits::default()).trusted_state();
+
+    // A host can refill the same buffers when switching between pinned roots.
+    // Only root A has a previously persisted state in this sequence.
+    let malformed = vec![0xff; ML_DSA_65_SIG_LEN];
+    let prior = Some(&current);
+    let denied = Err(Error::PolicyDenied);
+    for (key, sig, previous, expected) in [
+        (root.as_slice(), signature, prior, Ok(current)),
+        (root, &malformed, prior, denied),
+        (root, &other_signature, prior, denied),
+        (&other_root, &other_signature, None, Ok(current)),
+        (&other_root, signature, None, denied),
+        (root, signature, prior, Ok(current)),
+    ] {
+        pin.copy_from_slice(key);
+        signed.copy_from_slice(sig);
+        let reference = Policy::load_signed_monotonic(&MlDsa65, &pin, policy, &signed, previous)
+            .map(|verified| verified.trusted_state())
+            .map_err(|_| Error::PolicyDenied);
+        let actual =
+            Runtime::from_signed_policy(policy, &signed, &pin, previous, Limits::default())
+                .map(|rt| rt.trusted_state());
+        assert_eq!(reference, expected);
+        assert_eq!(actual, reference);
     }
 }

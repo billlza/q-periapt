@@ -128,6 +128,11 @@ class MlKemSourceProfilesTests(unittest.TestCase):
             {**features, "portable-one-shot": ["linux-x86_64-avx2"]},
             {k: v for k, v in features.items() if k != "portable-one-shot"},
             {k: v for k, v in features.items() if k != "prepared-peer"},
+            {**features, "default": ["linux-x86_64-split"]},
+            {**features, "linux-x86_64-split": ["linux-x86_64-avx2"]},
+            {**features, "linux-x86_64-split": ["portable-one-shot"]},
+            {**features, "linux-x86_64-split": ["linux-x86_64-avx512", "portable-one-shot"]},
+            {k: v for k, v in features.items() if k != "linux-x86_64-split"},
             {**features, "default": ["linux-x86_64-avx512"]},
             {**features, "default": ["linux-x86_64-avx2"]},
             {**features, "native": ["linux-x86_64-avx2"]},
@@ -178,8 +183,27 @@ class MlKemSourceProfilesTests(unittest.TestCase):
             self.assertEqual(table.get("default", []), [])
             self.assertNotIn(feature, manifest["dependencies"][dependency].get("features", []))
             for name, edges in table.items():
-                if name != feature:
+                if name == "linux-x86_64-split" and feature == "portable-one-shot":
+                    # The split profile explicitly enables the local one-shot feature.
+                    self.assertEqual([edge for edge in edges if feature in edge], [feature])
+                elif name != feature:
                     self.assertFalse(any(feature in edge for edge in edges))
+
+    def test_split_requires_explicit_sdk_and_backend_opt_in(self) -> None:
+        split = "linux-x86_64-split"
+        for crate, dependency in (
+            ("q-periapt-sdk", "q-periapt-backends"),
+            ("q-periapt-backends", "q-periapt-mlkem-native-sys"),
+        ):
+            with self.subTest(crate=crate):
+                manifest = tomllib.loads((ROOT / "crates" / crate / "Cargo.toml").read_text())
+                table = manifest["features"]
+                self.assertEqual(table[split], [
+                    "linux-x86_64-avx2", "portable-one-shot", f"{dependency}/{split}",
+                ])
+                for name, edges in table.items():
+                    if name != split:
+                        self.assertFalse(any(split in edge for edge in edges))
 
     def test_linux_candidate_remains_opt_in_at_each_public_edge(self) -> None:
         avx2, avx512 = "linux-x86_64-avx2", "linux-x86_64-avx512"

@@ -1802,8 +1802,10 @@ class CodeQLRustQualityTests(unittest.TestCase):
         tracked = codeql_rust_quality.tracked_rust_paths()
         pinned = codeql_rust_quality.pinned_archive_sources()
         self.assertEqual(len(pinned), 68)
-        self.assertEqual(len(tracked - pinned.keys()), 1203)
-        self.assertEqual(len(tracked), 1271)
+        self.assertEqual(len(tracked - pinned.keys()), 1204)
+        self.assertEqual(len(tracked), 1272)
+        aws_lc = "crates/q-periapt-backends/src/aws_lc.rs"
+        self.assertIn(aws_lc, tracked - pinned.keys())
         self.assertIn("crates/q-periapt-sdk/src/prepared/compact.rs", tracked - pinned.keys())
         dispatcher = "crates/q-periapt-backends/examples/archive_dispatch.rs"
         self.assertIn(dispatcher, tracked - pinned.keys())
@@ -1820,7 +1822,7 @@ class CodeQLRustQualityTests(unittest.TestCase):
             "research/continuity-identity-candidate/tests/process_wait.rs",
         )
         self.assertTrue(set(owner_wait_sources) <= tracked - pinned.keys())
-        for relative in (*pinned, dispatcher, umask_test, *report_sources, *owner_wait_sources):
+        for relative in (*pinned, aws_lc, dispatcher, umask_test, *report_sources, *owner_wait_sources):
             with self.subTest(snapshot=relative), self.assertRaisesRegex(
                 codeql_rust_quality.CodeQLRustQualityError, "successfully extracted path set differs"
             ):
