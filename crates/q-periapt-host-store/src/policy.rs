@@ -197,7 +197,7 @@ impl PolicyStore {
     /// Reopen the exact committed signed image under an independently pinned root.
     /// The application must separately reconcile any previously uncertain update.
     pub fn open(path: &Path, root: &[u8], limits: Limits) -> Result<Self, StoreError> {
-        Self::open_inner(path, root, RecoveryOpen::Fixed, limits)
+        Self::open_inner(path, root, RecoveryOpen::Fixed, limits, None)
     }
 
     fn open_inner(
@@ -205,6 +205,7 @@ impl PolicyStore {
         root: &[u8],
         recovery_open: RecoveryOpen<'_>,
         limits: Limits,
+        configured: Option<(&[u8], &[u8])>,
     ) -> Result<Self, StoreError> {
         if root.len() != ML_DSA_65_VK_LEN {
             return Err(StoreError::RootMismatch);
@@ -252,14 +253,36 @@ impl PolicyStore {
             recovery::commit_enrollment(&database, &image, &enrollment)?;
             image.recovery = Some(enrollment);
         }
-        Ok(Self {
+        let mut store = Self {
             active: Some(Active {
                 database,
                 owner,
                 root: image.root,
                 recovery: image.recovery,
             }),
-        })
+        };
+        if let Some((policy, signature)) = configured {
+            // Both inputs use the same current root: read_image matched the
+            // fixed pin byte-for-byte, or recovery admission verified the
+            // current root against the original trust and signed history.
+            // Reuse only this open's verified image, never just its state.
+            if image.policy != policy {
+                // Different bytes require a strict upgrade. The owner verifies
+                // them in replace_policy before the write transaction begins.
+                store.replace_policy(image.state, policy, signature)?;
+            } else if image.signature != signature {
+                // Authenticate a re-signature without replacing the stored one.
+                let active = store.active.as_ref().ok_or(StoreError::Closed)?;
+                let _verified = Runtime::from_signed_policy(
+                    policy,
+                    signature,
+                    &active.root,
+                    Some(&image.state),
+                    limits,
+                )?;
+            }
+        }
+        Ok(store)
     }
 
     /// Open existing storage and reconcile the host's configured signed policy
@@ -273,19 +296,13 @@ impl PolicyStore {
         root: &[u8],
         limits: Limits,
     ) -> Result<Self, StoreError> {
-        let mut store = Self::open(path, root, limits)?;
-        let current = store.runtime()?;
-        let requested = Runtime::from_signed_policy(
-            policy,
-            signature,
+        Self::open_inner(
+            path,
             root,
-            Some(&current.trusted_state()),
+            RecoveryOpen::Fixed,
             limits,
-        )?;
-        if requested.trusted_state() != current.trusted_state() {
-            store.replace_policy(current.trusted_state(), policy, signature)?;
-        }
-        Ok(store)
+            Some((policy, signature)),
+        )
     }
 
     /// Borrow an operational runtime without policy-update authority. Update

@@ -52,10 +52,10 @@ pub mod prepared_peer {
 
 #[cfg(any(feature = "aws-lc-policy", feature = "aws-lc-x25519"))]
 mod aws_lc;
-#[cfg(feature = "aws-lc-policy")]
-pub use aws_lc::AwsLcPolicyVerifier;
 #[cfg(feature = "aws-lc-x25519")]
 pub use aws_lc::AwsLcX25519;
+#[cfg(feature = "aws-lc-policy")]
+pub use aws_lc::{AwsLcPolicyVerifier, PreparedAwsLcPolicyVerifier};
 
 mod contextbound_key;
 pub use contextbound_key::{ExpandedKeyImportError, PreparedMlKem768Key};
@@ -109,11 +109,11 @@ pub use slhdsa::{SlhDsaSha2_128s, SlhDsaSha2_192s, SlhDsaSha2_256s, SLH_DSA_BACK
 
 mod mldsa;
 pub use mldsa::{
-    MlDsa44, MlDsa65, MlDsa87, PreparedMlDsa65Signer, ML_DSA_44_KEYGEN_SEED_LEN,
-    ML_DSA_44_SIGN_RAND_LEN, ML_DSA_44_SIG_LEN, ML_DSA_44_SK_LEN, ML_DSA_44_VK_LEN,
-    ML_DSA_65_KEYGEN_SEED_LEN, ML_DSA_65_SIGN_RAND_LEN, ML_DSA_65_SIG_LEN, ML_DSA_65_SK_LEN,
-    ML_DSA_65_VK_LEN, ML_DSA_87_KEYGEN_SEED_LEN, ML_DSA_87_SIGN_RAND_LEN, ML_DSA_87_SIG_LEN,
-    ML_DSA_87_SK_LEN, ML_DSA_87_VK_LEN, ML_DSA_BACKEND_ALGORITHMS,
+    MlDsa44, MlDsa65, MlDsa87, PreparedMlDsa65Signer, PreparedMlDsa65Verifier,
+    ML_DSA_44_KEYGEN_SEED_LEN, ML_DSA_44_SIGN_RAND_LEN, ML_DSA_44_SIG_LEN, ML_DSA_44_SK_LEN,
+    ML_DSA_44_VK_LEN, ML_DSA_65_KEYGEN_SEED_LEN, ML_DSA_65_SIGN_RAND_LEN, ML_DSA_65_SIG_LEN,
+    ML_DSA_65_SK_LEN, ML_DSA_65_VK_LEN, ML_DSA_87_KEYGEN_SEED_LEN, ML_DSA_87_SIGN_RAND_LEN,
+    ML_DSA_87_SIG_LEN, ML_DSA_87_SK_LEN, ML_DSA_87_VK_LEN, ML_DSA_BACKEND_ALGORITHMS,
 };
 
 // NIST ACVP (FIPS 205) ground-truth conformance vectors for SLH-DSA-SHA2-{128,192,256}s.

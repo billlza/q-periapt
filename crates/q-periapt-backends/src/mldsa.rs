@@ -324,6 +324,44 @@ mldsa_backends!(
     },
 );
 
+/// A parsed raw ML-DSA-65 public key for verifying many pure, empty-context messages.
+/// Each verification still checks the supplied key, message and signature.
+pub struct PreparedMlDsa65Verifier {
+    encoded: [u8; ML_DSA_65_VK_LEN],
+    parsed: ml_dsa_65::PublicKey,
+}
+
+impl PreparedMlDsa65Verifier {
+    /// Decode the exact public encoding once. The caller must authenticate its origin.
+    pub fn new(pk: &[u8]) -> Result<Self, Error> {
+        let encoded = to_arr(pk)?;
+        let parsed = ml_dsa_65::PublicKey::try_from_bytes(encoded).map_err(|_| Error::Backend)?;
+        Ok(Self { encoded, parsed })
+    }
+
+    /// The original public verification key.
+    pub fn as_bytes(&self) -> &[u8] {
+        &self.encoded
+    }
+}
+
+impl Verifier for PreparedMlDsa65Verifier {
+    fn algorithm(&self) -> SigAlg {
+        SigAlg::MlDsa65
+    }
+
+    fn verify(&self, pk: &[u8], msg: &[u8], sig: &[u8]) -> Result<(), Error> {
+        let signature = sig.try_into().map_err(|_| Error::InvalidLength)?;
+        if pk.len() != ML_DSA_65_VK_LEN {
+            return Err(Error::InvalidLength);
+        }
+        if pk != self.as_bytes() || !self.parsed.verify(msg, signature, b"") {
+            return Err(Error::Backend);
+        }
+        Ok(())
+    }
+}
+
 /// ML-DSA-65 signing owner created from the original key generation seed.
 /// The provider erases the prepared private key on drop.
 pub struct PreparedMlDsa65Signer(Box<ml_dsa_65::PrivateKey>);

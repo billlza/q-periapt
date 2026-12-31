@@ -28,6 +28,48 @@ impl Verifier for AwsLcPolicyVerifier {
     }
 }
 
+/// Parsed raw ML-DSA-65 verification key for repeated signed SDK policies.
+#[cfg(feature = "aws-lc-policy")]
+pub struct PreparedAwsLcPolicyVerifier(aws_lc_rs::signature::ParsedPublicKey);
+
+#[cfg(feature = "aws-lc-policy")]
+impl PreparedAwsLcPolicyVerifier {
+    /// Decode an exact raw verification key. Pinning is the caller's responsibility.
+    pub fn new(pk: &[u8]) -> Result<Self, Error> {
+        use aws_lc_rs::signature::{ParsedPublicKey, ML_DSA_65};
+        if pk.len() != crate::ML_DSA_65_VK_LEN {
+            return Err(Error::InvalidLength);
+        }
+        let key = ParsedPublicKey::new(&ML_DSA_65, pk).map_err(|_| Error::Backend)?;
+        if key.as_ref() != pk {
+            return Err(Error::Backend);
+        }
+        Ok(Self(key))
+    }
+
+    /// The original public verification key.
+    pub fn as_bytes(&self) -> &[u8] {
+        self.0.as_ref()
+    }
+}
+
+#[cfg(feature = "aws-lc-policy")]
+impl Verifier for PreparedAwsLcPolicyVerifier {
+    fn algorithm(&self) -> SigAlg {
+        SigAlg::MlDsa65
+    }
+
+    fn verify(&self, pk: &[u8], msg: &[u8], sig: &[u8]) -> Result<(), Error> {
+        if pk.len() != crate::ML_DSA_65_VK_LEN || sig.len() != crate::ML_DSA_65_SIG_LEN {
+            return Err(Error::InvalidLength);
+        }
+        if pk != self.as_bytes() {
+            return Err(Error::Backend);
+        }
+        self.0.verify_sig(msg, sig).map_err(|_| Error::Backend)
+    }
+}
+
 #[cfg(feature = "aws-lc-x25519")]
 use aws_lc_rs::agreement::{agree, PrivateKey, UnparsedPublicKey, X25519};
 #[cfg(feature = "aws-lc-x25519")]

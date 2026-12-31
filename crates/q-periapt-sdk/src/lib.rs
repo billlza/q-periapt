@@ -24,16 +24,19 @@ pub use purpose::{DerivedKey, KeyPurpose, MAX_PROTOCOL_LABEL_BYTES};
 /// Explicit professional key transfer; never the product key-generation default.
 pub mod expert;
 mod policy_update;
-pub use policy_update::{OwnedPolicyUpdate, PolicyOwner, PolicyUpdate};
+pub use policy_update::{OwnedPolicyUpdate, PolicyOwner, PolicyUpdate, PreparedPolicyRoot};
+use policy_update::{PinnedRoot, RootSource};
 
-#[cfg(feature = "aws-lc-policy")]
-use q_periapt_backends::AwsLcPolicyVerifier as PolicyVerifier;
 #[cfg(feature = "aws-lc-x25519")]
 use q_periapt_backends::AwsLcX25519 as X25519;
-#[cfg(not(feature = "aws-lc-policy"))]
-use q_periapt_backends::MlDsa65 as PolicyVerifier;
 #[cfg(not(feature = "aws-lc-x25519"))]
 use q_periapt_backends::X25519;
+#[cfg(feature = "aws-lc-policy")]
+use q_periapt_backends::{
+    AwsLcPolicyVerifier as PolicyVerifier, PreparedAwsLcPolicyVerifier as ParsedVerifier,
+};
+#[cfg(not(feature = "aws-lc-policy"))]
+use q_periapt_backends::{MlDsa65 as PolicyVerifier, PreparedMlDsa65Verifier as ParsedVerifier};
 use q_periapt_backends::{
     MlKem768, PreparedMlKem768Key, DEFAULT_SUITE_ID, ML_DSA_65_SIG_LEN, ML_DSA_65_VK_LEN,
     ML_KEM_768_CT_LEN, ML_KEM_768_KEYGEN_SEED_LEN, ML_KEM_768_PK_LEN,
@@ -216,8 +219,7 @@ enum UpdateMode {
 struct State {
     configuration: Configuration,
     digest: [u8; 32],
-    trust_root_digest: [u8; 32],
-    trust_root: Arc<[u8; ML_DSA_65_VK_LEN]>,
+    trust_root: PinnedRoot,
     closed: AtomicBool,
     keys: AtomicUsize,
     operations: AtomicUsize,
@@ -320,7 +322,7 @@ impl Runtime {
         Self::from_signed_policy_with_mode(
             toml,
             signature,
-            trust_root,
+            RootSource::Bytes(trust_root),
             last_trusted,
             limits,
             UpdateMode::CallerManaged,
@@ -330,14 +332,14 @@ impl Runtime {
     fn from_signed_policy_with_mode(
         toml: &[u8],
         signature: &[u8],
-        trust_root: &[u8],
+        root: RootSource<'_>,
         last_trusted: Option<&TrustedPolicyState>,
         limits: Limits,
         update_mode: UpdateMode,
     ) -> Result<Self, Error> {
         if !(1..=MAX_SIGNED_POLICY_BYTES).contains(&toml.len())
             || signature.len() != ML_DSA_65_SIG_LEN
-            || trust_root.len() != ML_DSA_65_VK_LEN
+            || root.bytes().len() != ML_DSA_65_VK_LEN
         {
             return Err(Error::InvalidLength);
         }
@@ -345,14 +347,7 @@ impl Runtime {
         {
             return Err(Error::InvalidLimits);
         }
-        let policy = Policy::load_signed_monotonic(
-            &PolicyVerifier,
-            trust_root,
-            toml,
-            signature,
-            last_trusted,
-        )
-        .map_err(|_| Error::PolicyDenied)?;
+        let policy = root.authenticate(toml, signature, last_trusted)?;
         let configuration = match policy.resolve_suite(&[HybridSuite::MlKem768X25519]) {
             Ok(decision) if decision.resolved().profile() == Profile::ContextBound => {
                 Configuration::Enabled(decision)
@@ -368,8 +363,7 @@ impl Runtime {
             state: Arc::new(State {
                 configuration,
                 digest: policy.trusted_state().digest(),
-                trust_root_digest: Sha256::digest(trust_root).into(),
-                trust_root: Arc::new(trust_root.try_into().map_err(|_| Error::InvalidLength)?),
+                trust_root: root.pin()?,
                 closed: AtomicBool::new(false),
                 keys: AtomicUsize::new(0),
                 operations: AtomicUsize::new(0),
@@ -392,7 +386,7 @@ impl Runtime {
         self.state.ensure_open()?;
         let mut binding = [0; 68];
         let (root, state) = binding.split_at_mut(32);
-        root.copy_from_slice(&self.state.trust_root_digest);
+        root.copy_from_slice(&self.state.trust_root.digest);
         state.copy_from_slice(&self.trusted_state().encode());
         Ok(binding)
     }
@@ -416,21 +410,41 @@ impl Runtime {
 
     /// Generate an owned hybrid key with platform randomness. No secret-key export.
     pub fn generate_key(&self) -> Result<HybridKey, Error> {
-        self.generate_with(|out| getrandom::fill(out).map_err(|_| Error::Entropy))
+        self.generate_from_entropy(|out| getrandom::fill(out).map_err(|_| Error::Entropy))
     }
 
+    #[cfg(any(test, feature = "sealed-operations"))]
     fn generate_with(
         &self,
         mut rng: impl FnMut(&mut [u8]) -> Result<(), Error>,
     ) -> Result<HybridKey, Error> {
+        self.generate_from_entropy(|out| {
+            let (seed, scalar) = out.split_at_mut(ML_KEM_768_KEYGEN_SEED_LEN);
+            rng(seed)?;
+            rng(scalar)
+        })
+    }
+
+    fn generate_from_entropy(
+        &self,
+        fill: impl FnOnce(&mut [u8]) -> Result<(), Error>,
+    ) -> Result<HybridKey, Error> {
         let _operation = self.state.begin()?;
         reserve(&self.state.keys, self.state.limits.max_live_keys)?;
         let key_lease = KeyLease(Arc::clone(&self.state));
-        let mut seed = ZeroizingBytes::<ML_KEM_768_KEYGEN_SEED_LEN>::zeroed();
         let mut traditional = Box::new(ZeroizingBytes::<32>::zeroed());
-        rng(seed.as_mut_bytes())?;
-        rng(traditional.as_mut_bytes())?;
-        let pq = MlKem768::prepare(seed.as_bytes())?;
+        let pq = {
+            // A single platform draw supplies disjoint ML-KEM seed and X25519
+            // scalar bytes. Drop the temporary copy before publishing the key.
+            let mut entropy = ZeroizingBytes::<{ ML_KEM_768_KEYGEN_SEED_LEN + 32 }>::zeroed();
+            fill(entropy.as_mut_bytes())?;
+            let (seed, scalar) = entropy
+                .as_bytes()
+                .split_first_chunk::<ML_KEM_768_KEYGEN_SEED_LEN>()
+                .ok_or(Error::Backend)?;
+            traditional.as_mut_bytes().copy_from_slice(scalar);
+            MlKem768::prepare(seed)?
+        };
         let public = PublicKey {
             pq: *pq.encapsulation_key(),
             traditional: x25519_public(traditional.as_bytes())?,

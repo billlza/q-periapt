@@ -261,3 +261,27 @@ with `AWS_LC_SYS_SMALL=0`. Apply this setting in the application build.
 It affects other users of the same aws-lc-sys library in that build, so also
 measure any unrelated TLS or bulk encryption workloads before adopting it.
 The SDK does not set this variable or enable these features by default.
+
+### Signed runtimes and owned key generation
+
+For repeated runtime construction under the same independently pinned root,
+parse it once with `PreparedPolicyRoot::new(root)?` and call
+`pin.verify_policy(policy, signature, last_trusted, limits)?` for each
+new runtime. This call verifies every signature over the original bytes,
+parses the authenticated policy and applies the supplied rollback floor and
+limits. The host must still atomically persist each accepted state. The pin
+owns the decoded public key and SHA-256 identity. It does not remember any
+policy, prior success, version or runtime resource. For a single construction
+use the existing `Runtime::from_signed_policy` and measure that path separately.
+
+The optional `aws-lc-sdk` feature enables both `aws-lc-policy` and
+`aws-lc-x25519`. Each can still be selected independently. The feature does
+not select any experimental ML-KEM profile. Compare the added native code
+size and full exchange cost on each deployment target. The default remains
+fips204 and x25519-dalek. A provider error is returned without retry.
+
+Generation reserves the key and operation quotas before requesting 96 fresh
+bytes from the platform CSPRNG. The first 64 are the ML-KEM seed and the last
+32 are the X25519 input. The temporary buffer is wiped on exit, including
+errors. There is no random-byte pool or key pre-generation. The sealed replay
+format retains the same two disjoint segments.

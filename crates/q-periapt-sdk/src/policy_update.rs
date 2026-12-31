@@ -1,8 +1,127 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 //! In-process prepare/persist/activate transition, never a persistent authority.
-use crate::{Error, Limits, Runtime, State, UpdateMode};
+use crate::{
+    Digest, Error, Limits, ParsedVerifier, Policy, PolicyVerifier, Runtime, Sha256, State,
+    UpdateMode, ML_DSA_65_VK_LEN,
+};
 use q_periapt_policy::TrustedPolicyState;
 use std::sync::{atomic::Ordering, Arc};
+
+#[derive(Clone)]
+enum RootKey {
+    Raw(Arc<[u8; ML_DSA_65_VK_LEN]>),
+    Parsed(Arc<ParsedVerifier>),
+}
+
+impl RootKey {
+    fn bytes(&self) -> &[u8] {
+        match self {
+            Self::Raw(key) => key.as_slice(),
+            Self::Parsed(key) => key.as_bytes(),
+        }
+    }
+}
+
+#[derive(Clone)]
+pub(super) struct PinnedRoot {
+    key: RootKey,
+    pub(super) digest: [u8; 32],
+}
+
+pub(super) enum RootSource<'a> {
+    Bytes(&'a [u8]),
+    Pinned(&'a PinnedRoot),
+}
+
+impl RootSource<'_> {
+    pub(super) fn bytes(&self) -> &[u8] {
+        match self {
+            Self::Bytes(key) => key,
+            Self::Pinned(pin) => pin.key.bytes(),
+        }
+    }
+
+    pub(super) fn authenticate(
+        &self,
+        policy: &[u8],
+        signature: &[u8],
+        previous: Option<&TrustedPolicyState>,
+    ) -> Result<q_periapt_policy::AuthenticatedPolicy, Error> {
+        match self {
+            Self::Pinned(PinnedRoot {
+                key: RootKey::Parsed(key),
+                ..
+            }) => Policy::load_signed_monotonic(
+                key.as_ref(),
+                key.as_bytes(),
+                policy,
+                signature,
+                previous,
+            ),
+            _ => Policy::load_signed_monotonic(
+                &PolicyVerifier,
+                self.bytes(),
+                policy,
+                signature,
+                previous,
+            ),
+        }
+        .map_err(|_| Error::PolicyDenied)
+    }
+
+    pub(super) fn pin(self) -> Result<PinnedRoot, Error> {
+        match self {
+            Self::Bytes(bytes) => Ok(PinnedRoot {
+                key: RootKey::Raw(Arc::new(
+                    bytes.try_into().map_err(|_| Error::InvalidLength)?,
+                )),
+                digest: Sha256::digest(bytes).into(),
+            }),
+            Self::Pinned(pin) => Ok(pin.clone()),
+        }
+    }
+}
+
+/// A reusable public verification key for independently authenticated runtimes.
+/// Only the decoded key and its SHA-256 identity are shared. No policy, signature
+/// result, operation limits, monotonic state or runtime lease is cached.
+#[derive(Clone)]
+pub struct PreparedPolicyRoot(PinnedRoot);
+
+impl PreparedPolicyRoot {
+    /// Prepare a raw ML-DSA-65 root already pinned by the host. Parsing a key
+    /// does not authenticate the key or grant any policy authority.
+    pub fn new(root: &[u8]) -> Result<Self, Error> {
+        if root.len() != ML_DSA_65_VK_LEN {
+            return Err(Error::InvalidLength);
+        }
+        let key = ParsedVerifier::new(root).map_err(|_| Error::PolicyDenied)?;
+        Ok(Self(PinnedRoot {
+            key: RootKey::Parsed(Arc::new(key)),
+            digest: Sha256::digest(root).into(),
+        }))
+    }
+
+    /// Verify the exact signed bytes and create a fresh runtime under this pin.
+    /// The persistence and revocation requirements of [`Runtime::from_signed_policy`]
+    /// apply independently to each call, including the host's `last_trusted` value.
+    pub fn verify_policy(
+        &self,
+        policy: &[u8],
+        signature: &[u8],
+        last_trusted: Option<&TrustedPolicyState>,
+        limits: Limits,
+    ) -> Result<Runtime, Error> {
+        Runtime::from_signed_policy_with_mode(
+            policy,
+            signature,
+            RootSource::Pinned(&self.0),
+            last_trusted,
+            limits,
+            UpdateMode::CallerManaged,
+        )
+    }
+}
 
 /// A verified future policy, with no key-operation API. The host must atomically
 /// compare/persist the state pair before activation, in storage scoped to its root.
@@ -73,7 +192,7 @@ impl Runtime {
         let next = Self::from_signed_policy_with_mode(
             policy,
             signature,
-            self.state.trust_root.as_slice(),
+            RootSource::Pinned(&self.state.trust_root),
             Some(&self.trusted_state()),
             self.state.limits,
             self.state.update_mode,
@@ -124,7 +243,7 @@ impl PolicyOwner {
             runtime: Arc::new(Runtime::from_signed_policy_with_mode(
                 policy,
                 signature,
-                root,
+                RootSource::Bytes(root),
                 last_trusted,
                 limits,
                 UpdateMode::OwnerManaged,
@@ -174,13 +293,13 @@ impl PolicyOwner {
         root: &[u8],
     ) -> Result<OwnedPolicyUpdate, Error> {
         let _operation = self.runtime.state.begin_control()?;
-        if root == self.runtime.state.trust_root.as_slice() {
+        if root == self.runtime.state.trust_root.key.bytes() {
             return Err(Error::PolicyDenied);
         }
         let next = Runtime::from_signed_policy_with_mode(
             policy,
             signature,
-            root,
+            RootSource::Bytes(root),
             None,
             self.runtime.state.limits,
             UpdateMode::OwnerManaged,

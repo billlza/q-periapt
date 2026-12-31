@@ -10,6 +10,54 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
 type Result<T> = std::result::Result<T, Box<dyn StdError>>;
+
+#[test]
+fn configured_rejections_preserve_image_and_revocation_survives_reopen() -> Result<()> {
+    const ROOT_SEED: u8 = 41;
+
+    let folder = directory()?;
+    let path = folder.path().canonicalize()?.join("configured.redb");
+    let current = signed_by(2, true, ROOT_SEED);
+    let limits = Limits::default();
+    drop(provision(&path, &current)?);
+
+    // Keep the caller's pin fixed even for the foreign signer.
+    let open = |document: &Signed| {
+        PolicyStore::open_configured(
+            &path,
+            &document.policy,
+            &document.signature,
+            &current.root,
+            limits,
+        )
+    };
+    let open_and_check = |document: &Signed, version: u32| -> Result<()> {
+        let store = open(document)?;
+        let image = stored_image(&store)?;
+        assert_eq!(image.state.version(), version);
+        assert_eq!(image.root, current.root);
+        assert_eq!(image.policy, document.policy);
+        assert_eq!(image.signature, document.signature);
+        Ok(())
+    };
+
+    // If the rollback had been persisted, the conflicting v2 would now
+    // be a valid upgrade. Try it before supplying the original v2 again.
+    let rollback = signed_by(1, true, ROOT_SEED);
+    let conflict = signed_by(2, false, ROOT_SEED);
+    let foreign = signed_by(3, false, 42);
+    assert!(matches!(open(&rollback), Err(StoreError::Policy(_))));
+    assert!(matches!(open(&conflict), Err(StoreError::Policy(_))));
+    assert!(matches!(open(&foreign), Err(StoreError::Policy(_))));
+    open_and_check(&current, 2)?;
+
+    let revoked = signed_by(3, false, ROOT_SEED);
+    open_and_check(&revoked, 3)?;
+
+    // Check the durable version floor before supplying the revocation again.
+    assert!(matches!(open(&current), Err(StoreError::Policy(_))));
+    open_and_check(&revoked, 3)
+}
 struct Signed {
     policy: Vec<u8>,
     signature: Vec<u8>,
@@ -55,6 +103,93 @@ fn provision(path: &Path, document: &Signed) -> std::result::Result<PolicyStore,
         &document.root,
         Limits::default(),
     )
+}
+
+#[test]
+fn configured_reopen_matches_the_whole_signed_image() -> Result<()> {
+    let folder = directory()?;
+    let path = folder.path().canonicalize()?.join("configured.redb");
+    let disabled = signed(3, false);
+    let original = provision(&path, &disabled)?;
+    let binding = original.runtime()?.policy_binding()?;
+    drop(original);
+    let open = |policy: &[u8], signature: &[u8], root: &[u8]| {
+        PolicyStore::open_configured(&path, policy, signature, root, Limits::default())
+    };
+    let exact = open(&disabled.policy, &disabled.signature, &disabled.root)?;
+    assert_eq!(exact.runtime()?.policy_binding()?, binding);
+    assert!(!exact.runtime()?.is_enabled()?);
+    drop(exact);
+
+    let foreign = signed_by(3, false, 93);
+    let changed = signed(4, false);
+    assert!(matches!(
+        open(&disabled.policy, &disabled.signature, &foreign.root),
+        Err(StoreError::RootMismatch)
+    ));
+    for (policy, signature) in [
+        (&disabled.policy, &foreign.signature),
+        (&changed.policy, &disabled.signature),
+    ] {
+        assert!(matches!(
+            open(policy, signature, &disabled.root),
+            Err(StoreError::Policy(q_periapt_sdk::Error::PolicyDenied))
+        ));
+    }
+
+    // A new valid signature on the same bytes is idempotent. It must still
+    // verify, and it does not replace the stored signature.
+    let (key, _) = MlDsa65::generate([91; 32]);
+    let mut alternate = vec![0; ML_DSA_65_SIG_LEN];
+    MlDsa65
+        .sign(
+            &key,
+            &policy_signature_message(&disabled.policy),
+            &[1; 32],
+            &mut alternate,
+        )
+        .expect("alternate fixture signature");
+    assert_ne!(alternate, disabled.signature);
+    let resigned = open(&disabled.policy, &alternate, &disabled.root)?;
+    assert_eq!(resigned.runtime()?.policy_binding()?, binding);
+    assert_eq!(stored_image(&resigned)?.signature, disabled.signature);
+    drop(resigned);
+
+    let newer = signed(4, true);
+    let advanced = open(&newer.policy, &newer.signature, &disabled.root)?;
+    assert!(advanced.runtime()?.is_enabled()?);
+    assert_eq!(stored_image(&advanced)?.state.version(), 4);
+    Ok(())
+}
+
+#[test]
+fn matching_configured_bytes_do_not_replace_disk_authentication() -> Result<()> {
+    let folder = directory()?;
+    let path = folder.path().canonicalize()?.join("invalid.redb");
+    let mut document = signed(3, true);
+    drop(provision(&path, &document)?);
+    *document.signature.first_mut().ok_or("empty signature")? ^= 1;
+    let db = database(
+        open_private_file(&path, false).map_err(|_| "test private path")?,
+        false,
+    )?;
+    let transaction = write_transaction(&db)?;
+    transaction
+        .open_table(TABLE)?
+        .insert("signature", document.signature.as_slice())?;
+    transaction.commit()?;
+    drop(db);
+    assert!(matches!(
+        PolicyStore::open_configured(
+            &path,
+            &document.policy,
+            &document.signature,
+            &document.root,
+            Limits::default()
+        ),
+        Err(StoreError::Policy(q_periapt_sdk::Error::PolicyDenied))
+    ));
+    Ok(())
 }
 
 #[test]
@@ -847,6 +982,27 @@ fn independent_authority_recovers_max_version_and_retains_original_receipts() ->
     assert!(reopened.runtime()?.is_enabled()?);
     assert_eq!(reopened.runtime()?.trusted_state().version(), 1);
     drop(reopened);
+    let exact = PolicyStore::open_recoverable_configured(
+        &path,
+        &trust,
+        &next.policy,
+        &next.signature,
+        Limits::default(),
+    )?;
+    assert_eq!(stored_image(&exact)?.root, next.root);
+    drop(exact);
+    let original_signer = signed(1, true);
+    assert_eq!(original_signer.policy, next.policy);
+    assert!(matches!(
+        PolicyStore::open_recoverable_configured(
+            &path,
+            &trust,
+            &next.policy,
+            &original_signer.signature,
+            Limits::default()
+        ),
+        Err(StoreError::Policy(q_periapt_sdk::Error::PolicyDenied))
+    ));
     let advanced_again = signed_by(2, false, 94);
     let reconciled = PolicyStore::open_recoverable_configured(
         &path,
@@ -1180,6 +1336,17 @@ fn recovered_authority_image_rejects_tampered_metadata() -> Result<()> {
         assert!(
             PolicyStore::open_recoverable(&path, &trust, Limits::default()).is_err(),
             "accepted modified {field_name}"
+        );
+        assert!(
+            PolicyStore::open_recoverable_configured(
+                &path,
+                &trust,
+                &later.policy,
+                &later.signature,
+                Limits::default()
+            )
+            .is_err(),
+            "configured reopen accepted modified {field_name}"
         );
     }
     Ok(())

@@ -34,3 +34,13 @@ persist-before-use sequence.
 - [0.2.1 package and qualification record](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1)
 - [Proofs, performance results and reproduction entry points](https://github.com/billlza/q-periapt/blob/main/docs/EVIDENCE_INDEX.md)
 - [Changelog](https://github.com/billlza/q-periapt/blob/main/CHANGELOG.md)
+
+## Optional owned SDK providers on the 0.3 development branch
+
+Build with `cargo build --locked --release -p q-periapt-ffi --features aws-lc-sdk`
+to select AWS-LC for signed SDK policy verification and X25519. Select
+`aws-lc-policy` or `aws-lc-x25519` for just one of these providers. The
+features forward to the owned Rust SDK and add a native dependency. ABI 2
+handles, headers, serialized formats and the separate legacy decision and
+keypair functions retain their contracts. Default builds keep the existing
+providers. Verify binary size and application timings on your target.
