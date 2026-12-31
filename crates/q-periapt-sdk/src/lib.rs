@@ -410,7 +410,36 @@ impl Runtime {
 
     /// Generate an owned hybrid key with platform randomness. No secret-key export.
     pub fn generate_key(&self) -> Result<HybridKey, Error> {
-        self.generate_from_entropy(|out| getrandom::fill(out).map_err(|_| Error::Entropy))
+        self.generate_from_entropy(Self::key_entropy)
+    }
+
+    /// Generate one hybrid key with platform randomness and a caller-owned pool.
+    ///
+    /// Use only trusted workers: both jobs handle secret material. Intended
+    /// for callers already in a warm pool; startup, dispatch and join overhead
+    /// can outweigh the overlap. One admitted operation may occupy two threads.
+    /// Rayon may execute other work reentrantly while waiting. Hold no locks
+    /// across this call. The SDK retains quota leases, not locks, across `join`.
+    #[cfg(feature = "parallel-keygen")]
+    pub fn generate_key_parallel(&self, pool: &rayon::ThreadPool) -> Result<HybridKey, Error> {
+        self.generate_parallel_from_entropy(pool, Self::key_entropy)
+    }
+
+    fn key_entropy(out: &mut [u8]) -> Result<(), Error> {
+        getrandom::fill(out).map_err(|_| Error::Entropy)
+    }
+
+    #[cfg(feature = "parallel-keygen")]
+    fn generate_parallel_from_entropy(
+        &self,
+        pool: &rayon::ThreadPool,
+        fill: impl FnOnce(&mut [u8]) -> Result<(), Error>,
+    ) -> Result<HybridKey, Error> {
+        self.generate_staged(
+            fill,
+            |seed, scalar| pool.join(|| MlKem768::prepare(seed), || x25519_public(scalar)),
+            |ready, _| ready,
+        )
     }
 
     #[cfg(any(test, feature = "sealed-operations"))]
@@ -429,11 +458,28 @@ impl Runtime {
         &self,
         fill: impl FnOnce(&mut [u8]) -> Result<(), Error>,
     ) -> Result<HybridKey, Error> {
+        self.generate_staged(
+            fill,
+            |seed, _| (MlKem768::prepare(seed), ()),
+            |(), scalar| x25519_public(scalar),
+        )
+    }
+
+    // X is () for serial generation or the joined X25519 result.
+    fn generate_staged<X>(
+        &self,
+        fill: impl FnOnce(&mut [u8]) -> Result<(), Error>,
+        run: impl FnOnce(
+            &[u8; ML_KEM_768_KEYGEN_SEED_LEN],
+            &[u8; 32],
+        ) -> (Result<PreparedMlKem768Key, q_periapt_core::Error>, X),
+        finish_x: impl FnOnce(X, &[u8; 32]) -> Result<[u8; 32], q_periapt_core::Error>,
+    ) -> Result<HybridKey, Error> {
         let _operation = self.state.begin()?;
         reserve(&self.state.keys, self.state.limits.max_live_keys)?;
         let key_lease = KeyLease(Arc::clone(&self.state));
         let mut traditional = Box::new(ZeroizingBytes::<32>::zeroed());
-        let pq = {
+        let (pq, x) = {
             // A single platform draw supplies disjoint ML-KEM seed and X25519
             // scalar bytes. Drop the temporary copy before publishing the key.
             let mut entropy = ZeroizingBytes::<{ ML_KEM_768_KEYGEN_SEED_LEN + 32 }>::zeroed();
@@ -443,11 +489,13 @@ impl Runtime {
                 .split_first_chunk::<ML_KEM_768_KEYGEN_SEED_LEN>()
                 .ok_or(Error::Backend)?;
             traditional.as_mut_bytes().copy_from_slice(scalar);
-            MlKem768::prepare(seed)?
+            run(seed, traditional.as_bytes())
         };
+        // Entropy is gone. Resolve ML-KEM first in both modes.
+        let pq = pq?;
         let public = PublicKey {
             pq: *pq.encapsulation_key(),
-            traditional: x25519_public(traditional.as_bytes())?,
+            traditional: finish_x(x, traditional.as_bytes())?,
         };
         Ok(HybridKey {
             material: Some(KeyMaterial {
