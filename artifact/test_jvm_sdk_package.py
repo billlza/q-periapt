@@ -77,8 +77,10 @@ class JvmSDKPackageTests(unittest.TestCase):
 
     def test_code_selected_profiles_reject_rehashed_kotlin_pom_rebinding(self):
         import continuity_kotlin_consumer as continuity
-        for contract, selected, other in ((jvm.product_maven_contract(), "2.4.21", "2.4.20"),
-                                          (continuity.maven_contract(), "2.4.20", "2.4.21")):
+        for contract, selected, other in ((jvm.product_maven_contract(), "2.5.0", "2.4.20"),
+                                          (jvm.product_maven_contract(), "2.5.0", "2.4.21"),
+                                          (continuity.maven_contract(), "2.4.20", "2.4.21"),
+                                          (continuity.maven_contract(), "2.4.20", "2.5.0")):
             with self.subTest(coordinate=contract.coordinate):
                 self.assertEqual(contract.kotlin_version, selected)
                 self.select_contract(contract)
@@ -86,7 +88,7 @@ class JvmSDKPackageTests(unittest.TestCase):
                 self.pom = self.pom.replace(f"<version>{selected}</version>", f"<version>{other}</version>")
                 self.write_repository()
                 # Even a coherently changed, rehashed POM and module cannot pick
-                # the other product's Kotlin version from candidate bytes.
+                # a different Kotlin version from candidate bytes.
                 for variant in self.module["variants"][:2]:
                     variant["dependencies"][0]["version"]["requires"] = other
                 self.write_module_checksums()
@@ -96,7 +98,9 @@ class JvmSDKPackageTests(unittest.TestCase):
     def test_code_selected_profiles_reject_rehashed_kotlin_module_rebinding(self):
         import continuity_kotlin_consumer as continuity
         for contract, other in ((jvm.product_maven_contract(), "2.4.20"),
-                                (continuity.maven_contract(), "2.4.21")):
+                                (jvm.product_maven_contract(), "2.4.21"),
+                                (continuity.maven_contract(), "2.4.21"),
+                                (continuity.maven_contract(), "2.5.0")):
             for variant_index in (0, 1):
                 with self.subTest(coordinate=contract.coordinate, variant=variant_index):
                     self.select_contract(contract)
