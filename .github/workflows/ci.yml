@@ -1156,6 +1156,10 @@ jobs:
         run: |
           case "$QPERIAPT_PYTHON" in /*) ;; *) echo "setup-python returned a non-absolute interpreter path" >&2; exit 2 ;; esac
           "$QPERIAPT_PYTHON" -I -S -c 'import sys; raise SystemExit(0 if sys.implementation.name == "cpython" and sys.version_info[:3] == (3, 14, 7) else 2)'
+      - name: Check installed connection inputs before downloading or building SDKs
+        env:
+          QPERIAPT_PYTHON: ${{ steps.proof_python.outputs.python-path }}
+        run: sh artifact/python-run.sh -m unittest -v artifact/test_sdk_installed_connection.py
       - name: Repackage published Continuity slices for SwiftPM
         env:
           QPERIAPT_PYTHON: ${{ steps.proof_python.outputs.python-path }}
@@ -1390,7 +1394,7 @@ jobs:
           javac -version
           gradle --version
       - run: cargo build --locked -p q-periapt-ffi --release
-      - run: gradle test --project-dir bindings/kotlin --no-daemon --warning-mode fail
+      - run: bash artifact/gradle-classpath-retry.sh gradle test --project-dir bindings/kotlin --no-daemon --warning-mode fail
       - name: Execute Android JNI owner API in the host JVM
         run: sh artifact/sdk-jni-host-smoke.sh
       - name: Execute ABI 2 owner API in an independent C consumer

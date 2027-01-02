@@ -1,0 +1,56 @@
+[
+  {
+    "control": "run",
+    "rejected": true,
+    "reason": "Gradle seed source, run, toolchain or file digest differs",
+    "cache_created": false
+  },
+  {
+    "control": "commit",
+    "rejected": true,
+    "reason": "Gradle seed source, run, toolchain or file digest differs",
+    "cache_created": false
+  },
+  {
+    "control": "aar",
+    "rejected": true,
+    "reason": "Gradle seed source, run, toolchain or file digest differs",
+    "cache_created": false
+  },
+  {
+    "control": "manifest",
+    "rejected": true,
+    "reason": "Gradle seed source, run, toolchain or file digest differs",
+    "cache_created": false
+  },
+  {
+    "control": "jdk",
+    "rejected": true,
+    "reason": "Gradle seed source, run, toolchain or file digest differs",
+    "cache_created": false
+  },
+  {
+    "control": "repository_configuration",
+    "rejected": true,
+    "reason": "Gradle seed source, run, toolchain or file digest differs",
+    "cache_created": false
+  },
+  {
+    "control": "gradle_wrapper",
+    "rejected": true,
+    "reason": "Gradle seed source, run, toolchain or file digest differs",
+    "cache_created": false
+  },
+  {
+    "control": "module_contents",
+    "rejected": true,
+    "reason": "Gradle seed source, run, toolchain or file digest differs",
+    "cache_created": false
+  },
+  {
+    "control": "archive_digest",
+    "rejected": true,
+    "reason": "archive SHA-256 differs: 9d3f737580694d00ec89ea48c5946b1e506d171f68e77f73415af884fd517138 != 0000000000000000000000000000000000000000000000000000000000000000",
+    "cache_created": false
+  }
+]

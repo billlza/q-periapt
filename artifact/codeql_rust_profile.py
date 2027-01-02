@@ -38,6 +38,9 @@ COMPILER = "1.99.0"
 # compilation/extraction keeps its native hosted policy; its sealed database
 # uses the same Linux query budget.
 LINUX_OFF_HEAP_RAM_MB = 9329
+# On macOS, Rust extraction alone has taken 882 seconds. Database creation
+# also includes TRAP import and finalization within the same 55-minute step.
+MACOS_DATABASE_CREATE_SECONDS = 1800
 WORKSPACE_LOCKFILES = (
     "Cargo.lock",
     "fuzz/Cargo.lock",
@@ -341,10 +344,15 @@ def extract_database(run: ProfileRun, database: Path) -> None:
     run.environment["CODEQL_EXTRACTOR_RUST_OPTION_EXTRA_INCLUDES"] = json.dumps(
         [str(run.root / prefix) for prefix in quality.ARCHIVE_ROOTS])
     with retained_latency_manifests(run):
-        run.command("extract", [str(run.codeql), "database", "create", str(database),
-                                "--language=rust", "--build-mode=none", "--source-root=" + str(run.root),
-                                f"--threads={run.configuration.threads}", f"--ram={run.configuration.ram_mb}",
-                                "--common-caches=" + str(run.output / "cache")])
+        argv = [str(run.codeql), "database", "create", str(database),
+                "--language=rust", "--build-mode=none", "--source-root=" + str(run.root),
+                f"--threads={run.configuration.threads}", f"--ram={run.configuration.ram_mb}",
+                "--common-caches=" + str(run.output / "cache")]
+        if run.configuration.platform == "darwin":
+            run.command("extract", argv, seconds=MACOS_DATABASE_CREATE_SECONDS,
+                        timeout_policy=TimeoutPolicy.LONG_ANALYSIS)
+        else:
+            run.command("extract", argv)
 
 
 def extract_checked_database(run: ProfileRun, profile: str, preflight: os.stat_result | None) -> None:
@@ -373,6 +381,13 @@ def extract_checked_database(run: ProfileRun, profile: str, preflight: os.stat_r
 
 
 def prepare(run: ProfileRun, profile: str, expected_commit: str) -> None:
+    # Every profile starts with fresh Cargo outputs. Retain dependency
+    # artifacts and depfiles, but omit incremental state and debug symbols.
+    # Windows also links the three test executables with cargo test --no-run.
+    # Host and cross-target build directories stay separate.
+    run.environment.update(CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_DEBUG="0")
+    if profile == "windows":
+        run.environment["CARGO_PROFILE_TEST_DEBUG"] = "0"
     quality.require_repository_target_absent()
     quality.require_clean_checkout(expected_commit)
     source = {path: sdk.snapshot(run.root / path, maximum=5 * 1024**2).sha256
@@ -416,7 +431,9 @@ def prepare(run: ProfileRun, profile: str, expected_commit: str) -> None:
         run.command("fetch-" + str(index), ["cargo", "+" + COMPILER, "fetch", "--manifest-path", str(manifest), "--locked"])
     run.environment["CARGO_NET_OFFLINE"] = "true"
     compiled = {}
+    preflight_start = time.monotonic()
     with prepared_consumers(run, profile) as preflight:
+        print(f"Consumer preparation took {time.monotonic() - preflight_start:.3f}s", flush=True)
         for label, cwd, options in compiler_commands(run.root, profile):
             argv = ["cargo", "+" + COMPILER, *options, "--target", TARGETS[profile],
                     "--locked", "--offline", "--message-format=json-render-diagnostics"]

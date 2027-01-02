@@ -1,0 +1,10 @@
+{
+  "scope": "Synthetic plugin marker + plugin JAR + Java remote dependency + freshly staged exclusive local AAR, separate Gradle 9.7.1 process and clean directory per build, no Android SDK or product runtime",
+  "seed_sha256": "ea4d98638c1f6e8d196f6adda69b257e6263b50604f68b9ae43f82a2be8d50dc",
+  "online_class_sha256": "c72eb364b4589266d271bdf380afb5a3a9fe5d5730752e54ac3bc48caa4a0251",
+  "offline_class_sha256": {
+    "first-offline": "c72eb364b4589266d271bdf380afb5a3a9fe5d5730752e54ac3bc48caa4a0251",
+    "second-offline": "c72eb364b4589266d271bdf380afb5a3a9fe5d5730752e54ac3bc48caa4a0251"
+  },
+  "repository_available_during_replay": false
+}

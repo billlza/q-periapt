@@ -1,0 +1,137 @@
+[
+  {
+    "job_id": 152030225295,
+    "run_id": 49387228682,
+    "artifact_id": 16810774451,
+    "sha256": "a7bead2c0efba0a04c96bcb26c0ba0b81468e4c57a9659f53562364b2b34bf50",
+    "head_sha": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "subject": "PR 228 API 35 / 16 KiB",
+    "checkout_sha": "19fee5a243004055846806bdd08664c0d67df61e",
+    "url": "https://github.com/billlza/q-periapt/actions/runs/49387228682/job/152030225295",
+    "attempts": [
+      {
+        "stem": "sdk-android-package/full-attempt-1",
+        "stdout_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+        "stderr_sha256": "4dc4689b72eed4bcbba3f7b823b4871b81b8e1ca7ee954759d507bd9ea26ce40",
+        "receipt_sha256": "cd73b4065d16f2903d4f56ba9716fec8e02a5267d2d24a4f89e46b8171eab9ec",
+        "returncode": 1,
+        "explicit_429_lines": 15,
+        "gradle_task_lines": 0,
+        "tls_handshake_termination": false,
+        "accepted_by_existing_retry_predicate": true
+      },
+      {
+        "stem": "sdk-android-package/full-attempt-2",
+        "stdout_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+        "stderr_sha256": "6527647ce89a785b7f0321c67c439833c049d9635184578f6aab9500f927f1f0",
+        "receipt_sha256": "54e34f7297c14b54854e6b410cd2b0e101fdc309f33554434ee995e998920317",
+        "returncode": 1,
+        "explicit_429_lines": 15,
+        "gradle_task_lines": 0,
+        "tls_handshake_termination": false,
+        "accepted_by_existing_retry_predicate": true
+      },
+      {
+        "stem": "sdk-android-package/full-attempt-3",
+        "stdout_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+        "stderr_sha256": "7c9831d969b6fb15f54abef54c93297bef7791f932fd6162299c1b99c62dcc32",
+        "receipt_sha256": "92dd151ee4dbf1a70ceeec4eb2108ebb3ed89fa78328f4fb7cf089bbbecb5642",
+        "returncode": 1,
+        "explicit_429_lines": 15,
+        "gradle_task_lines": 0,
+        "tls_handshake_termination": true,
+        "accepted_by_existing_retry_predicate": false
+      }
+    ]
+  },
+  {
+    "job_id": 152107860769,
+    "run_id": 49406454452,
+    "artifact_id": 16821139033,
+    "sha256": "d61a72fce733ee95132ff0a4be8af842a57a4b193c594bda7bd92128546798b8",
+    "head_sha": "cbd9a1593302378f09815933f763c035d0080ae0",
+    "subject": "main API 23 / 4 KiB",
+    "checkout_sha": "cbd9a1593302378f09815933f763c035d0080ae0",
+    "url": "https://github.com/billlza/q-periapt/actions/runs/49406454452/job/152107860769",
+    "attempts": [
+      {
+        "stem": "sdk-android-package/full-attempt-1",
+        "stdout_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+        "stderr_sha256": "379e40c6fa44acd8ca4e5eb113cfb9ce7915c8878eb34884d2fe4eabc2961c6b",
+        "receipt_sha256": "2925681b48074301c2417d8183160ec70b378ae5c5670ef526f477bc2d50abc6",
+        "returncode": 1,
+        "explicit_429_lines": 15,
+        "gradle_task_lines": 0,
+        "tls_handshake_termination": false,
+        "accepted_by_existing_retry_predicate": true
+      },
+      {
+        "stem": "sdk-android-package/full-attempt-2",
+        "stdout_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+        "stderr_sha256": "e831974f39f12f840dbdaaf12fc291b8d836b7b026f0b58b4612418587d7d1b5",
+        "receipt_sha256": "960534e5934d87e7872e746db0ac3f1c1687a77e14a2fde503e22f782590e2e7",
+        "returncode": 1,
+        "explicit_429_lines": 15,
+        "gradle_task_lines": 0,
+        "tls_handshake_termination": false,
+        "accepted_by_existing_retry_predicate": true
+      },
+      {
+        "stem": "sdk-android-package/full-attempt-3",
+        "stdout_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+        "stderr_sha256": "6e646d30c0fb2b160544c0f55cbaf562ba253e48a227d13f6d8f01498fdf72d5",
+        "receipt_sha256": "aa659a24f4b4bf8d99d79bbc51bc7b2c70619c9f1ff4f4aca3a545428fcde9ef",
+        "returncode": 1,
+        "explicit_429_lines": 15,
+        "gradle_task_lines": 0,
+        "tls_handshake_termination": false,
+        "accepted_by_existing_retry_predicate": true
+      }
+    ]
+  },
+  {
+    "job_id": 152120223487,
+    "run_id": 49407136481,
+    "artifact_id": 16823102937,
+    "sha256": "c1ff4be529057753cfe1223ff52e9f8e41a52e418a2cc503b970e506b26b0b6f",
+    "head_sha": "28989a17ea2e5f73c2f5563963696987dc0c9d75",
+    "subject": "PR 242 API 23 / 4 KiB",
+    "checkout_sha": "1621df1b61353b2e01256c25023df8d83bc4f12a",
+    "url": "https://github.com/billlza/q-periapt/actions/runs/49407136481/job/152120223487",
+    "attempts": [
+      {
+        "stem": "sdk-android-package/full-attempt-1",
+        "stdout_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+        "stderr_sha256": "1e654803969a5c677c872908e72b9b2f4f2f7feb7b6db62060c8f96888da0985",
+        "receipt_sha256": "97ce17749532368596a898fe922b0490c146a46a7a24b0344ec2e7078ed50599",
+        "returncode": 1,
+        "explicit_429_lines": 15,
+        "gradle_task_lines": 0,
+        "tls_handshake_termination": false,
+        "accepted_by_existing_retry_predicate": true
+      },
+      {
+        "stem": "sdk-android-package/full-attempt-2",
+        "stdout_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+        "stderr_sha256": "613d78405901c45440628454bc4113fa04750c8a72ad9178dcaefd77ec8bd011",
+        "receipt_sha256": "e158844f3c4516095668c94680419edebe63adba3fb1932ea755d1d853ce1954",
+        "returncode": 1,
+        "explicit_429_lines": 15,
+        "gradle_task_lines": 0,
+        "tls_handshake_termination": false,
+        "accepted_by_existing_retry_predicate": true
+      },
+      {
+        "stem": "sdk-android-package/full-attempt-3",
+        "stdout_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+        "stderr_sha256": "0b6c693b16d50f86b327e9a4790c1bbea547609a94580b5ef03bbd768fc0e673",
+        "receipt_sha256": "f0be4d718545c8536a2422a50ae5d6d03b88931bde42a0bfa1a7856e960bca96",
+        "returncode": 1,
+        "explicit_429_lines": 15,
+        "gradle_task_lines": 0,
+        "tls_handshake_termination": false,
+        "accepted_by_existing_retry_predicate": true
+      }
+    ]
+  }
+]

@@ -467,7 +467,8 @@ class CPackageManifestTests(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("bytes.push(b'\\n');", cli)
-        self.assertIn("report_file::write(p, &bytes)", cli)
+        self.assertIn("emit(&bom, out.as_deref(), Some(&lock))", cli)
+        self.assertIn("report_file::write(p, &bytes, input)", cli)
         writer = (self.repository / "crates/q-periapt-cli/src/report_file.rs").read_text()
         self.assertIn("out.write_all(bytes)", writer)
         previous = -1
